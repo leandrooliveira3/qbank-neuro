@@ -205,3 +205,7 @@ Foram corrigidos a perda de mídias na importação e edição, o tratamento de 
 ## 27/11/2026 — Agendamento e criação contínua de flashcards
 
 Unificadas as regras de agendamento e seleção. Cobertos os três perfis, reapresentação de erros, prioridade, limite diário e ordenação. A criação e a geração aceitam repetições na mesma tela.
+
+## 02/12/2026 — Cotejo das revisões finais do Curso NRI
+
+Foram ampliadas 42 sínteses nos 13 blocos. A revisão passou a reunir pontos das 120 aulas e o contexto das 1.300 questões. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).

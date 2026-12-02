@@ -1,5 +1,5 @@
 import React from "react";
-import SavedViews from "./SavedViews";
+import SavedViewsPanel from "./SavedViewsPanel";
 import { directionFromAngles, type AngiographyPose } from "../angiographyPose";
 import "./study.css";
 export const studyPresets = [
@@ -189,7 +189,7 @@ export default function ProjectionStudy({
           </figcaption>
         </figure>
       </div>
-      <SavedViews pose={pose} onRestore={onPose} />
+      <SavedViewsPanel pose={pose} onRestore={onPose} />
       <details>
         <summary>Geometria e limites desta comparação</summary>
         <p>

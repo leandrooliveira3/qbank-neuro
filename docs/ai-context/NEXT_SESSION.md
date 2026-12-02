@@ -1,3 +1,7 @@
+## 02/12/2026 — Continuidade das revisões finais do Curso NRI
+
+Use a revisão final por bloco para conferir os pontos da aula, o contexto das questões e a análise dos distratores. Quando houver um dump externo de provas, coteje instituição, edição, questão, eventual anulação e gabarito oficial antes de incorporar os conceitos. Preserve os IDs e versões das tentativas. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).
+
 ## 27/11/2026 — Agendamento e criação contínua de flashcards
 
 Use `services/flashcardReview.ts` para a seleção da fila e o cálculo dos intervalos. Preserve a ordem relativa por vencimento e ID e o agendamento dos cartões já existentes. Após criar ou gerar, o botão Ver Flashcards retorna à lista do deck.

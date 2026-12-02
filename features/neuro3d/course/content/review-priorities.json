@@ -4,7 +4,7 @@
     "trap": "Enchimento lacrimal isolado não comprova suprimento retiniano."
   },
   "1B": {
-    "recall": "Retina interna → central da retina; coroide → ciliares posteriores.",
+    "recall": "Retina interna → central da retina; coroide → ciliares posteriores. No modelo de Lasjaunias, a via dorsal persistente é cavernosa e passa pela fissura orbital superior. A via ventral relaciona-se ao canal óptico. Reconheça também a rota orbitária pela meníngea média.",
     "trap": "Blush coroideano ausente em uma injeção não exclui anastomose orbitária perigosa."
   },
   "1C": {
@@ -12,7 +12,7 @@
     "trap": "Canal pterigoideo e forame redondo identificam vias diferentes."
   },
   "1D": {
-    "recall": "Jugular → IX–XI; hipoglosso → XII; petroso e estilomastoideo → arcada do VII.",
+    "recall": "Jugular → IX–XI; hipoglosso → XII; petroso e estilomastoideo → arcada do VII. A timpânica inferior pode estabelecer comunicação com a caroticotimpânica da ACI petrosa. A occipital pode comunicar-se com a vertebral pela rede muscular cervical. Na prova CBR 2019, questão 17, o VI par foi relacionado à via faríngea ascendente–carótida interna no esquema clival.",
     "trap": "A faríngea ascendente também oferece conexões com ACI e vertebral."
   },
   "1E": {
@@ -24,19 +24,19 @@
     "trap": "Reavaliar após mudança de fluxo, pois colaterais antes invisíveis podem aparecer."
   },
   "2A": {
-    "recall": "3º arco → carótida comum e ACI proximal; 4º esquerdo → parte do arco; 6º esquerdo → ducto; 7ª intersegmentar esquerda → subclávia esquerda.",
+    "recall": "3º arco → carótida comum e ACI proximal; 4º esquerdo → parte do arco; 6º esquerdo → ducto; 7ª intersegmentar esquerda → subclávia esquerda. A origem aórtica da vertebral esquerda entre carótida comum e subclávia esquerdas é compatível com persistência da sexta intersegmentar esquerda. A subclávia direita aberrante costuma surgir distal à subclávia esquerda e seguir por trás do esôfago.",
     "trap": "A vertebral resulta de conexões longitudinais cervicais, distintas dos arcos aórticos."
   },
   "2B": {
-    "recall": "Reconheça arco tipo III pelos óstios mais baixos em relação à convexidade.",
+    "recall": "Reconheça arco tipo III pelos óstios mais baixos em relação à convexidade. Na classificação por altura dos óstios, em diâmetros da carótida comum esquerda, tipo I fica até 1, tipo II entre 1 e 2 e tipo III acima de 2. Kommerell é a dilatação na origem de uma subclávia aberrante.",
     "trap": "Tronco comum braquiocefálico–carótida esquerda e origem desta no braquiocefálico são variantes distintas."
   },
   "2C": {
-    "recall": "2º arco → eixo hioestapedial; territórios maxilomeníngeos são transferidos para a ACE.",
+    "recall": "2º arco → eixo hioestapedial; territórios maxilomeníngeos são transferidos para a ACE. Estapedial persistente pode acompanhar meníngea média de origem atípica e forame espinhoso ausente ou hipoplásico.",
     "trap": "Forame espinhoso ausente sugere rota meníngea alternativa e exige rastreamento."
   },
   "2D": {
-    "recall": "PCoA segue para P1; coroidea anterior segue para a fissura coroidea.",
+    "recall": "PCoA segue para P1; coroidea anterior segue para a fissura coroidea. A divisão cranial da ACI primitiva dá origem ao eixo da ACA e da coroidea anterior. A divisão caudal dá origem ao eixo da comunicante posterior e da circulação posterior primitiva. Canal carotídeo ósseo ausente ou hipoplásico favorece hipodesenvolvimento congênito.",
     "trap": "Coroidea hiperplásica pode parecer ACP: use trajeto e território."
   },
   "2E": {
@@ -56,7 +56,7 @@
     "trap": "Dependência hemodinâmica do vaso persistente define risco, além do seu nome. A persistência ótica independente é controversa."
   },
   "2I": {
-    "recall": "Fenestração tem divisão e reunião do vaso; cada canal pode dar ramos.",
+    "recall": "Fenestração tem divisão e reunião do vaso; cada canal pode dar ramos. No topo basilar, a posição relativa da origem da SCA e a disposição das perfurantes orientam a leitura da fusão cranial, caudal ou assimétrica. A origem em P1 é uma pista e deve ser interpretada no conjunto.",
     "trap": "Canal fino não está necessariamente livre de perfurantes."
   },
   "2J": {
@@ -80,7 +80,7 @@
     "trap": "O anel dural distal e a relação subaracnóidea importam mais que a projeção do aneurisma. A carotid cave é um recesso medial e pode dar componente intradural a um aneurisma aparentemente abaixo do anel distal."
   },
   "3B": {
-    "recall": "Heubner → cabeça do caudado e braço anterior da cápsula interna; A2 ázigos → tronco único bilateral.",
+    "recall": "Heubner → cabeça do caudado e braço anterior da cápsula interna; A2 ázigos → tronco único bilateral. A associação A1 hipoplásico e ACom patente pode deixar um A1 dominante responsável por ambos os territórios distais. Um terceiro tronco mediano sugere ACA acessória.",
     "trap": "A2 bi-hemisférica tem dois A2 com predomínio de um."
   },
   "3C": {
@@ -88,11 +88,11 @@
     "trap": "Bifurcação visível não informa, sozinha, de qual ramo saem todas as perfurantes."
   },
   "3D": {
-    "recall": "P1: paramedianas; P2: talamogeniculadas e coroideas posteriores; P3/P4: território distal.",
+    "recall": "P1: paramedianas; P2: talamogeniculadas e coroideas posteriores; P3/P4: território distal. A tuberotalâmica geralmente parte da PCoA. O tronco de Percheron nasce de um único P1 e pode irrigar os dois tálamos paramedianos e o mesencéfalo rostral.",
     "trap": "Tálamo paramediano bilateral também exige avaliar topo da basilar, mesencéfalo e demais territórios."
   },
   "3E": {
-    "recall": "Coroidea anterior → braço posterior da cápsula interna, trato óptico e plexo coroide; ponto plexal marca a entrada na fissura.",
+    "recall": "Coroidea anterior → braço posterior da cápsula interna, trato óptico e plexo coroide; ponto plexal marca a entrada na fissura. A tríade capsular clássica reúne hemiparesia, hemihipoestesia e hemianopsia homônima contralaterais. Anastomoses entre sistemas coroideos podem transmitir embolizante.",
     "trap": "Ponto plexal não torna embolização distal isenta de risco."
   },
   "3F": {
@@ -100,7 +100,7 @@
     "trap": "Dominância recíproca muda o território e limita a localização por um único sinal."
   },
   "3G": {
-    "recall": "Déficit cruzado: nervo craniano ipsilateral com disfunção de via longa contralateral.",
+    "recall": "Déficit cruzado: nervo craniano ipsilateral com disfunção de via longa contralateral. Weber associa III ipsilateral e déficit motor contralateral. Wallenberg localiza-se no bulbo lateral. Dejerine combina paresia da língua ipsilateral com déficit motor e proprioceptivo contralateral.",
     "trap": "Encarceramento pontino pode preservar consciência e olhar vertical."
   },
   "3H": {
@@ -128,15 +128,15 @@
     "trap": "Falha de sinal no TOF isolado não comprova trombose. Granulação aracnoidea focal também pode simular defeito de enchimento."
   },
   "4D": {
-    "recall": "Septal anterior e talamoestriada orientam a origem da cerebral interna na região de Monro. A veia basal de Rosenthal pode variar sua saída e conectar-se à veia mesencefálica lateral.",
+    "recall": "Septal anterior e talamoestriada orientam a origem da cerebral interna na região de Monro. A veia basal de Rosenthal pode variar sua saída e conectar-se à veia mesencefálica lateral. O ângulo venoso pode situar-se atrás do forame de Monro. Um seio falcino persistente oferece uma rota alternativa; na MAVG, identifique separadamente o coletor embrionário e o retorno profundo normal.",
     "trap": "Edema talâmico bilateral exige considerar trombose venosa profunda além de Percheron."
   },
   "4E": {
-    "recall": "Fossa posterior: sistema galênico superior, petroso anterior e tentorial/torcular posterior.",
+    "recall": "Fossa posterior: sistema galênico superior, petroso anterior e tentorial/torcular posterior. A pré-central cerebelar acompanha o teto do IV ventrículo até o sistema galênico. A veia petrosa superior (de Dandy) integra o grupo que drena ao seio petroso superior.",
     "trap": "Uma veia petrosa pode drenar tecido normal além de um shunt."
   },
   "4F": {
-    "recall": "DVA = caput medusae com coletor venoso funcional; cavernoma associado pode aparecer em SWI.",
+    "recall": "DVA = caput medusae com coletor venoso funcional; cavernoma associado pode aparecer em SWI. Realce em caput medusae orienta DVA. Drenagem precoce sugere shunt associado. Trombose do coletor pode causar congestão ou infarto venoso.",
     "trap": "Hemorragia na região da DVA não implica que a DVA sangrou."
   },
   "4G": {
@@ -152,19 +152,19 @@
     "trap": "A persistência da irrigação da raiz não pressupõe contribuição à ASA."
   },
   "5B": {
-    "recall": "Radicular → raiz; radiculopial → rede pial; radiculomedular → eixo medular longitudinal.",
+    "recall": "Radicular → raiz; radiculopial → rede pial; radiculomedular → eixo medular longitudinal. Confirme a conexão radiculomedular na fase arterial e siga o eixo longitudinal. A radiculopial alcança a rede pial e pode reforçar o eixo posterolateral.",
     "trap": "O grampo isolado não diferencia artéria de veia."
   },
   "5C": {
-    "recall": "Sulcais da ASA irrigam setores centrais; vasocorona e eixos posterolaterais suprem a periferia.",
+    "recall": "Sulcais da ASA irrigam setores centrais; vasocorona e eixos posterolaterais suprem a periferia. A questão 13 do CBR 2022 destaca as sulcais da ASA, que penetram pelo sulco mediano anterior e irrigam a substância cinzenta central.",
     "trap": "Síndrome anterior incompleta é compatível com variações e sobreposição territorial."
   },
   "5D": {
-    "recall": "Adamkiewicz: fase arterial, grampo e continuidade com ASA; localização toracolombar frequentemente à esquerda. Origem clássica para prova: T8–L1, mais frequente à esquerda.",
+    "recall": "Adamkiewicz: fase arterial, grampo e continuidade com ASA; localização toracolombar frequentemente à esquerda. Origem clássica para prova: T8–L1, mais frequente à esquerda. Lazorthes é o reforço cervical descrito no curso. No cone, conexões entre os eixos ventral e posterolaterais formam a cesta arterial.",
     "trap": "Faixa de origem é uma frequência, não um limite para encerrar a pesquisa."
   },
   "5E": {
-    "recall": "Procure aportes cervicais profundos/ascendentes, intercostais, lombares, iliolombares e sacrais laterais conforme topografia.",
+    "recall": "Procure aportes cervicais profundos/ascendentes, intercostais, lombares, iliolombares e sacrais laterais conforme topografia. Para a intumescência cervical, o CBR 2022 destaca a origem segmentar pelas cervicais ascendente ou profunda em relação à vertebral.",
     "trap": "Pedículos contíguos podem compartilhar anastomoses e irrigação medular."
   },
   "5F": {
@@ -172,11 +172,11 @@
     "trap": "Edema no cone não localiza necessariamente o ponto fistuloso. A interrupção arterial proximal que deixa a saída venosa patológica pode permitir recrutamento e recorrência."
   },
   "5G": {
-    "recall": "Dural → manga e veia proximal; epidural → bolsa; perimedular → shunt pial; MAV → nidus.",
+    "recall": "Dural → manga e veia proximal; epidural → bolsa; perimedular → shunt pial; MAV → nidus. Na FAV perimedular identifique a conexão direta sem nidus. A MAV intramedular tem nidus. Envolvimento de pele, osso e medula no mesmo nível sugere malformação metamérica.",
     "trap": "FAV epidural com refluxo intradural pode simular FAV dural na RM."
   },
   "6A": {
-    "recall": "Borden II: seio com refluxo cortical; III: drenagem cortical direta. Cognard III sem ectasia; IV com ectasia; V perimedular. Cognard I: seio com fluxo anterógrado; IIa: refluxo sinusal sem refluxo cortical.",
+    "recall": "Borden II: seio com refluxo cortical; III: drenagem cortical direta. Cognard III sem ectasia; IV com ectasia; V perimedular. Cognard I: seio com fluxo anterógrado; IIa: refluxo sinusal sem refluxo cortical. Borden I drena em seio sem refluxo cortical. Borden III pode drenar por veia cortical diretamente ou por um segmento sinusal isolado cuja saída é cortical.",
     "trap": "Cognard IIb tem refluxo cortical; IIa+b agrega refluxo sinusal retrógrado."
   },
   "6B": {
@@ -184,7 +184,7 @@
     "trap": "Oclusão proximal de nutridor não é cura quando o shunt persiste."
   },
   "6C": {
-    "recall": "Barrow A direta ACI–seio cavernoso; B dural ACI; C dural ACE; D dural ACI+ACE.",
+    "recall": "Barrow A direta ACI–seio cavernoso; B dural ACI; C dural ACE; D dural ACI+ACE. Drenagem anterior pela veia oftálmica superior explica congestão orbitária. Drenagem cortical retrógrada sinaliza risco intracraniano, mesmo com quadro orbitário discreto.",
     "trap": "Urgência depende de visão e drenagem cortical, além do tipo."
   },
   "6D": {
@@ -196,7 +196,7 @@
     "trap": "A via arterial que chega à fístula pode também irrigar retina ou parênquima."
   },
   "6F": {
-    "recall": "No transverso–sigmoide, diferencie seio funcional, bolsa isolada e veia de Labbé.",
+    "recall": "No transverso–sigmoide, diferencie seio funcional, bolsa isolada e veia de Labbé. Zumbido pulsátil é pista de localização. Compare a via de refluxo com a drenagem temporal normal pela veia de Labbé.",
     "trap": "Ocluir o seio sem mapear drenagem normal pode causar congestão ou infarto venoso."
   },
   "6G": {
@@ -212,7 +212,7 @@
     "trap": "Escala de risco cirúrgico difere de estimativa de história natural."
   },
   "7B": {
-    "recall": "Escolha modalidade conforme angioarquitetura e objetivo; em MAV, o alvo curativo é o nidus.",
+    "recall": "Escolha modalidade conforme angioarquitetura e objetivo; em MAV, o alvo curativo é o nidus. ARUBA comparou manejo clínico isolado a uma estratégia de intervenção para MAV não rota. A radioscirurgia tem latência até a obliteração e o risco hemorrágico persiste durante esse intervalo.",
     "trap": "Oclusão venosa prematura com fluxo arterial residual é perigosa."
   },
   "7C": {
@@ -224,7 +224,7 @@
     "trap": "Resultado imediato precisa considerar adaptação hemodinâmica e perfusão venosa cerebral."
   },
   "7E": {
-    "recall": "Tamanho, localização, crescimento, morfologia e perfil do paciente influenciam ruptura e decisão.",
+    "recall": "Tamanho, localização, crescimento, morfologia e perfil do paciente influenciam ruptura e decisão. PHASES estima ruptura em cinco anos, ELAPSS estima crescimento e UIATS estrutura a decisão. Crescimento observado na imagem seriada muda a estimativa de risco.",
     "trap": "PHASES não inclui crescimento ou toda a complexidade morfológica."
   },
   "7F": {
@@ -240,7 +240,7 @@
     "trap": "A exclusão do saco não costuma ser imediata, aspecto decisivo após ruptura."
   },
   "7I": {
-    "recall": "Nimodipina tem benefício funcional; DCI requer avaliar outras causas da deterioração.",
+    "recall": "Nimodipina tem benefício funcional; DCI requer avaliar outras causas da deterioração. O índice de Lindegaard é a razão entre as velocidades médias da ACM e da ACI extracraniana ipsilateral e ajuda a distinguir vasoespasmo de hiperemia.",
     "trap": "Vasoespasmo angiográfico e DCI não são equivalentes."
   },
   "7J": {
@@ -268,7 +268,7 @@
     "trap": "Janela, seleção por imagem e desfecho de um ensaio não migram automaticamente ao outro."
   },
   "8F": {
-    "recall": "M2 proximal dominante, MeVO distal e tandem têm perguntas diferentes.",
+    "recall": "M2 proximal dominante, MeVO distal e tandem têm perguntas diferentes. No DISTAL e no ESCAPE-MeVO, EVT de rotina não melhorou o desfecho funcional primário nas populações estudadas. No tandem, anterógrada trata primeiro a lesão cervical e retrógrada prioriza a oclusão intracraniana.",
     "trap": "Pseudo-oclusão cervical por estase pode parecer lesão cervical verdadeira na angio-TC."
   },
   "8G": {
@@ -276,7 +276,7 @@
     "trap": "Quase oclusão não deve ser classificada apenas por porcentagem convencional."
   },
   "8H": {
-    "recall": "ICAD é sugerida por estenose fixa e reoclusão; compare vasoespasmo e dissecção.",
+    "recall": "ICAD é sugerida por estenose fixa e reoclusão; compare vasoespasmo e dissecção. O efeito snowplow desloca material da placa para o óstio de uma perfurante. Nos ensaios eletivos, o tratamento clínico intensivo é o comparador. O resgate de reoclusão durante EVT exige evidência específica.",
     "trap": "SAMMPRIS e CASSISS não foram ensaios de stent de resgate na fase aguda."
   },
   "8I": {
@@ -296,7 +296,7 @@
     "trap": "Ka,r não mede diretamente o pico da dose de pele."
   },
   "9C": {
-    "recall": "Separe reação fisiológica, reação alérgica-like, lesão renal associada e encefalopatia por contraste. Anafilaxia: adrenalina é primeira linha. Pré-medicação não elimina reações.",
+    "recall": "Separe reação fisiológica, reação alérgica-like, lesão renal associada e encefalopatia por contraste. Anafilaxia: adrenalina é primeira linha. Pré-medicação não elimina reações. Lesão renal associada é definida pela relação temporal. Lesão induzida exige atribuição causal. Antecedente de reação alérgica-like merece análise específica, distinta da avaliação renal.",
     "trap": "Iso-osmolaridade não implica menor viscosidade ou ausência de reações."
   },
   "9D": {
@@ -312,7 +312,7 @@
     "trap": "Resistência inesperada exige reavaliar antes de avançar."
   },
   "9G": {
-    "recall": "NBCA polimeriza e adere; EVOH precipita; coil oclui mecanicamente; partículas seguem fluxo e calibre.",
+    "recall": "NBCA polimeriza e adere; EVOH precipita; coil oclui mecanicamente; partículas seguem fluxo e calibre. No NBCA, a proporção com óleo iodado interfere no tempo de polimerização e na penetração. Para partículas, calibre e distribuição vascular influenciam o risco de passagem não alvo.",
     "trap": "EVOH não adesivo ainda pode aprisionar o microcateter."
   },
   "9H": {
@@ -324,7 +324,7 @@
     "trap": "Resultado, perfil de entrega e exigência antitrombótica dependem do dispositivo e da indicação."
   },
   "9J": {
-    "recall": "Cheque acesso, suporte, comprimentos, diâmetros e irrigação antes de navegar.",
+    "recall": "Cheque acesso, suporte, comprimentos, diâmetros e irrigação antes de navegar. Diante de perda súbita de fluxo, considere trombo, vasoespasmo, dissecção ou obstrução mecânica. Diante de extravasamento, identifique se há perfuração e onde ocorreu.",
     "trap": "Forçar resistência ou retirar dispositivo aprisionado sem elucidar mecanismo pode agravar a complicação."
   },
   "10A": {
@@ -332,11 +332,11 @@
     "trap": "Blush tumoral intenso não comprova que o pedículo pode ser sacrificado."
   },
   "10B": {
-    "recall": "Nasoangiofibroma: avaliar extensão, ACE contralateral e ACI; epistaxe: localizar fontes maxilares e etmoidais.",
+    "recall": "Nasoangiofibroma: avaliar extensão, ACE contralateral e ACI; epistaxe: localizar fontes maxilares e etmoidais. Na epistaxe posterior, a esfenopalatina costuma ser fonte relevante. O septo também recebe suprimento etmoidal e facial, com possibilidade de circulação cruzada.",
     "trap": "Aferência etmoidal remete à circulação oftálmica e ao risco ocular."
   },
   "10C": {
-    "recall": "Corpo carotídeo separa ACI/ACE; jugular envolve o forame jugular; Shamblin estima relação com os vasos. Sinal da lira é a separação entre ACI e ACE pelo tumor de corpo carotídeo.",
+    "recall": "Corpo carotídeo separa ACI/ACE; jugular envolve o forame jugular; Shamblin estima relação com os vasos. Sinal da lira é a separação entre ACI e ACE pelo tumor de corpo carotídeo. No Shamblin, I corresponde a pouca aderência, II a envolvimento parcial e III a envolvimento extenso dos vasos. Paraganglioma vagal tende a separar o feixe carotídeo da jugular interna.",
     "trap": "Shamblin se aplica ao paraganglioma do corpo carotídeo."
   },
   "10D": {
@@ -348,7 +348,7 @@
     "trap": "Embolização da meníngea média não descomprime efeito de massa imediatamente."
   },
   "10F": {
-    "recall": "Etiologia pediátrica inclui arteriopatia focal e cardiopatia; Save ChildS é observacional.",
+    "recall": "Etiologia pediátrica inclui arteriopatia focal e cardiopatia; Save ChildS é observacional. Diferencie arteriopatia focal, dissecção e embolia cardíaca. Compare a evidência observacional com as recomendações pediátricas de 2026, que distinguem faixa etária, oclusão e intervalo.",
     "trap": "Critérios e resultados adultos não são automaticamente validados em crianças."
   },
   "10G": {
@@ -360,7 +360,7 @@
     "trap": "Complicação deve ser explicada pelo trajeto do agente, além da posição da ponta."
   },
   "11A": {
-    "recall": "DFM multifocal → colar de contas médio-distal; dissecção → hematoma mural ou afilamento em chama.",
+    "recall": "DFM multifocal → colar de contas médio-distal; dissecção → hematoma mural ou afilamento em chama. DFM multifocal deve ser distinguida de aterosclerose ostial e de tortuosidade sem lesão focal ou multifocal. Dissecção e aneurisma podem acompanhar a DFM, mas isoladamente não demonstram o diagnóstico.",
     "trap": "CADISS e TREAT-CAD usaram desenhos diferentes; ausência de diferença não prova equivalência."
   },
   "11B": {
@@ -368,7 +368,7 @@
     "trap": "Suzuki descreve fase angiográfica, e não reserva hemodinâmica."
   },
   "11C": {
-    "recall": "RCVS: trovoadas recorrentes e reversibilidade; PACNS: LCR frequentemente inflamatório e lesões multifocais.",
+    "recall": "RCVS: trovoadas recorrentes e reversibilidade; PACNS: LCR frequentemente inflamatório e lesões multifocais. A reversão usual da vasoconstrição em até 12 semanas é peça do diagnóstico de RCVS. Integre curso clínico, líquor e imagem seriada ao estudar o diferencial com PACNS.",
     "trap": "Aspecto em contas ou realce mural concêntrico isolado não define vasculite."
   },
   "11D": {
@@ -384,7 +384,7 @@
     "trap": "Parkes Weber tem shunts de alto fluxo; Klippel–Trénaunay tem malformações de baixo fluxo."
   },
   "11G": {
-    "recall": "CCM múltiplos familiares; HHT por critérios de Curaçao/genética; CADASIL → NOTCH3. Curaçao: epistaxe recorrente, telangiectasias, lesões viscerais e familiar de primeiro grau afetado. CCM familiar: KRIT1, CCM2 e PDCD10. CARASIL clássico: HTRA1 bialélico. COL4A1/COL4A2: membrana basal vascular. RVCL-S: TREX1, com envolvimento retiniano, cerebral e sistêmico.",
+    "recall": "CCM múltiplos familiares; HHT por critérios de Curaçao/genética; CADASIL → NOTCH3. Curaçao: epistaxe recorrente, telangiectasias, lesões viscerais e familiar de primeiro grau afetado. CCM familiar: KRIT1, CCM2 e PDCD10. CARASIL clássico: HTRA1 bialélico. COL4A1/COL4A2: membrana basal vascular. RVCL-S: TREX1, com envolvimento retiniano, cerebral e sistêmico. Pelos critérios de Curaçao, três ou quatro sustentam diagnóstico clínico definido e dois sustentam suspeita.",
     "trap": "Vários cavernomas em torno de uma DVA podem representar doença esporádica. Na HHT, MAV pulmonar permite embolização paradoxal e pode causar abscesso cerebral."
   },
   "11H": {
@@ -400,7 +400,7 @@
     "trap": "Rótulo large core não torna iguais os limiares de ASPECTS, volume e janela dos ensaios."
   },
   "12.3": {
-    "recall": "DISTAL e ESCAPE-MeVO compararam EVT com tratamento clínico em seleções próprias de MeVO. DISCOUNT: diferencie apresentação preliminar dos resultados publicados e use o denominador/desfecho do artigo.",
+    "recall": "DISTAL e ESCAPE-MeVO compararam EVT com tratamento clínico em seleções próprias de MeVO. DISCOUNT: diferencie apresentação preliminar dos resultados publicados e use o denominador/desfecho do artigo. DISTAL usou distribuição ordinal da mRS aos 90 dias. ESCAPE-MeVO usou mRS 0–1 aos 90 dias. Ambos foram neutros no primário. O seguimento de 12 meses do DISTAL manteve a ausência de diferença funcional significativa.",
     "trap": "Não extrapole automaticamente para M2 proximal dominante."
   },
   "12.4": {
@@ -420,7 +420,7 @@
     "trap": "Maior taxa de EVT ou menor tempo intermediário não garante melhor mRS populacional."
   },
   "12.8": {
-    "recall": "CREST-2: dois ensaios paralelos de intervenção versus tratamento clínico intensivo.",
+    "recall": "CREST-2: dois ensaios paralelos de intervenção versus tratamento clínico intensivo. Em estenose assintomática ≥70%, o composto em quatro anos foi 2,8% com stent versus 6,0% com clínico (p=0,02) e 3,7% com endarterectomia versus 5,3% com clínico (p=0,24). O composto incluiu AVC ou morte até 44 dias e AVC isquêmico ipsilateral após esse intervalo.",
     "trap": "CREST-2 não randomizou CEA diretamente contra stent."
   },
   "12.9": {
@@ -436,7 +436,7 @@
     "trap": "MEMBRANE e EMPROTECT têm protocolos e desfechos próprios, não intercambiáveis."
   },
   "12.12": {
-    "recall": "TO-ACT: TVC grave, sem ganho no primário; RIVER: stent venoso para HII com comparação histórica.",
+    "recall": "TO-ACT: TVC grave, sem ganho no primário; RIVER: stent venoso para HII com comparação histórica. No TO-ACT, a proporção de mRS 0–1 aos 12 meses foi de 67% com tratamento endovascular mais cuidado padrão e de 68% com cuidado padrão.",
     "trap": "Queda de gradiente e recanalização não equivalem ao ganho funcional."
   },
   "13.1": {
@@ -456,11 +456,11 @@
     "trap": "DOAC precoce em selecionados não equivale à anticoagulação urgente para todo AVC."
   },
   "13.5": {
-    "recall": "Triagem de disfagia antes de via oral; compressão pneumática intermitente na população indicada; edema com deterioração exige avaliar resgate. Separe DVE para hidrocefalia obstrutiva de descompressão por compressão de tronco ou infarto cerebelar ≥35 mL, conforme critérios da diretriz. Na população estudada, compressão pneumática intermitente é COR 1/B-R e meias elásticas graduadas são COR 3 — dano/B-R. Nutrição enteral, quando necessária, deve começar em até sete dias.",
+    "recall": "Triagem de disfagia antes de via oral; compressão pneumática intermitente na população indicada; edema com deterioração exige avaliar resgate. Separe DVE para hidrocefalia obstrutiva de descompressão por compressão de tronco ou infarto cerebelar ≥35 mL, conforme critérios da diretriz. Na população estudada, compressão pneumática intermitente é COR 1/B-R e meias elásticas graduadas são COR 3 — dano/B-R. Nutrição enteral, quando necessária, deve começar em até sete dias. Na diretriz, a EVT pediátrica em OGV a partir de 6 anos é COR 2a até 6 h e também de 6–24 h quando há tecido recuperável. Nos menores, a recomendação é mais fraca e depende de seleção por tecido recuperável e equipe com experiência pediátrica.",
     "trap": "Meia elástica não equivale à compressão pneumática intermitente. A estimulação elétrica faríngea tem recomendações distintas em pacientes sem traqueostomia e após desmame ventilatório em traqueostomizados."
   },
   "13.6": {
-    "recall": "ISUIA, UCAS e SUAVe diferem em tamanho, localização e seleção; UCAS destaca ACom/PCoA e saco filho. UCAS: 0,95% ao ano na coorte. Saco filho acrescentou informação ao tamanho e à localização.",
+    "recall": "ISUIA, UCAS e SUAVe diferem em tamanho, localização e seleção; UCAS destaca ACom/PCoA e saco filho. UCAS: 0,95% ao ano na coorte. Saco filho acrescentou informação ao tamanho e à localização. Coortes com seleção e tratamento de lesões de maior risco podem observar taxas menores de ruptura. Ao extrapolar para décadas, explicite o horizonte observado e as premissas sobre a evolução do risco.",
     "trap": "SUAVe não demonstrou risco zero abaixo de 5 mm."
   },
   "13.7": {
@@ -476,7 +476,7 @@
     "trap": "Análise por tratamento realizado é vulnerável à seleção induzida pelo crossover."
   },
   "13.10": {
-    "recall": "CARAT: oclusão incompleta associa-se a ressangramento; ULTRA: sem ganho funcional primário; nimodipina enteral e vigilância de DCI. ULTRA avaliou ácido tranexâmico ultra-precoce. Adequação da oclusão, ressangramento e capacidade funcional são desfechos distintos.",
+    "recall": "CARAT: oclusão incompleta associa-se a ressangramento; ULTRA: sem ganho funcional primário; nimodipina enteral e vigilância de DCI. ULTRA avaliou ácido tranexâmico ultra-precoce. Adequação da oclusão, ressangramento e capacidade funcional são desfechos distintos. A diretriz europeia de 2026 recomenda coiling convencional quando coiling e clipping são igualmente adequados e a condição clínica é boa. O tratamento em até 24 h com a equipe mais adequada é consenso de especialistas. Antifibrinolítico de rotina antes da exclusão do aneurisma não é recomendado.",
     "trap": "A taxa de ressangramento com oclusão <70% no CARAT não é risco anual."
   }
 }

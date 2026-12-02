@@ -88,7 +88,6 @@
   border-bottom-color: var(--nri-line);
   border-radius: .35rem;
   color: var(--nri-text);
-  overflow-wrap: anywhere;
 }
 .nri-lesson-list b { color: var(--nri-accent); }
 .nri-lesson-list a[aria-current="page"] { border-color: #a7d9c2; background: var(--nri-soft); font-weight: 650; }
@@ -215,15 +214,31 @@
   font-weight: 650;
 }
 
-.nri-final-bank-notes {
+.nri-final-detail {
   position: sticky;
   left: .75rem;
-  max-width: min(67ch, calc(100vw - 4rem));
+  max-width: min(72ch, calc(100vw - 5rem));
+  overflow-wrap: anywhere;
+}
+
+.nri-final-detail summary {
+  cursor: pointer;
+  color: var(--nri-accent);
+  font-weight: 650;
+}
+
+.nri-final-points > div + div { margin-block-start: .55rem; }
+.nri-final-points dt { font-weight: 650; }
+.nri-final-points dd { margin: 0; }
+
+.nri-final-bank-notes {
   list-style: none;
   padding: 0;
 }
 
-.nri-final-bank-notes li + li { margin-block-start: .8rem; }
-.nri-final-bank-notes :is(small, strong) { display: block; }
-.nri-final-bank-notes small { color: var(--nri-muted); }
+.nri-final-bank-notes > li + li { margin-block-start: 1rem; }
+.nri-final-bank-notes small { display: block; color: var(--nri-muted); }
 .nri-final-bank-notes p { margin: .2rem 0 0; white-space: pre-line; }
+.nri-final-question { font-weight: 650; }
+.nri-final-bank-notes details { margin-block: .4rem; }
+.nri-final-bank-notes ol { list-style: upper-alpha; padding-inline-start: 1.5rem; }

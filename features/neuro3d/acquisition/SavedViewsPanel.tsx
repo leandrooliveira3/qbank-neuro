@@ -8,7 +8,7 @@ import {
   savedViewsKey,
   type SavedView,
 } from "./savedViews";
-export default function SavedViews({
+export default function SavedViewsPanel({
   pose,
   onRestore,
 }: {

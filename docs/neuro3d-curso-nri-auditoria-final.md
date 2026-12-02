@@ -110,3 +110,26 @@ O catálogo preserva 100 questões por bloco, os IDs das questões e o históric
 | 11 | nri:11A:d1, nri:11D:d1, nri:11E:d1, nri:11G:d1, nri:11H:d1 |
 | 12 | nri:12.3:d1, nri:12.4:d1, nri:12.5:d1, nri:12.6:d1, nri:12.7:d1, nri:12.9:d1, nri:12.10:d1, nri:12.12:d1 |
 | 13 | nri:13.1:d1, nri:13.2:d1, nri:13.4:d1, nri:13.5:d1, nri:13.6:d1, nri:13.8:d1, nri:13.10:d1 |
+# Cotejo das revisões finais — 02/12/2026
+
+As 13 revisões finais reúnem a síntese, a pegadinha, os pontos de cada aula e as questões na ordem do simulado do bloco. As 120 aulas somam 1.608 entradas de revisão. Os 1.300 itens nativos mantêm enunciado, gabarito e justificativa. Em 559 questões, o comentário original permite abrir a análise das cinco alternativas. Os 569 itens classificados como históricos no curso foram recuperados de avaliações autorais anteriores. O cotejo também usou questões selecionadas dos cadernos oficiais do CBR de 2019 e 2022. Um dump separado de provas e a conferência científica independente de cada alternativa ainda dependem do acervo correspondente. [CBR 2019, caderno](https://cbr.org.br/wp-content/uploads/2019/09/Prova-2019-1_Neurorradiologia-Terap%C3%AAutica.pdf#page=6) · [CBR 2019, gabarito](https://cbr.org.br/wp-content/uploads/2019/05/Neurorradiologia-Terapeutica-20-05-2019.pdf) · [CBR 2022, caderno e gabarito](https://cbr.org.br/wp-content/uploads/2022/07/EXAME_CBR_NEURORRADIOLOGIA-TERAPEUTICA-2022_Gabarito.pdf)
+
+| Bloco | Aulas | Questões | Itens históricos | Lacunas preenchidas na síntese |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 6 | 100 | 0 | Vias orbitárias, conexões petrosa e vertebral e suprimento do VI par |
+| 2 | 13 | 100 | 65 | Origens arteriais do arco, estapedial, divisões da ACI e fusão do topo basilar |
+| 3 | 10 | 100 | 50 | Variantes da ACA, perfurantes talâmicas, tríade coroidea e síndromes cruzadas |
+| 4 | 8 | 100 | 40 | Ângulo venoso, drenagem cerebelar e complicações da DVA |
+| 5 | 7 | 100 | 35 | Aportes radiculopiais e cervicais, sulcais, cesta do cone e shunts espinais |
+| 6 | 8 | 100 | 40 | Borden, direção da drenagem e preservação da veia de Labbé |
+| 7 | 10 | 100 | 50 | ARUBA, latência da radioscirurgia, escores de aneurisma e índice de Lindegaard |
+| 8 | 10 | 100 | 50 | Seleção em MeVO, ordem de tratamento no tandem e efeito snowplow |
+| 9 | 10 | 100 | 50 | Causalidade da lesão renal, comportamento de embolizantes e perda de fluxo |
+| 10 | 8 | 100 | 40 | Epistaxe posterior, Shamblin, paraganglioma vagal e seleção pediátrica |
+| 11 | 8 | 100 | 40 | Critérios diagnósticos em DFM, RCVS e HHT |
+| 12 | 12 | 100 | 59 | População, desfechos e interpretação de DISTAL, ESCAPE-MeVO, CREST-2 e TO-ACT |
+| 13 | 10 | 100 | 50 | EVT pediátrica, viés na história natural e distinção entre evidência e consenso na HSA |
+
+O cotejo de ensaios e diretrizes incluiu desfechos nos intervalos publicados e a população de cada recomendação. [ACR sobre contraste](https://www.acr.org/clinical-resources/clinical-tools-and-reference/contrast-manual) · [DISTAL](https://pubmed.ncbi.nlm.nih.gov/39908430/) · [DISTAL em 12 meses](https://pubmed.ncbi.nlm.nih.gov/42105785/) · [ESCAPE-MeVO](https://pubmed.ncbi.nlm.nih.gov/39908448/) · [CREST-2](https://doi.org/10.1056/NEJMoa2508800) · [TO-ACT](https://pubmed.ncbi.nlm.nih.gov/32421159/) · [AHA/ASA AVC 2026](https://doi.org/10.1161/STR.0000000000000513) · [Diretriz europeia de HSA 2026](https://doi.org/10.1093/esj/aakag043)
+
+Os 43 PDFs do acervo abriram e todos os recortes indexados apontaram para páginas existentes. As 647 figuras curriculares têm âncora no corpo das aulas. A revisão de referências abrangeu 511 entradas por aula e a proveniência dos recortes disponíveis. O conjunto de flashcards do curso contém 160 cartões, 20 por bloco de 1 a 8.

@@ -201,7 +201,7 @@ export default function Course() {
         {finalBlock && <Link to={finalReviewLink()} onClick={follow}>Revisões finais</Link>}
       </nav>
       <h2 tabIndex={-1} ref={heading}>{finalBlock ? `Bloco ${finalBlock.id} · ${finalBlock.title}` : 'Revisões finais'}</h2>
-      {finalBlock ? <FinalReview key={finalBlock.id} block={finalBlock} questions={data?.questions}
+      {finalBlock ? <FinalReview key={finalBlock.id} block={finalBlock} data={data}
         failed={ready?.error} lessonLink={(id) => courseLink(finalBlock.id, id, 'revisao')}
         quizLink={courseLink(finalBlock.id, 'todos', 'questoes')} onFollow={follow} /> : <ol className="nri-lesson-list">
         {blocks.map((item) => <li key={item.id}>

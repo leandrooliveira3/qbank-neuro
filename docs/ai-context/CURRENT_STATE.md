@@ -1,3 +1,7 @@
+## 02/12/2026 — Conceitos nas revisões finais do Curso NRI
+
+As 13 revisões finais abrem os pontos das aulas e exibem enunciado, gabarito, justificativa e referência disponível por questão. O cotejo ampliou 42 sínteses e corrigiu a resolução do componente de vistas salvas no build Windows. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).
+
 ## 27/11/2026 — Agendamento e criação contínua de flashcards
 
 Os perfis de revisão afetam também a primeira avaliação. Errei agenda nova tentativa em 10 minutos. O limite diário é compartilhado entre decks e se baseia em cartões distintos avaliados no dia, com reapresentação dos erros já contabilizados quando vencidos. Abrir uma sessão não desloca datas. O estudo livre não agenda cartões. Criação manual e geração por IA permanecem abertas após salvar.

@@ -103,7 +103,7 @@ test('navega pelas 13 revisões finais e encontra a mesma pegadinha na aula', as
     const table = index.getByRole('table');
     await expect(table.getByRole('row')).toHaveCount(block.lessons.length + 1);
     await expect(index.getByText('100 questões do bloco mapeadas por aula')).toBeVisible();
-    const buttons = table.getByRole('button', { name: /Ver conceitos de/ });
+    const buttons = table.getByRole('button', { name: /Ver conceitos da aula e de/ });
     await expect(buttons).toHaveCount(block.lessons.length);
     const counts = await buttons.allTextContents();
     expect(counts.reduce((total, label) => total + Number(label.match(/\d+/)?.[0]), 0)).toBe(100);
@@ -111,7 +111,13 @@ test('navega pelas 13 revisões finais e encontra a mesma pegadinha na aula', as
     await first.click();
     const expanded = table.getByRole('button', { name: /Recolher conceitos/ });
     await expect(expanded).toHaveAttribute('aria-expanded', 'true');
-    await expect(table.locator('.nri-final-bank-notes li').first()).toContainText(/Quest(?:ão|ões) .* do bloco/);
+    const question = table.locator('.nri-final-bank-notes > li').first();
+    await expect(question).toContainText(/Questão .* do bloco/);
+    await expect(question).toContainText(/Gabarito [A-E]/);
+    await expect(question.locator('.nri-final-question')).not.toBeEmpty();
+    const points = table.getByText(/^Pontos da aula \(\d+\)$/);
+    await points.click();
+    await expect(table.locator('.nri-final-points dd').first()).toBeVisible();
     await expanded.click();
     await expect(table.locator('.nri-final-bank-notes')).toHaveCount(0);
     for (const lesson of block.lessons) {
@@ -128,6 +134,13 @@ test('navega pelas 13 revisões finais e encontra a mesma pegadinha na aula', as
   }
   await index.getByRole('link', { name: /^Bloco 2 / }).click();
   const link = index.getByRole('link', { name: /^2E ·/ });
+  await index.getByRole('row').filter({ has: index.getByRole('link', { name: /^2A ·/ }) })
+    .getByRole('button', { name: /Ver conceitos/ }).click();
+  const historical = index.locator('.nri-final-bank-notes > li')
+    .filter({ hasText: 'Qual arco aórtico embrionário contribui principalmente' });
+  await expect(historical).toContainText('Gabarito C · Terceiro');
+  await historical.getByText('Comentários das alternativas').click();
+  await expect(historical.getByText(/contribui para o arco aórtico esquerdo/i)).toBeVisible();
   const trap = await index.getByRole('row').filter({ has: page.getByRole('link', { name: /^2E ·/ }) }).getByRole('cell').nth(1).innerText();
   await link.click();
   await expect(course.getByRole('row').filter({ hasText: 'Pegadinha de prova' })).toContainText(trap);

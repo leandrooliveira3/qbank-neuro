@@ -1,3 +1,7 @@
+## 02/12/2026 — Revisão por aula e por questão
+
+O conteúdo nativo está acessível nas 13 revisões finais. A próxima etapa documental é associar questões de provas externas à edição e ao gabarito oficial quando o acervo estiver disponível. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).
+
 ## 21/11/2026 — Revisão curricular e visual dos 13 blocos NRI
 
 Auditoria curricular e visual dos 13 blocos registrada. A próxima frente de conteúdo é a validação científica por alternativa e o cotejo das figuras que não constam das exportações. [Registro](../neuro3d-curso-nri-auditoria-final.md).
