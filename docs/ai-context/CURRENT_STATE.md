@@ -1,3 +1,7 @@
+## 05/12/2026 — Importação na Comunidade
+
+A Central de Troca lista os bancos do amigo confirmado e grava as cópias em uma transação no Supabase. O identificador por destinatário e item de origem mantém novas tentativas sem duplicatas e conserva a edição e o estudo da cópia. A importação atualiza o cache local sem substituir itens que já estão no dispositivo. Imagens continuam vinculadas às URLs de origem.
+
 ## 02/12/2026 — Conceitos nas revisões finais do Curso NRI
 
 As 13 revisões finais abrem os pontos das aulas e exibem enunciado, gabarito, justificativa e referência disponível por questão. O cotejo ampliou 42 sínteses e corrigiu a resolução do componente de vistas salvas no build Windows. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).

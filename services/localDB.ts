@@ -1,5 +1,6 @@
 import type { Flashcard } from '../types';
 import { flashcardMutation, type FlashcardMutation } from './flashcardSync';
+import type { CommunityContentType } from './communityImport';
 
 const DB_NAME = 'NeuroQBank_Local';
 const DB_VERSION = 19; // Increment version for new store
@@ -100,17 +101,18 @@ class LocalDB {
     });
   }
 
-  private async flashcardTransaction(
-    write: (cards: IDBObjectStore, queue: IDBObjectStore) => void,
+  private async transactionWithQueue(
+    table: string,
+    write: (items: IDBObjectStore, queue: IDBObjectStore) => void,
   ): Promise<void> {
     await this.init();
     return new Promise((resolve, reject) => {
-      const tx = this.db!.transaction(['flashcards', 'sync_queue'], 'readwrite');
+      const tx = this.db!.transaction([table, 'sync_queue'], 'readwrite');
       let writeError: unknown;
       tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(writeError ?? tx.error ?? new Error('Falha ao gravar flashcards neste dispositivo.'));
+      tx.onabort = () => reject(writeError ?? tx.error ?? new Error('Falha ao gravar os dados neste dispositivo.'));
       try {
-        write(tx.objectStore('flashcards'), tx.objectStore('sync_queue'));
+        write(tx.objectStore(table), tx.objectStore('sync_queue'));
       } catch (error) {
         writeError = error;
         tx.abort();
@@ -118,9 +120,25 @@ class LocalDB {
     });
   }
 
+  async cacheCommunityItems(table: CommunityContentType, rows: { id: string }[]): Promise<void> {
+    await this.transactionWithQueue(table, (store, queue) => {
+      const pending = queue.getAll();
+      pending.onsuccess = () => {
+        const pendingIds = new Set(pending.result.filter(item => item.table === table).map(item => item.data?.id));
+        for (const row of rows) {
+          if (pendingIds.has(row.id)) continue;
+          const existing = store.getKey(row.id);
+          existing.onsuccess = () => {
+            if (existing.result === undefined) store.add(row);
+          };
+        }
+      };
+    });
+  }
+
   async saveFlashcardMutations(items: FlashcardMutation[]): Promise<void> {
     if (!items.length) return;
-    await this.flashcardTransaction((cards, queue) => {
+    await this.transactionWithQueue('flashcards', (cards, queue) => {
       for (const item of items) {
         if (item.action === 'delete') cards.delete(item.data.id);
         else cards.put(item.data);
@@ -131,7 +149,7 @@ class LocalDB {
 
   async reconcileFlashcards(userId: string, remoteCards: Flashcard[], snapshotStartedAt: number) {
     const remoteIds = new Set(remoteCards.map(card => card.id));
-    await this.flashcardTransaction((cards, queue) => {
+    await this.transactionWithQueue('flashcards', (cards, queue) => {
       const pending = queue.getAll();
       pending.onsuccess = () => {
         const pendingIds = new Set(pending.result
@@ -166,7 +184,7 @@ class LocalDB {
   }
 
   async clearNonFlashcardSyncQueue(): Promise<void> {
-    await this.flashcardTransaction((_cards, queue) => {
+    await this.transactionWithQueue('flashcards', (_cards, queue) => {
       const cursor = queue.openCursor();
       cursor.onsuccess = () => {
         const entry = cursor.result;

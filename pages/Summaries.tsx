@@ -70,8 +70,10 @@ export const Summaries: React.FC = () => {
 
   useEffect(() => {
     loadData();
-    // window.addEventListener('neuro_sync_completed', loadData);
-    // return () => window.removeEventListener('neuro_sync_completed', loadData);
+    if (activeTab === 'my_summaries') {
+        window.addEventListener('neuro_sync_completed', loadData);
+        return () => window.removeEventListener('neuro_sync_completed', loadData);
+    }
   }, [user?.id, activeTab]);
 
   const loadData = async () => {
@@ -384,10 +386,10 @@ export const Summaries: React.FC = () => {
   };
 
   const filteredSummaries = useMemo(() => {
-      return summaries.filter(s => 
-          s.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-          s.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          s.category.toLowerCase().includes(searchTerm.toLowerCase())
+      const query = searchTerm.toLowerCase();
+      return summaries.filter(summary =>
+          [summary.title, summary.content, summary.category, summary.bank_name || 'Meus Resumos']
+              .some(value => value?.toLowerCase().includes(query))
       );
   }, [summaries, searchTerm]);
 
@@ -474,6 +476,9 @@ export const Summaries: React.FC = () => {
                                         <h3 className="font-black text-sm text-slate-900 dark:text-white mb-1 line-clamp-2 leading-tight">{s.title}</h3>
                                         <div className="flex items-center gap-2 mb-3">
                                             <span className="text-[8px] font-bold bg-slate-100 dark:bg-zinc-900 px-2 py-0.5 rounded text-slate-500 uppercase">{s.category}</span>
+                                            {s.bank_name && s.bank_name !== 'Meus Resumos' && (
+                                                <span title={s.bank_name} className="truncate text-[8px] font-bold text-slate-500">{s.bank_name}</span>
+                                            )}
                                             <span className="text-[8px] font-bold text-slate-400 flex items-center gap-1"><Calendar className="h-2.5 w-2.5" /> {new Date(s.last_edited).toLocaleDateString()}</span>
                                         </div>
                                         

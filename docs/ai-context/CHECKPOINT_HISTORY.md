@@ -209,3 +209,7 @@ Unificadas as regras de agendamento e seleção. Cobertos os três perfis, reapr
 ## 02/12/2026 — Cotejo das revisões finais do Curso NRI
 
 Foram ampliadas 42 sínteses nos 13 blocos. A revisão passou a reunir pontos das 120 aulas e o contexto das 1.300 questões. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).
+
+## 05/12/2026 — Importação na Comunidade
+
+Importação de questões, flashcards e resumos corrigida na Central de Troca. A migração protege a aceitação de amizade e permite a leitura dos resumos de origem pelo fluxo de importação. Validação SQL cobre 1.205 questões em um lote, mídias referenciadas, agendamento de flashcards, resumos, repetição e permissões.

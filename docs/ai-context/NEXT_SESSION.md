@@ -1,3 +1,7 @@
+## 05/12/2026 — Importação na Comunidade
+
+Para verificar a Comunidade, execute `supabase/tests/community_import.sql` depois da migração `20261205220852_community_import.sql`. O teste usa dados temporários e reverte o lote. Ao ajustar a tela, confira os destinos Questões, Flashcards e Resumos e preserve a deduplicação das novas importações.
+
 ## 02/12/2026 — Continuidade das revisões finais do Curso NRI
 
 Use a revisão final por bloco para conferir os pontos da aula, o contexto das questões e a análise dos distratores. Quando houver um dump externo de provas, coteje instituição, edição, questão, eventual anulação e gabarito oficial antes de incorporar os conceitos. Preserve os IDs e versões das tentativas. [Registro do cotejo](../neuro3d-curso-nri-auditoria-final.md).

@@ -1,8 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Layout } from '../components/Layout';
 import { useAuthStore } from '../store/useAuthStore';
 import { supabase } from '../services/supabase';
-import { localDB } from '../services/localDB';
+import {
+  cacheImportedCommunityItems, communityContentLabels, getCommunityBanks, importCommunityBanks,
+  type CommunityBanks, type CommunityContentType,
+} from '../services/communityImport';
 import { syncEngine } from '../services/syncEngine';
 import { 
   Users, Search, UserPlus, Check, X, Loader2, 
@@ -24,13 +27,21 @@ export const Comunidade: React.FC = () => {
   const [exploreResults, setExploreResults] = useState<any[]>([]); 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFriend, setSelectedFriend] = useState<any | null>(null);
-  const [friendStats, setFriendStats] = useState<any>(null);
+  const [friendAccuracy, setFriendAccuracy] = useState<number | null>(null);
+  const [friendBanks, setFriendBanks] = useState<CommunityBanks | null>(null);
+  const [bankLoadError, setBankLoadError] = useState(false);
+  const [bankReload, setBankReload] = useState(0);
+  const [importFeedback, setImportFeedback] = useState<{ message: string; error?: boolean } | null>(null);
+  const importInFlight = useRef(false);
   const [importing, setImporting] = useState(false);
   
   // Selection Logic
-  const [availableBanks, setAvailableBanks] = useState<{name: string, count: number}[]>([]);
-  const [showBankSelection, setShowBankSelection] = useState<string | null>(null); 
+  const [showBankSelection, setShowBankSelection] = useState<CommunityContentType | null>(null);
   const [selectedBanksToImport, setSelectedBanksToImport] = useState<Set<string>>(new Set());
+
+  const availableBanks = showBankSelection ? friendBanks?.[showBankSelection] ?? [] : [];
+  const countContent = (type: CommunityContentType) =>
+      friendBanks ? (friendBanks[type] ?? []).reduce((total, bank) => total + bank.count, 0) : '—';
 
   // Store IDs for filtering explore tab
   const [friendIdsSet, setFriendIdsSet] = useState<Set<string>>(new Set());
@@ -49,8 +60,36 @@ export const Comunidade: React.FC = () => {
   }, [activeTab, friendIdsSet, sentRequestIdsSet, requests]);
 
   useEffect(() => {
-      if (selectedFriend) fetchFriendStats(selectedFriend.id);
-  }, [selectedFriend]);
+      if (!selectedFriend || !user?.id) return;
+      const controller = new AbortController();
+      const friendId = selectedFriend.id;
+      getCommunityBanks(friendId, controller.signal)
+          .then(banks => { if (!controller.signal.aborted) setFriendBanks(banks); })
+          .catch(() => { if (!controller.signal.aborted) setBankLoadError(true); });
+
+      const countAnswers = async () => {
+          const [all, correct] = await Promise.all([
+              supabase.from('user_answers').select('id', { count: 'exact', head: true })
+                  .eq('user_id', friendId).abortSignal(controller.signal),
+              supabase.from('user_answers').select('id', { count: 'exact', head: true })
+                  .eq('user_id', friendId).eq('is_correct', true).abortSignal(controller.signal),
+          ]);
+          if (!controller.signal.aborted && !all.error && !correct.error) {
+              setFriendAccuracy(all.count ? Math.round((correct.count ?? 0) / all.count * 100) : 0);
+          }
+      };
+      void countAnswers();
+      return () => controller.abort();
+  }, [selectedFriend, user?.id, bankReload]);
+
+  const openFriend = (friend: typeof selectedFriend) => {
+      setSelectedFriend(friend);
+      setFriendBanks(null);
+      setFriendAccuracy(null);
+      setBankLoadError(false);
+      setShowBankSelection(null);
+      setImportFeedback(null);
+  };
 
   const fetchFriends = async () => {
     if (!user) return;
@@ -164,172 +203,58 @@ export const Comunidade: React.FC = () => {
   };
 
   const respondRequest = async (friendshipId: string, accept: boolean) => {
-      if (accept) { 
-          await supabase.from('friendships').update({ status: 'accepted' }).eq('id', friendshipId); 
-          fetchFriends(); 
-      } 
-      else { 
-          await supabase.from('friendships').delete().eq('id', friendshipId); 
+      if (accept) {
+          const { data, error } = await supabase.from('friendships')
+              .update({ status: 'accepted' }).eq('id', friendshipId).select('id');
+          if (error || !data.length) alert('Não foi possível aceitar a solicitação de amizade.');
+          else void fetchFriends();
+      } else {
+          const { error } = await supabase.from('friendships').delete().eq('id', friendshipId);
+          if (error) alert('Não foi possível recusar a solicitação de amizade.');
       }
-      fetchIncomingRequests();
+      void fetchIncomingRequests();
   };
 
-  const fetchFriendStats = async (friendId: string) => {
-      setFriendStats(null);
-      const { count: qCount } = await supabase.from('questions').select('*', { count: 'exact', head: true }).eq('created_by', friendId);
-      const { count: cCount } = await supabase.from('flashcards').select('*', { count: 'exact', head: true }).eq('user_id', friendId);
-      const { count: sCount } = await supabase.from('summaries').select('*', { count: 'exact', head: true }).eq('user_id', friendId);
-      const { data: answers } = await supabase.from('user_answers').select('is_correct').eq('user_id', friendId);
-
-      let accuracy = 0;
-      if (answers && answers.length > 0) {
-          const correct = answers.filter(a => a.is_correct).length;
-          accuracy = Math.round((correct / answers.length) * 100);
-      }
-
-      setFriendStats({
-          questions: qCount || 0,
-          cards: cCount || 0,
-          summaries: sCount || 0,
-          accuracy
-      });
-  };
-
-  const prepareImport = async (type: 'questions' | 'flashcards' | 'summaries') => {
-      if (!selectedFriend) return;
-      setImporting(true);
-      setAvailableBanks([]);
+  const prepareImport = (type: CommunityContentType) => {
       setSelectedBanksToImport(new Set());
-      try {
-          const targetTable = type;
-          const userCol = type === 'questions' ? 'created_by' : 'user_id';
-          
-          // Use offset pagination to avoid dropped rows
-          const allData: any[] = [];
-          const PAGE_SIZE = 1000;
-          let page = 0;
-          let hasMore = true;
-          
-          while (hasMore) {
-              const { data, error } = await supabase
-                  .from(targetTable)
-                  .select('id, bank_name')
-                  .eq(userCol, selectedFriend.id)
-                  .order('id', { ascending: true })
-                  .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
-                  
-              if (error) {
-                  hasMore = false;
-                  break;
-              }
-              
-              if (data && data.length > 0) {
-                  allData.push(...data);
-                  hasMore = data.length === PAGE_SIZE;
-                  page++;
-              } else {
-                  hasMore = false;
-              }
-          }
-          
-          if (allData.length > 0) {
-              const bankCounts: Record<string, number> = {};
-              allData.forEach((item: any) => {
-                  const bName = item.bank_name || (type === 'questions' ? 'Geral' : type === 'flashcards' ? 'Principal' : 'Meus Resumos');
-                  bankCounts[bName] = (bankCounts[bName] || 0) + 1;
-              });
-              setAvailableBanks(Object.entries(bankCounts).map(([name, count]) => ({ name, count })));
-              setShowBankSelection(type);
-          } else {
-              alert("Nenhum item encontrado neste banco.");
-          }
-      } catch (e) {
-          console.error(e);
-      } finally {
-          setImporting(false);
-      }
+      setImportFeedback(null);
+      setShowBankSelection(type);
   };
 
   const confirmImport = async () => {
-      if (!user || !selectedFriend || !showBankSelection) return;
-      if (selectedBanksToImport.size === 0) {
-          alert("Selecione pelo menos um banco.");
-          return;
-      }
+      if (!user || !selectedFriend || !showBankSelection || !selectedBanksToImport.size || importInFlight.current) return;
+      importInFlight.current = true;
       setImporting(true);
+      setImportFeedback(null);
+      const type = showBankSelection;
       try {
-          const type = showBankSelection;
-          const targetTable = type;
-          const userCol = type === 'questions' ? 'created_by' : 'user_id';
-          const defaultBankName = type === 'questions' ? 'Geral' : type === 'flashcards' ? 'Principal' : 'Meus Resumos';
-          const banks = Array.from(selectedBanksToImport);
-          
-          // Use offset pagination
-          const allData: any[] = [];
-          const PAGE_SIZE = 1000;
-          let page = 0;
-          let hasMore = true;
-          
-          while (hasMore) {
-              const { data, error } = await supabase
-                  .from(targetTable)
-                  .select('*')
-                  .eq(userCol, selectedFriend.id)
-                  .order('id', { ascending: true })
-                  .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
-                  
-              if (error) {
-                  if (page === 0) throw error;
-                  hasMore = false;
-                  break;
-              }
-              
-              if (data && data.length > 0) {
-                  allData.push(...data);
-                  hasMore = data.length === PAGE_SIZE;
-                  page++;
-              } else {
-                  hasMore = false;
-              }
-          }
-          
-          const filteredData = allData.filter((item: any) => {
-              const itemBank = item.bank_name || defaultBankName;
-              return banks.includes(itemBank);
-          });
-          if (filteredData.length === 0) {
-              alert("Erro: Itens não encontrados.");
+          const { imported, ids } = await importCommunityBanks(selectedFriend.id, type, [...selectedBanksToImport]);
+          if (!ids.length) {
+              setImportFeedback({ message: 'Os bancos selecionados estão vazios ou foram removidos.', error: true });
               return;
           }
-          const newItems = filteredData.map((item: any) => {
-              const newItem = { ...item, id: crypto.randomUUID() };
-              
-              if (type === 'questions') {
-                  newItem.created_by = user.id;
-                  if (newItem.alternatives) newItem.alternatives = newItem.alternatives.map((alt: any) => ({ ...alt, id: crypto.randomUUID() }));
-              } 
-              else if (type === 'flashcards') {
-                  newItem.user_id = user.id;
-                  // RESET SRS FOR IMPORTED CARDS
-                  newItem.status = 'new';
-                  newItem.interval = 0;
-                  newItem.ease_factor = 2.5;
-                  newItem.repetitions = 0;
-                  newItem.next_review = new Date().toISOString();
-                  newItem.last_review = null;
-              }
-              else {
-                  newItem.user_id = user.id;
-              }
-              return newItem;
-          });
-          await syncEngine.bulkEnqueue(targetTable, newItems);
-          alert(`${newItems.length} itens importados com sucesso! Já estão na sua fila.`);
+
+          let cached = true;
+          try {
+              await cacheImportedCommunityItems(type, user.id, ids);
+          } catch {
+              cached = false;
+              void syncEngine.startSync(false, true);
+          }
+          const existing = ids.length - imported;
+          const message = [
+              imported ? `${imported} ${imported === 1 ? 'item importado' : 'itens importados'}.` : '',
+              existing ? `${existing} ${existing === 1 ? 'item já estava' : 'itens já estavam'} na sua conta.` : '',
+              cached ? '' : 'Salvo na nuvem. A atualização neste dispositivo ainda está pendente.',
+          ].filter(Boolean).join(' ');
           setShowBankSelection(null);
-      } catch (e: any) {
-          alert("Erro na importação: " + e.message);
+          setImportFeedback({ message });
+      } catch (error) {
+          const detail = error instanceof Error ? error.message : '';
+          setImportFeedback({ message: `Não foi possível confirmar a importação. ${detail}`.trim(), error: true });
       } finally {
           setImporting(false);
+          importInFlight.current = false;
       }
   };
 
@@ -351,9 +276,9 @@ export const Comunidade: React.FC = () => {
       <div className="h-full flex flex-col space-y-4 overflow-hidden w-full p-4 md:p-6 relative">
         
         <div className="flex bg-slate-100 dark:bg-zinc-950 p-1 rounded-2xl border border-slate-200 dark:border-zinc-900 w-full md:w-fit shrink-0 overflow-x-auto no-scrollbar">
-            <button onClick={() => { setActiveTab('friends'); setSelectedFriend(null); }} className={`flex-1 md:flex-none px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center justify-center transition-all ${activeTab === 'friends' && !selectedFriend ? 'bg-white dark:bg-zinc-800 text-primary shadow-sm' : 'text-slate-500'}`}><Users className="h-3.5 w-3.5 mr-2" /> Meus Amigos</button>
-            <button onClick={() => { setActiveTab('explore'); setSelectedFriend(null); }} className={`flex-1 md:flex-none px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center justify-center transition-all ${activeTab === 'explore' ? 'bg-white dark:bg-zinc-800 text-primary shadow-sm' : 'text-slate-500'}`}><Search className="h-3.5 w-3.5 mr-2" /> Explorar</button>
-            <button onClick={() => { setActiveTab('requests'); setSelectedFriend(null); }} className={`flex-1 md:flex-none px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center justify-center transition-all ${activeTab === 'requests' ? 'bg-white dark:bg-zinc-800 text-primary shadow-sm' : 'text-slate-500'}`}><UserPlus className="h-3.5 w-3.5 mr-2" /> Solicitações {requests.length > 0 && <span className="ml-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[7px]">{requests.length}</span>}</button>
+            <button disabled={importing} onClick={() => { setActiveTab('friends'); setSelectedFriend(null); }} className={`flex-1 md:flex-none px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center justify-center transition-all ${activeTab === 'friends' && !selectedFriend ? 'bg-white dark:bg-zinc-800 text-primary shadow-sm' : 'text-slate-500'}`}><Users className="h-3.5 w-3.5 mr-2" /> Meus Amigos</button>
+            <button disabled={importing} onClick={() => { setActiveTab('explore'); setSelectedFriend(null); }} className={`flex-1 md:flex-none px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center justify-center transition-all ${activeTab === 'explore' ? 'bg-white dark:bg-zinc-800 text-primary shadow-sm' : 'text-slate-500'}`}><Search className="h-3.5 w-3.5 mr-2" /> Explorar</button>
+            <button disabled={importing} onClick={() => { setActiveTab('requests'); setSelectedFriend(null); }} className={`flex-1 md:flex-none px-6 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center justify-center transition-all ${activeTab === 'requests' ? 'bg-white dark:bg-zinc-800 text-primary shadow-sm' : 'text-slate-500'}`}><UserPlus className="h-3.5 w-3.5 mr-2" /> Solicitações {requests.length > 0 && <span className="ml-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[7px]">{requests.length}</span>}</button>
         </div>
 
         <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
@@ -371,7 +296,7 @@ export const Comunidade: React.FC = () => {
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                             {friends.map(f => (
-                                <div key={f.id} onClick={() => setSelectedFriend(f)} className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-900 p-5 rounded-2xl shadow-sm hover:border-primary transition-all cursor-pointer group">
+                                <div key={f.id} onClick={() => openFriend(f)} className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-900 p-5 rounded-2xl shadow-sm hover:border-primary transition-all cursor-pointer group">
                                     <div className="flex items-center gap-4">
                                         <div className="h-12 w-12 rounded-xl bg-slate-100 dark:bg-zinc-800 overflow-hidden flex items-center justify-center border border-slate-200 dark:border-zinc-700">
                                             {f.avatar_url ? <img src={f.avatar_url} className="w-full h-full object-cover" /> : <User className="h-5 w-5 text-slate-400" />}
@@ -395,16 +320,16 @@ export const Comunidade: React.FC = () => {
             {/* VIEW: PERFIL AMIGO */}
             {selectedFriend && (
                 <div className="h-full flex flex-col bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-900 rounded-[2rem] overflow-hidden shadow-xl animate-in slide-in-from-right-4 relative max-w-5xl mx-auto w-full">
-                    {/* ... (Existing Profile View with Bank Selection) ... */}
                     {showBankSelection && (
                         <div className="absolute inset-0 z-50 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-sm flex flex-col p-6 animate-in fade-in">
                             <div className="flex justify-between items-center mb-6">
-                                <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-2"><Download className="h-4 w-4 text-primary" /> Importar {showBankSelection}</h3>
-                                <button onClick={() => setShowBankSelection(null)} className="p-2 bg-slate-100 dark:bg-zinc-900 rounded-full"><X className="h-4 w-4" /></button>
+                                <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-2"><Download className="h-4 w-4 text-primary" /> Importar {communityContentLabels[showBankSelection]}</h3>
+                                <button aria-label="Fechar seleção" disabled={importing} onClick={() => { setShowBankSelection(null); setImportFeedback(null); }} className="p-2 bg-slate-100 dark:bg-zinc-900 rounded-full"><X className="h-4 w-4" /></button>
                             </div>
                             <div className="flex-1 overflow-y-auto custom-scrollbar space-y-2 mb-4">
+                                {availableBanks.length === 0 && <p className="text-sm text-slate-500">Nenhum item disponível neste tipo de conteúdo.</p>}
                                 {availableBanks.map(b => (
-                                    <div key={b.name} onClick={() => toggleBankSelection(b.name)} className={`p-4 rounded-xl border-2 cursor-pointer flex justify-between items-center transition-all ${selectedBanksToImport.has(b.name) ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-500' : 'bg-slate-50 dark:bg-zinc-900 border-slate-100 dark:border-zinc-800'}`}>
+                                    <button type="button" key={b.name} disabled={importing} aria-pressed={selectedBanksToImport.has(b.name)} onClick={() => toggleBankSelection(b.name)} className={`w-full text-left p-4 rounded-xl border-2 cursor-pointer flex justify-between items-center transition-all ${selectedBanksToImport.has(b.name) ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-500' : 'bg-slate-50 dark:bg-zinc-900 border-slate-100 dark:border-zinc-800'}`}>
                                         <div className="flex items-center gap-3">
                                             <Folder className={`h-5 w-5 ${selectedBanksToImport.has(b.name) ? 'text-indigo-500' : 'text-slate-400'}`} />
                                             <div>
@@ -413,10 +338,11 @@ export const Comunidade: React.FC = () => {
                                             </div>
                                         </div>
                                         {selectedBanksToImport.has(b.name) ? <CheckSquare className="h-5 w-5 text-indigo-500" /> : <Square className="h-5 w-5 text-slate-300" />}
-                                    </div>
+                                    </button>
                                 ))}
                             </div>
-                            <button onClick={confirmImport} disabled={importing} className="w-full bg-primary text-white py-4 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl flex justify-center items-center gap-2 disabled:opacity-50">
+                            {importFeedback && <p role="alert" className="mb-3 text-sm text-red-600">{importFeedback.message}</p>}
+                            <button onClick={confirmImport} disabled={importing || !selectedBanksToImport.size} className="w-full bg-primary text-white py-4 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl flex justify-center items-center gap-2 disabled:opacity-50">
                                 {importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} IMPORTAR SELECIONADOS
                             </button>
                         </div>
@@ -438,7 +364,7 @@ export const Comunidade: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                        <button onClick={() => setSelectedFriend(null)} className="p-2 text-slate-400 hover:text-red-500"><X className="h-6 w-6" /></button>
+                        <button aria-label="Fechar perfil" disabled={importing} onClick={() => openFriend(null)} className="p-2 text-slate-400 hover:text-red-500"><X className="h-6 w-6" /></button>
                     </div>
 
                     <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
@@ -460,36 +386,47 @@ export const Comunidade: React.FC = () => {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             <div className="p-4 bg-slate-50 dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800">
                                 <p className="text-[8px] font-black uppercase text-slate-400 mb-1">Acurácia Global</p>
-                                <div className="text-2xl font-black text-emerald-500">{friendStats?.accuracy || 0}%</div>
+                                <div className="text-2xl font-black text-emerald-500">{friendAccuracy === null ? '—' : `${friendAccuracy}%`}</div>
                             </div>
                             <div className="p-4 bg-slate-50 dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800">
                                 <p className="text-[8px] font-black uppercase text-slate-400 mb-1">Questões Criadas</p>
-                                <div className="text-2xl font-black text-primary">{friendStats?.questions || 0}</div>
+                                <div className="text-2xl font-black text-primary">{countContent('questions')}</div>
                             </div>
                             <div className="p-4 bg-slate-50 dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800">
                                 <p className="text-[8px] font-black uppercase text-slate-400 mb-1">Flashcards</p>
-                                <div className="text-2xl font-black text-blue-500">{friendStats?.cards || 0}</div>
+                                <div className="text-2xl font-black text-blue-500">{countContent('flashcards')}</div>
                             </div>
                             <div className="p-4 bg-slate-50 dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800">
                                 <p className="text-[8px] font-black uppercase text-slate-400 mb-1">Resumos</p>
-                                <div className="text-2xl font-black text-purple-500">{friendStats?.summaries || 0}</div>
+                                <div className="text-2xl font-black text-purple-500">{countContent('summaries')}</div>
                             </div>
                         </div>
 
                         <div className="bg-slate-900 text-white rounded-[2rem] p-6 shadow-lg">
                             <h3 className="text-sm font-black uppercase tracking-widest mb-6 flex items-center gap-2"><Download className="h-4 w-4 text-emerald-400" /> Central de Troca</h3>
+                            {!friendBanks && !bankLoadError && <p role="status" className="mb-3 text-sm">Carregando bancos…</p>}
+                            {bankLoadError && (
+                                <div className="mb-3 flex items-center gap-3 text-sm">
+                                    <p role="alert">Não foi possível carregar os bancos.</p>
+                                    <button type="button" className="underline" onClick={() => {
+                                        setBankLoadError(false);
+                                        setBankReload(value => value + 1);
+                                    }}>Tentar novamente</button>
+                                </div>
+                            )}
+                            {!showBankSelection && importFeedback && <p role="status" className="mb-3 text-sm">{importFeedback.message}</p>}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <button onClick={() => prepareImport('questions')} disabled={importing} className="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-left transition-all disabled:opacity-50">
+                                <button onClick={() => prepareImport('questions')} disabled={!friendBanks || importing} className="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-left transition-all disabled:opacity-50">
                                     <BookOpen className="h-6 w-6 text-primary mb-2" />
                                     <p className="font-black text-[10px] uppercase">Importar Questões</p>
                                     <p className="text-[8px] opacity-60">Escolher Bancos</p>
                                 </button>
-                                <button onClick={() => prepareImport('flashcards')} disabled={importing} className="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-left transition-all disabled:opacity-50">
+                                <button onClick={() => prepareImport('flashcards')} disabled={!friendBanks || importing} className="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-left transition-all disabled:opacity-50">
                                     <Layers className="h-6 w-6 text-blue-400 mb-2" />
                                     <p className="font-black text-[10px] uppercase">Importar Flashcards</p>
                                     <p className="text-[8px] opacity-60">Escolher Decks</p>
                                 </button>
-                                <button onClick={() => prepareImport('summaries')} disabled={importing} className="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-left transition-all disabled:opacity-50">
+                                <button onClick={() => prepareImport('summaries')} disabled={!friendBanks || importing} className="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-left transition-all disabled:opacity-50">
                                     <FileText className="h-6 w-6 text-purple-400 mb-2" />
                                     <p className="font-black text-[10px] uppercase">Importar Resumos</p>
                                     <p className="text-[8px] opacity-60">Escolher Coleções</p>
