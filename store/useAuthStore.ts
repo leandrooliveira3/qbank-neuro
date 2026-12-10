@@ -1,5 +1,6 @@
 
 import { create } from 'zustand';
+import { isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
 import { UserProfile } from '../types';
 import { localDB } from '../services/localDB';
@@ -13,6 +14,29 @@ interface AuthState {
   logout: () => Promise<void>;
   checkSession: () => Promise<void>;
   updateProfile: (updates: Partial<UserProfile>) => void;
+}
+
+type CachedProfile = UserProfile & { status?: string; deleted_at?: string | null };
+
+const isActiveProfile = (profile: CachedProfile | null | undefined): profile is CachedProfile =>
+  Boolean(profile && profile.status !== 'pending' && !profile.deleted_at);
+
+async function getCachedProfile(): Promise<CachedProfile | null> {
+  const id = localStorage.getItem('neuro_last_user_id');
+  const profile = id ? await localDB.get('profiles', id) : null;
+  return isActiveProfile(profile) ? profile : null;
+}
+
+async function readSession() {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      supabase.auth.getSession(),
+      new Promise<null>((resolve) => { timeout = setTimeout(() => resolve(null), 3000); }),
+    ]);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 const updateLastSeen = async (userId: string) => {
@@ -82,9 +106,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       
       // Fallback para login offline se o dispositivo estiver desconectado
       if (!navigator.onLine) {
-        const localProfiles = await localDB.getAll('profiles');
-        const matched = localProfiles.find((p: any) => p.email?.trim().toLowerCase() === formattedEmail) 
-          || (localProfiles.length > 0 ? localProfiles[0] : null);
+        const cached = await getCachedProfile();
+        const matched = cached?.email?.trim().toLowerCase() === formattedEmail ? cached : null;
 
         if (matched) {
           localStorage.setItem('neuro_last_user_id', matched.id);
@@ -162,6 +185,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         }
       }
 
+      set({ loading: false });
       return { error: 'Falha na autenticação: Perfil não encontrado.' };
     } catch (e: any) {
       set({ loading: false });
@@ -191,102 +215,51 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   checkSession: async () => {
-    set({ loading: true });
     try {
-      let sessionUser: any = null;
-      try {
-        const { data } = await supabase.auth.getSession();
-        sessionUser = data?.session?.user;
-      } catch (err) {
-        console.warn("Falha ao obter sessão do Supabase (offline):", err);
+      const cached = await getCachedProfile();
+      const session = navigator.onLine ? await readSession() : null;
+      if (!session || isAuthRetryableFetchError(session.error)) {
+        if (cached) syncProfileToLocalStorage(cached);
+        set({ user: cached });
+        return;
       }
 
-      if (sessionUser) {
-        // 1. Carrega do LocalDB para renderização instantânea (Optimistic UI)
-        let localProfile = await localDB.get('profiles', sessionUser.id);
-        
-        if (localProfile) {
-            localStorage.setItem('neuro_last_user_id', localProfile.id);
-            set({ user: localProfile });
-        }
-
-        // 2. Se estiver online, busca a "Verdade" do servidor imediatamente para corrigir discrepâncias de Streak/XP
-        if (navigator.onLine) {
-            try {
-              const { data: remoteProfile } = await supabase
-                  .from('profiles')
-                  .select('*')
-                  .eq('id', sessionUser.id)
-                  .maybeSingle();
-
-              if (remoteProfile) {
-                  localProfile = {
-                      ...localProfile,
-                      xp: remoteProfile.xp ?? 0,
-                      level: remoteProfile.level ?? 1,
-                      rank: remoteProfile.rank ?? 'Estudante de Medicina',
-                      last_daily_bonus: remoteProfile.last_daily_bonus,
-                      streak_count: remoteProfile.streak_count ?? 0,
-                      achievements: remoteProfile.achievements ?? [],
-                      srs_profile: remoteProfile.srs_profile ?? 'standard',
-                      daily_limit: remoteProfile.daily_limit ?? 0,
-                      priority_config: remoteProfile.priority_config ?? null,
-                      role: remoteProfile.role,
-                      full_name: remoteProfile.full_name,
-                      avatar_url: remoteProfile.avatar_url,
-                      specialty: remoteProfile.specialty,
-                      id: remoteProfile.id
-                  };
-                  
-                  await localDB.put('profiles', localProfile);
-                  syncProfileToLocalStorage(localProfile);
-                  set({ user: localProfile });
-              }
-            } catch (err) {
-              console.warn("Falha ao atualizar perfil remoto:", err);
-            }
-        }
-          
-        if (localProfile) {
-          if (localProfile.status === 'pending' || localProfile.deleted_at) {
-             await supabase.auth.signOut();
-             set({ user: null });
-             return;
-          }
-          
-          if (navigator.onLine) {
-            setTimeout(() => syncEngine.startSync(), 500);
-            updateLastSeen(localProfile.id);
-          }
-        }
-      } else {
-        // Modo Offline ou token expirado sem internet:
-        // Verifica se há perfil armazenado localmente para manter a navegação do usuário ativa
-        const lastUserId = localStorage.getItem('neuro_last_user_id');
-        let offlineProfile: any = null;
-        if (lastUserId) {
-          offlineProfile = await localDB.get('profiles', lastUserId);
-        }
-        if (!offlineProfile) {
-          const allProfiles = await localDB.getAll('profiles');
-          if (allProfiles.length > 0) offlineProfile = allProfiles[0];
-        }
-
-        if (offlineProfile && (!navigator.onLine || !offlineProfile.deleted_at)) {
-          console.log("[Auth] Restaurando perfil ativo do cache local (modo offline):", offlineProfile.email);
-          set({ user: offlineProfile });
-        } else {
-          set({ user: null });
-        }
-      }
-    } catch (e) {
-      console.error("Erro ao validar sessão:", e);
-      const allProfiles = await localDB.getAll('profiles');
-      if (allProfiles.length > 0) {
-        set({ user: allProfiles[0] });
-      } else {
+      const sessionUser = session.data.session?.user;
+      if (!sessionUser) {
+        localStorage.removeItem('neuro_last_user_id');
         set({ user: null });
+        return;
       }
+
+      const { data: remoteProfile, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', sessionUser.id)
+        .abortSignal(AbortSignal.timeout(3000))
+        .maybeSingle();
+      const localProfile = cached?.id === sessionUser.id ? cached : await localDB.get('profiles', sessionUser.id);
+      const profile = remoteProfile
+        ? { ...localProfile, ...remoteProfile, email: sessionUser.email ?? localProfile?.email }
+        : error ? localProfile : null;
+
+      if (!isActiveProfile(profile)) {
+        localStorage.removeItem('neuro_last_user_id');
+        set({ user: null });
+        if (profile) void supabase.auth.signOut();
+        return;
+      }
+
+      if (remoteProfile) await localDB.put('profiles', profile);
+      localStorage.setItem('neuro_last_user_id', profile.id);
+      syncProfileToLocalStorage(profile);
+      set({ user: profile });
+      if (navigator.onLine) {
+        setTimeout(() => syncEngine.startSync(), 500);
+        void updateLastSeen(profile.id);
+      }
+    } catch (error) {
+      console.warn('Falha ao restaurar a sessão:', error);
+      set({ user: null });
     } finally {
       set({ loading: false, initialized: true });
     }

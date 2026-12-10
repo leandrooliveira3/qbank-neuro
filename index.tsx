@@ -36,7 +36,7 @@ const initApp = async () => {
   }
 
   // Registro do Service Worker (Global)
-  if ('serviceWorker' in navigator) {
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     const registerSW = () => {
       navigator.serviceWorker.register('/sw.js')
         .then(reg => {

@@ -1,3 +1,7 @@
+## 09/12/2026 — Abertura e gravação offline
+
+Corrigido o cache do app na primeira visita e a restauração de sessão offline. O teste em build de produção confirmou abertura com token expirado, persistência da tarefa em recarga e envio após falha simulada de rede. Os testes unitários cobrem gravação e exclusão pendentes e ausência de sessão autenticada.
+
 ## 09/12/2026 — Revisão final a partir da exportação HFR
 
 A exportação HFR permitiu cotejar H01–H16 e R01 com a síntese e com as revisões curriculares. O item 05 da R01 traz referência numérica incompatível com as alternativas. A consulta agrupou temas e acrescentou cálculos e distinções de anatomia. [Páginas, fontes e cotejo](../neuro3d-nri-consulta-final.md).

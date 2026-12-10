@@ -1,139 +1,72 @@
-const CACHE_NAME = 'neuro-portal-v4.1';
-
-const CORE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/apple-touch-icon.png',
-  '/sql-wasm.wasm'
-];
+// Vite injects the entry assets and a unique cache name into the production build.
+const SHELL_CACHE = 'neuro-portal-build-development';
+const SHELL_ASSETS = [];
+const ASSET_CACHE = 'neuro-portal-assets-v1';
+const STATIC_DESTINATIONS = ['script', 'style', 'image', 'font', 'worker', 'manifest'];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      console.log('[SW] Pré-cacheando recursos essenciais...');
-      for (const asset of CORE_ASSETS) {
-        try {
-          await cache.add(asset);
-        } catch (err) {
-          console.warn('[SW] Aviso: recurso não pré-cacheado:', asset);
-        }
-      }
-    })
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL_CACHE);
+    await cache.addAll(SHELL_ASSETS.map((url) => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key.startsWith('neuro-portal-') && key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((key) => key.startsWith('neuro-portal-') && key !== SHELL_CACHE && key !== ASSET_CACHE)
+      .map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
-  const request = event.request;
+  const { request } = event;
   const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin
+    || url.pathname.startsWith('/drive-stream/') || request.headers.has('Authorization')) return;
 
-  // Ignora chamadas de autenticação ou mutações no Supabase e Google AI
-  if (
-    request.method !== 'GET' ||
-    url.pathname.startsWith('/drive-stream/') ||
-    url.hostname.includes('generativelanguage.googleapis.com') ||
-    (url.hostname.includes('supabase.co') && url.pathname.includes('/auth/v1/'))
-  ) {
-    return;
-  }
-
-  // 1. Navegações (abertura do app ou recarregamento da página)
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put('/index.html', copy);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(async () => {
-          console.log('[SW] Modo offline: servindo /index.html do cache local');
-          const cached = await caches.match('/index.html') || await caches.match('/');
-          if (cached) return cached;
-          return new Response('Offline - aplicativo pronto no cache.', {
-            headers: { 'Content-Type': 'text/html; charset=utf-8' }
-          });
-        })
-    );
+    event.respondWith(fetch(request).catch(async () => {
+      const cached = await (await caches.open(SHELL_CACHE)).match('/index.html');
+      return cached ?? new Response('Abra o aplicativo com conexão para preparar o acesso offline.', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
+    }));
     return;
   }
 
-  // 2. Arquivos Estáticos locais (JS, CSS, Imagens, Fontes, WASM)
-  const isSameOrigin = url.origin === self.location.origin;
-  const isStaticAsset =
-    isSameOrigin ||
-    url.hostname.includes('fonts.googleapis.com') ||
-    url.hostname.includes('fonts.gstatic.com') ||
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.wasm') ||
-    url.pathname.endsWith('.png') ||
-    url.pathname.endsWith('.jpg') ||
-    url.pathname.endsWith('.svg');
+  const isBuildAsset = url.pathname.startsWith('/assets/');
+  if (!isBuildAsset && !STATIC_DESTINATIONS.includes(request.destination)
+    && !url.pathname.endsWith('.wasm')) return;
 
-  if (isStaticAsset) {
-    event.respondWith(
-      caches.match(request).then((cachedResponse) => {
-        // Se já está no cache, retorna imediatamente e atualiza em segundo plano
-        const fetchPromise = fetch(request)
-          .then((networkResponse) => {
-            const type = networkResponse.headers.get('content-type') || '';
-            const correctAsset = request.destination === 'script' || request.destination === 'worker'
-              ? /javascript|ecmascript/.test(type)
-              : request.destination === 'style' ? type.startsWith('text/css') : true;
-            if (networkResponse.status === 200 && correctAsset) {
-              const copy = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(request, copy);
-              });
-            }
-            return networkResponse;
-          })
-          .catch(() => {
-            // Em caso de falha de rede (offline), retorna o cache se disponível
-            return cachedResponse;
-          });
+  event.respondWith((async () => {
+    const shell = await caches.open(SHELL_CACHE);
+    const cache = await caches.open(ASSET_CACHE);
+    const cached = await shell.match(request, { ignoreVary: true }) ?? await cache.match(request);
+    if (isBuildAsset && cached) return cached;
 
-        return cachedResponse || fetchPromise;
-      })
-    );
-    return;
-  }
-
-  // 3. Demais requisições GET (ex: imagens externas no Supabase Storage)
-  event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-
-      return fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, copy);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(() => cachedResponse);
-    })
-  );
+    let response;
+    try {
+      response = await fetch(request);
+    } catch (error) {
+      if (cached) return cached;
+      throw error;
+    }
+    const type = response.headers.get('content-type') ?? '';
+    const isScript = ['script', 'worker'].includes(request.destination);
+    const validType = isScript ? /javascript|ecmascript/.test(type)
+      : request.destination === 'style' ? type.startsWith('text/css') : !type.startsWith('text/html');
+    if (response.status === 200 && validType) {
+      try {
+        await cache.put(request, response.clone());
+      } catch {
+        // The resource is still usable if the browser cannot store another copy.
+      }
+    }
+    return response;
+  })());
 });

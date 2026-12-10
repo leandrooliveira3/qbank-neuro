@@ -85,3 +85,39 @@ describe('sincronização de flashcards manuais', () => {
     expect(db.bulkDelete).toHaveBeenCalledWith('sync_queue', ['good']);
   });
 });
+
+describe('fila offline de outros dados', () => {
+  const task = {
+    id: 'queued-task', table: 'tasks', action: 'upsert',
+    data: { id: 'task', user_id: 'owner', title: 'Atividade offline' },
+  };
+
+  it('mantém a tarefa quando a conexão cai durante o envio e confirma no próximo aceite', async () => {
+    db.getAll.mockResolvedValue([task]);
+    select.mockReturnValue({ in: vi.fn().mockResolvedValue({ data: [], error: null }) });
+    upsert.mockResolvedValueOnce({ error: { message: 'Failed to fetch' } });
+
+    expect(await syncEngine.pushLocalChanges('owner')).toBe(false);
+    expect(db.bulkDelete).not.toHaveBeenCalled();
+
+    expect(await syncEngine.pushLocalChanges('owner')).toBe(true);
+    expect(db.bulkDelete).toHaveBeenCalledWith('sync_queue', [task.id]);
+  });
+
+  it('mantém uma exclusão que o servidor não confirmou', async () => {
+    db.getAll.mockResolvedValue([{ ...task, action: 'delete' }]);
+    remove.mockReturnValue({ in: vi.fn().mockResolvedValue({ error: { message: 'Failed to fetch' } }) });
+
+    expect(await syncEngine.pushLocalChanges('owner')).toBe(false);
+    expect(db.bulkDelete).not.toHaveBeenCalled();
+  });
+
+  it('aguarda uma sessão autenticada antes de enviar alterações locais', async () => {
+    session.mockResolvedValue({ data: { session: null } });
+    db.getAll.mockResolvedValue([task]);
+
+    expect(await syncEngine.pushLocalChanges('owner')).toBe(false);
+    expect(upsert).not.toHaveBeenCalled();
+    expect(db.bulkDelete).not.toHaveBeenCalled();
+  });
+});

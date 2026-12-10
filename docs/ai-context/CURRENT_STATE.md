@@ -1,3 +1,7 @@
+## 09/12/2026 — Abertura e gravação offline
+
+O build passa a incluir o HTML, o módulo de entrada e o CSS no cache do service worker. Sem conexão, o app restaura o último perfil ativo pelo IndexedDB. A fila mantém gravações e exclusões quando o servidor não confirma o envio. Rotas e mídias carregadas sob demanda continuam dependendo de cache prévio.
+
 ## 09/12/2026 — Revisão final a partir da exportação HFR
 
 A consulta de véspera tem seis seções e mostra somente os subtemas da seção ativa. Os links diretos por tema, as oito figuras do Harrigan, os sete recortes e as revisões curriculares permanecem acessíveis. O [registro da auditoria](../neuro3d-nri-consulta-final.md) cobre as 16 aulas HFR, os 20 enunciados disponíveis na R01 e os 13 blocos curriculares.

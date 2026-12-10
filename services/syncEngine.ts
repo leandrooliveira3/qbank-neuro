@@ -116,27 +116,21 @@ class SyncEngine {
       if (queueLength === 0 && !force && !pull) return;
 
       this.onStatusChange('syncing');
-      let userId: string | undefined;
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        userId = session?.user?.id;
-      } catch (err) {}
-
-      const hasSession = Boolean(userId);
-      if (!userId) {
-        userId = localStorage.getItem('neuro_last_user_id') || undefined;
+      const { data: { session }, error } = await supabase.auth.getSession();
+      const userId = session?.user?.id;
+      if (error || !userId) {
+        hadError = true;
+        this.onStatusChange(navigator.onLine ? 'error' : 'offline');
+        return;
       }
 
-      let flashcardsSynced = true;
-      if (userId) {
-        flashcardsSynced = await this.pushLocalChanges(userId, hasSession);
-        if (pull) {
-            await this.pullUserData(userId, hasSession);
-            if (typeof window !== 'undefined') window.dispatchEvent(new Event('neuro_sync_completed'));
-        }
+      const synced = await this.pushLocalChanges(userId, true);
+      if (pull) {
+        await this.pullUserData(userId, true);
+        if (typeof window !== 'undefined') window.dispatchEvent(new Event('neuro_sync_completed'));
       }
-      hadError = !flashcardsSynced;
-      this.onStatusChange(!navigator.onLine ? 'offline' : flashcardsSynced ? 'synced' : 'error');
+      hadError = !synced;
+      this.onStatusChange(!navigator.onLine ? 'offline' : synced ? 'synced' : 'error');
     } catch (error) {
       hadError = true;
       this.onStatusChange(navigator.onLine ? 'error' : 'offline');
@@ -328,16 +322,18 @@ class SyncEngine {
       const { data } = await supabase.auth.getSession();
       hasSession = data.session?.user?.id === userId;
     }
-    const push = hasSession ? this.flashcardPush.catch(() => false).then(() => this.pushFlashcardChanges(userId)) : Promise.resolve(false);
-    if (hasSession) this.flashcardPush = push;
-    await this.pushOtherChanges(userId);
-    return push;
+    if (!hasSession) return false;
+    const push = this.flashcardPush.catch(() => false).then(() => this.pushFlashcardChanges(userId));
+    this.flashcardPush = push;
+    const otherChangesSynced = await this.pushOtherChanges(userId);
+    return (await push) && otherChangesSynced;
   }
 
   private async pushOtherChanges(userId: string) {
     const queue = (await localDB.getAll('sync_queue')).filter(item => item.table !== 'flashcards');
-    if (queue.length === 0) return;
+    if (queue.length === 0) return true;
 
+    let failed = false;
     let hasMadeChanges = false;
     const tables = [...new Set(queue.map(q => q.table))];
 
@@ -364,6 +360,7 @@ class SyncEngine {
                       this.tableBlacklist.add(table);
                       break;
                   }
+                  if (error) throw error;
               }
               if (!this.tableBlacklist.has(table)) {
                   await localDB.bulkDelete('sync_queue', deleteItems.map(item => item.id));
@@ -439,21 +436,20 @@ class SyncEngine {
                       error = upsertErr;
                   }
                   
-                  if (error) {
-                      console.error('[Sync] Error pushing bulk upsert to table:', table, error);
-                  } else {
-                      hasMadeChanges = true;
-                  }
+                  if (error) throw error;
+                  hasMadeChanges = true;
               }
               
               await localDB.bulkDelete('sync_queue', upsertItems.map(item => item.id));
           }
       } catch (e) {
+          failed = true;
           console.error('[Sync] Exception processing table:', table, e);
       }
     }
 
     if (hasMadeChanges) this.broadcastChanges();
+    return !failed;
   }
 
   private async enqueueFlashcards(items: FlashcardMutation[]) {
