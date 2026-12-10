@@ -1,3 +1,7 @@
+## 09/12/2026 — Síntese auditada da consulta NRI
+
+A síntese da véspera cruzou as prioridades HFR disponíveis, checkpoints e revisões curriculares. A auditoria estrutural percorreu 120 aulas e 1.300 questões. A galeria prioriza a anatomia venosa e mantém legenda e fonte. [Cobertura e fontes](../neuro3d-nri-consulta-final.md).
+
 ## 09/12/2026 — Consulta rápida na Revisão de véspera
 
 A partir de `625ee16`, a véspera passou a apresentar diretamente as figuras originais do acervo existente. Os recortes passaram de exercícios com revelação para consulta comentada. O teste de navegador cobre o roteiro, a remoção dos retestes, as oito imagens, as legendas, os recortes e o retorno ao currículo.

@@ -10,8 +10,23 @@
 .nri-eve-content > p,
 .nri-eve-content > div > p { margin: .55rem 0 .85rem; }
 .nri-eve-content .nri-course-text h4 { font-size: 1.15rem; }
-.nri-eve-plan { margin: .8rem 0; }
-.nri-eve-plan b { white-space: nowrap; }
+.nri-eve-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: .75rem;
+  margin: .8rem 0;
+  padding: 0;
+  list-style: none;
+}
+.nri-eve-quick a {
+  display: grid;
+  gap: .3rem;
+  height: 100%;
+  padding: .8rem;
+  border: 1px solid var(--nri-line);
+  border-radius: .7rem;
+}
+.nri-eve-quick strong { color: var(--nri-accent); }
 
 .nri-eve-figure-gallery {
   min-width: 0;

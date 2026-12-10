@@ -1,3 +1,7 @@
+## 09/12/2026 — Síntese auditada da consulta NRI
+
+Use o [mapa da auditoria](../neuro3d-nri-consulta-final.md) para continuar a consulta de véspera. Para completar o cotejo HFR, obtenha as questões, correções e mídias das sessões e compare com as prioridades já integradas.
+
 ## 09/12/2026 — Consulta rápida na Revisão de véspera
 
 Para continuar, leia AGENTS.md, confira a main remota e abra `/#/tools/nri?bloco=vespera&tema=imagens`. As oito figuras com legenda e os sete recortes comentados usam o catálogo `block-vespera.json`. Preserve o acesso direto pelo site e a identificação das fontes. Valide a navegação e a decodificação no desktop e no celular com `tests/neuro3d/course.spec.ts`.

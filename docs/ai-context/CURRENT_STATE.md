@@ -1,3 +1,7 @@
+## 09/12/2026 — Síntese auditada da consulta NRI
+
+A consulta de véspera reúne seis prioridades, quadros temáticos com links para as revisões finais dos 13 blocos, casos especiais e as oito figuras do Harrigan com notas de leitura em português. O [mapa da auditoria](../neuro3d-nri-consulta-final.md) registra a cobertura e a documentação HFR faltante.
+
 ## 09/12/2026 — Consulta rápida na Revisão de véspera
 
 A véspera oferece um roteiro de consulta e nove temas. Reconhecimento visual apresenta as oito figuras de Harrigan e Alexander com legenda original, crédito e página, além de sete recortes comentados disponíveis no mesmo painel. Os esquemas locais e os retestes foram removidos da véspera. URLs antigas de retestes abrem o roteiro.

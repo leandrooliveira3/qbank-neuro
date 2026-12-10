@@ -17,6 +17,8 @@ const figureCrops = [
     landmarks: 'AICA. A associação de paralisia facial periférica ipsilateral e hipoacusia favorece envolvimento do território lateral pontino inferior/AICA.' },
 ];
 
+const figureOrder = ['1.60', '1.54', '1.57', '1.58', '1.59', '1.25', '16.9', '3.5'];
+
 function FigureCredit({ figure }: { figure: InlineFigure }) {
   return <small>Fig. {figure.id} · {figure.caption} · {figureSources[figure.source]}, p. {figure.page}</small>;
 }
@@ -24,6 +26,11 @@ function FigureCredit({ figure }: { figure: InlineFigure }) {
 export default function EveVisual() {
   const { figures, failed, retry } = useLessonFigures('vespera', 'VESPERA');
   const byNumber = new Map(figures.map((figure) => [figure.id, figure]));
+
+  const orderedFigures = figureOrder.flatMap((id) => {
+    const figure = byNumber.get(id);
+    return figure ? [figure] : [];
+  });
 
   return <div className="nri-eve-visual">
     {failed && <p role="alert">
@@ -34,10 +41,15 @@ export default function EveVisual() {
       <section className="nri-eve-figure-gallery" aria-label="Figuras do Harrigan">
         <p>Figuras de Harrigan e Alexander com as legendas originais.</p>
         <div className="nri-eve-visual-grid">
-          {figures.map((figure) => <figure key={figure.id} className="nri-course-figure">
+          {orderedFigures.map((figure) => <figure key={figure.id} className="nri-course-figure">
             <img src={figure.image} width={figure.width} height={figure.height}
               loading="lazy" decoding="async" alt={figure.alt} />
-            <figcaption><FigureCredit figure={figure} /></figcaption>
+            <figcaption>
+              <FigureCredit figure={figure} />
+              <small>{figure.id === '1.57'
+                ? 'ACC: confluência condilar anterior. ACV: veia condilar anterior, junto ao canal do hipoglosso. PCV: veia condilar posterior. LCV: veia condilar lateral.'
+                : figureCrops.find(({ figure: number }) => number === figure.id)?.landmarks}</small>
+            </figcaption>
           </figure>)}
         </div>
       </section>

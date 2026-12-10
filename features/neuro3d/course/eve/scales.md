@@ -7,10 +7,12 @@
 | **CHADS₂** (0–6) | Insuficiência cardíaca, hipertensão, idade ≥75 e diabetes (1 cada), AVC/AIT prévios (2). | Idade ≥75 vale 1 no CHADS₂ e 2 no CHA₂DS₂-VASc. |
 | **CHA₂DS₂-VASc** (0–9) | IC/disfunção VE, hipertensão, diabetes, doença vascular, idade 65–74 e sexo feminino (1 cada). Idade ≥75 e AVC/AIT/embolia arterial prévios (2 cada). | Faixas etárias mutuamente exclusivas. O ESC 2024 usa **CHA₂DS₂-VA**, sem ponto por sexo. Siga o nome que a questão pede. |
 | **ICH Score** (0–6) | Glasgow 3–4 (2), 5–12 (1), 13–15 (0). Some 1 para cada: idade ≥80, volume ≥30 mL, origem infratentorial, extensão intraventricular. | Volume de 28 mL = 0. Sangue no ventrículo pontua à parte. Use na estratificação, sem determinar isoladamente limitações de cuidado. |
-| **WFNS** | I: GCS 15 sem déficit motor. II: GCS 13–14 sem déficit. III: GCS 13–14 com déficit. IV: GCS 7–12. V: GCS 3–6. | IV/V independem de déficit motor. |
+| **WFNS** | I: GCS 15 sem déficit motor. II: GCS 13–14 sem déficit motor. III: GCS 13–14 com déficit motor. IV: GCS 7–12. V: GCS 3–6. | IV/V independem de déficit motor. |
 | **Hunt–Hess** | I: assintomático ou sintomas mínimos. II: cefaleia moderada/intensa, rigidez nucal, possível paresia de nervo craniano. III: sonolência/confusão ou déficit focal leve. IV: estupor e déficit importante. V: coma profundo. | Paresia de nervo craniano isolada cabe no grau II. |
 | **Fisher original** | 1: sem sangue. 2: sangue difuso fino (<1 mm). 3: coágulo localizado ou camada ≥1 mm. 4: coágulo intracerebral/intraventricular com HSA ausente ou difusa. | Na tabela de Frontera, HSA espessa com HIV permanece Fisher original 3. O grau 4 original corresponde a HSA ausente ou fina com coágulo intraventricular/intracerebral. |
 | **Fisher modificada** | 0: sem HSA/HIV. 1: HSA fina sem HIV. 2: HSA fina ou ausente com HIV. 3: espessa sem HIV. 4: espessa com HIV. | HSA espessa sem HIV = 3. Comece pela espessura e só então codifique HIV. |
+
+**Contas rápidas.** Aos 68 anos, PA 150/85, afasia isolada por 20 min e sem diabetes, o ABCD₂ soma **4** (1 + 1 + 1 + 1). No ICH Score, Glasgow 11, idade 78 anos, hemorragia supratentorial de 28 mL e extensão intraventricular somam **2** (Glasgow + extensão).
 
 ## AVC isquêmico e reperfusão
 
@@ -42,4 +44,4 @@
 | Crescimento em 3 anos | 5,0% | 7,8% | 11,7% | 17,5% | 25,8% | 42,7% |
 | Crescimento em 5 anos | 8,4% | 13,0% | 19,3% | 28,1% | 39,9% | 60,8% |
 
-[Harrigan e Alexander, 4ª ed., caps. 12, 15–16](https://doi.org/10.1007/978-3-031-45598-8) · [PHASES original](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ELAPSS original](https://doi.org/10.1212/WNL.0000000000003865) · [Tabelas de risco](https://doi.org/10.1161/SVIN.123.000625) · [ICH Score original](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [UpToDate – HSA aneurismática e escalas](https://www.uptodate.com/contents/aneurysmal-subarachnoid-hemorrhage-treatment-and-prognosis) · [Tabela comparativa de Frontera](https://ineuro.com.br/wp-content/uploads/Fisher-modificado.pdf#page=2) · [Fisher original, NINDS](https://cde.nlm.nih.gov/deView?tinyId=kc51TSSdK0Y) · [ESC 2024](https://academic.oup.com/eurheartj/article/45/36/3314/7738779)
+[Harrigan e Alexander, 4ª ed., caps. 12, 15–16](https://doi.org/10.1007/978-3-031-45598-8) · [PHASES original](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ELAPSS original](https://doi.org/10.1212/WNL.0000000000003865) · [Tabelas de risco](https://doi.org/10.1161/SVIN.123.000625) · [ABCD₂ original](https://pubmed.ncbi.nlm.nih.gov/17258668/) · [ICH Score original](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [UpToDate – HSA aneurismática e escalas](https://www.uptodate.com/contents/aneurysmal-subarachnoid-hemorrhage-treatment-and-prognosis) · [Tabela comparativa de Frontera](https://ineuro.com.br/wp-content/uploads/Fisher-modificado.pdf#page=2) · [Fisher original, NINDS](https://cde.nlm.nih.gov/deView?tinyId=kc51TSSdK0Y) · [ESC 2024](https://academic.oup.com/eurheartj/article/45/36/3314/7738779)

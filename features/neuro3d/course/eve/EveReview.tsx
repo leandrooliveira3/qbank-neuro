@@ -15,10 +15,18 @@ const views = [
 
 const linkTo = (id: string) => id === 'roteiro' ? evePath : `${evePath}&tema=${id}`;
 const quickPlan = [
-  ['escalas', '5 min', 'Consulte ABCD₂, CHA₂DS₂-VASc, PHASES/ELAPSS e ICH Score.'],
-  ['imagens', '5 min', 'Localize a veia mesencefálica lateral, os seios petrosos e as vias condilares.'],
-  ['estudos', '5 min', 'Compare ISAT, BRAT, ISUIA, UCAS Japan e ARUBA.'],
-  ['avc', '5 min', 'Confira DAWN × DEFUSE 3, os cortes de large core e os critérios para basilar.'],
+  { id: 'escalas', title: 'Escalas que trocam de desfecho',
+    cue: 'ABCD₂ estratifica risco precoce após AIT. CHA₂DS₂-VASc estima risco tromboembólico na FA. PHASES estima ruptura e ELAPSS estima crescimento.' },
+  { id: 'imagens', title: 'Reconhecimento venoso',
+    cue: 'Fig. 1.60: mesencefálica lateral (9). Fig. 1.54: petroso superior (2) e inferior (3). Fig. 1.57: sistema condilar.' },
+  { id: 'arterias', title: 'Embriologia e anastomoses',
+    cue: 'Localize o canal ou forame e siga o destino do vaso. Compare as vias orbitárias, petrocavernosas e vertebrais.' },
+  { id: 'arteriopatias', title: 'Wingspan e CREST-2',
+    cue: 'Wingspan: diferencie seleção WEAVE de evidência de eficácia. CREST-2: cada procedimento teve seu próprio grupo clínico.' },
+  { id: 'avc', title: 'Trombectomia e trombólise',
+    cue: 'Separe DAWN e DEFUSE 3. Na diretriz de 2026, cruze oclusão, tempo, ASPECTS, NIHSS e mRS prévio.' },
+  { id: 'lesoes', title: 'Fístulas, MAV e HSA',
+    cue: 'Em FAV dural, siga a drenagem cortical. Na HSA, separe espessura da HSA e sangue intraventricular antes de pontuar Fisher.' },
 ] as const;
 
 export default function EveReview() {
@@ -44,11 +52,13 @@ export default function EveReview() {
     <section className="nri-eve-content" aria-label={view.title}>
       <h3 ref={heading} tabIndex={-1}>{view.title}</h3>
       {view.id === 'roteiro' && <>
-        <p>Com <strong>20 minutos</strong>, siga o roteiro abaixo. Com <strong>45–60 minutos</strong>, consulte também os demais temas.</p>
-        <ol className="nri-lesson-list nri-eve-plan">
-          {quickPlan.map(([id, time, item]) => <li key={id}><Link to={linkTo(id)}><b>{time}</b><span>{item}</span></Link></li>)}
-        </ol>
-        <p>As prioridades partem de relatos de candidatos do Felício Rocho e do índice histórico de provas USP/CBR. Os relatos orientam a ordem de revisão e não estimam a frequência de cobrança.</p>
+        <p>Em 20 minutos, percorra os pontos abaixo e abra os quadros ou as figuras que precisar rever.</p>
+        <ul className="nri-eve-quick">
+          {quickPlan.map(({ id, title, cue }) => <li key={id}>
+            <Link to={linkTo(id)}><strong>{title}</strong><span>{cue}</span></Link>
+          </li>)}
+        </ul>
+        <p>Os relatos do Felício Rocho ajudam a priorizar o estudo. Para aprofundar, consulte as <Link to="/tools/nri?revisoes=finais">13 revisões finais do curso</Link>.</p>
       </>}
       {view.id === 'imagens' && <EveVisual />}
       {topic && <div className="nri-course-text">
@@ -56,6 +66,9 @@ export default function EveReview() {
           h2: ({ node: _node, ...props }) => <h4 {...props} />,
           table: ({ node: _node, ...props }) => <div role="region" aria-label="Tabela de revisão" tabIndex={0} className="nri-course-scroll"><table {...props} /></div>,
         }}>{topic.text}</ReactMarkdown>
+        <nav className="nri-course-modes" aria-label="Revisões relacionadas">
+          {topic.blocks.map((block) => <Link key={block} to={`/tools/nri?revisoes=${block}`}>Revisão do bloco {block}</Link>)}
+        </nav>
       </div>}
     </section>
   </section>;

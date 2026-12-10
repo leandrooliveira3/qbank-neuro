@@ -271,6 +271,8 @@ test('abre a consulta de véspera e mantém o acesso ao banco curricular', async
   await page.getByRole('link', { name: /Revisão de véspera/ }).click();
   const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
   await expect(eve.getByRole('heading', { name: 'O que revisar primeiro' })).toBeVisible();
+  await eve.getByRole('link', { name: /Escalas que trocam de desfecho/ }).click();
+  await expect(eve.getByText(/o ABCD₂ soma/)).toBeVisible();
   const navigation = eve.getByRole('navigation');
   await navigation.getByRole('link', { name: 'Escalas', exact: true }).click();
   await expect(eve.getByRole('table').first()).toContainText('CHA₂DS₂-VASc');
@@ -279,6 +281,10 @@ test('abre a consulta de véspera e mantém o acesso ao banco curricular', async
   await navigation.getByRole('link', { name: 'Reconhecimento visual' }).click();
   await expect(eve.getByRole('region', { name: 'Figuras do Harrigan' })).toBeVisible();
   await expect(eve.getByRole('link', { name: /reteste/i })).toHaveCount(0);
+  await navigation.getByRole('link', { name: 'Casos especiais' }).click();
+  await expect(eve.getByRole('table').filter({ hasText: 'TO-ACT' })).toContainText('67%');
+  await eve.getByRole('link', { name: 'Revisão do bloco 10' }).click();
+  await expect(page.getByRole('heading', { name: /Bloco 10 · Tumores/ })).toBeVisible();
   await page.goto('/#/tools/nri?bloco=vespera&tema=retestes');
   await expect(eve.getByRole('heading', { name: 'O que revisar primeiro' })).toBeVisible();
   await page.getByRole('link', { name: 'Todos os blocos' }).click();
@@ -291,6 +297,8 @@ test('mostra as figuras do Harrigan com legendas e preserva os recortes para con
   const gallery = eve.getByRole('region', { name: 'Figuras do Harrigan' });
   const originals = gallery.getByRole('img');
   await expect(originals).toHaveCount(8);
+  await expect(originals.first()).toHaveAccessibleName('Sistema venoso infratentorial');
+  await expect(gallery.getByText(/ACV: veia condilar anterior/)).toBeVisible();
   for (const original of await originals.all()) {
     await original.scrollIntoViewIfNeeded();
     expect(await original.evaluate(async (image: HTMLImageElement) => {
