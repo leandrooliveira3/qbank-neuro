@@ -68,3 +68,22 @@ O arquivo referencia acervos e figuras que não vieram embutidos nas páginas co
 | 20 | B | WASID usa o segmento proximal normal: 100 × (1 − 0,9/3) = 70%. |
 
 [Harrigan, 4ª ed.](https://doi.org/10.1007/978-3-031-45598-8) · [PHASES](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ICH Score](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/) · [ABCD₂](https://pubmed.ncbi.nlm.nih.gov/17258668/) · [UCAS Japan](https://pubmed.ncbi.nlm.nih.gov/22738097/) · [ARUBA](https://pubmed.ncbi.nlm.nih.gov/24268105/) · [DAWN](https://doi.org/10.1056/NEJMoa1706442) · [DEFUSE 3](https://doi.org/10.1056/NEJMoa1713973) · [AHA/ASA 2026](https://doi.org/10.1161/STR.0000000000000513) · [Método WASID](https://pmc.ncbi.nlm.nih.gov/articles/PMC7976653/)
+
+## 10/12/2026 — Cotejo visual com as Partes I e III
+
+O ZIP fornecido contém 83 recortes na Parte I e 54 na Parte III, entre figuras e tabelas. O inventário visual foi cruzado com os temas de H01–H16, a R01 e os tópicos da véspera. A cobertura está alinhada ao roteiro de consulta rápida. A maior lacuna era visual, sobretudo para reconhecer a carótida cavernosa, a oftálmica, as colaterais, o eixo medular e a via petro-occipital.
+
+- **PHASES.** O recorte 2 da Parte III confirma que a Tabela 12.2 imprime 1 ponto para 7–9,9 mm. A revisão usa 3 pontos, conforme o modelo original de ruptura a cinco anos. O ELAPSS continua em quadro separado, com seu próprio desfecho e intervalo. [PHASES](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ELAPSS](https://pubmed.ncbi.nlm.nih.gov/28363976/) · [Quadros comparativos](https://doi.org/10.1161/SVIN.123.000625)
+- **Raymond–Roy.** A Fig. 12.4 apresenta categorias históricas de preenchimento com numeração diferente da escala de três classes usada na revisão. A síntese identifica essa diferença e mantém IIIa/IIIb como subdivisões de aneurisma residual.
+- **Reconhecimento venoso.** A Fig. 1.56 foi localizada no novo ZIP e confirma a relação entre IPOV e IPS que decide o item 19 da R01. Fig. 1.60 mantém a distinção 8 petrosa e 9 mesencefálica lateral. Fig. 14.3 acrescenta um caso que aproxima edema talâmico, congestão profunda e FAV dural.
+- **Medula.** A Fig. 3.6 tem uma duplicação de “right” na legenda. A galeria prioriza o mapa da Fig. 1.64, a angiografia normal da Fig. 3.2 e as fístulas da Fig. 20.4. Na Fig. 20.4, o recorte mantém os dois painéis e sua legenda e exclui a tabela adjacente.
+- **Crédito.** A autoria da quarta edição foi conferida no catálogo da editora. Os créditos da galeria usam Mark R. Harrigan e John P. Deveikis. Quando a página impressa não está documentada, o catálogo aponta para a parte e o número do recorte. [Springer](https://doi.org/10.1007/978-3-031-45598-8)
+
+| Filtro | Figuras novas | Pistas de reconhecimento |
+| --- | --- | --- |
+| Veias e seios | 1.56 e 15.1 | IPOV paralela ao petroso inferior e veias medulares convergindo em coletor. |
+| Artérias e colaterais | 1.18, 1.19, 1.23, 1.31 e 1.38 | Estapediana persistente, MHT versus ILT, retina versus lacrimal, Heubner e fluxo pial ACP–ACM. |
+| Medula | 1.64, 3.2 e 20.4 | Radicular, radiculomedular e radiculopial. Eixo espinal anterior. Shunt e veia de drenagem. |
+| Padrões clínicos | 12.10, 14.3, 18.8, 18.10 e 19.4 | HSA perimesencefálica, edema talâmico por FAV dural, displasia fibromuscular, carotid web e moyamoya. |
+
+A nova galeria reúne 23 figuras, com 15 adições catalogadas, legendas originais e notas de reconhecimento em português. O cotejo do ZIP abrange o conteúdo visual fornecido. A revisão de recomendações contemporâneas de tratamento segue as diretrizes e os ensaios citados na síntese.

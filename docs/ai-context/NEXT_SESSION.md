@@ -1,3 +1,7 @@
+## 10/12/2026 — Cotejo e galeria do Harrigan
+
+Para ampliar a revisão visual, coteje número, legenda e fonte antes de acrescentar qualquer figura ao catálogo. O [registro do cotejo](../neuro3d-nri-consulta-final.md) documenta os recortes aproveitados e as divergências de PHASES e Raymond–Roy.
+
 ## 09/12/2026 — Abertura e gravação offline
 
 Para validar o modo offline, sirva o build de produção, abra em um perfil de navegador novo e espere o service worker assumir a página. Com um perfil local, recarregue a rota de tarefas sem rede, grave uma tarefa, recarregue e confirme o envio após reconectar. A validação de sincronização usa respostas simuladas do Supabase.

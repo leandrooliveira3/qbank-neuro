@@ -28,4 +28,4 @@
 | **CADASIL / Sneddon / Fabry** | CADASIL: polos temporais anteriores e cápsulas externas. Sneddon: livedo racemosa e isquemia. Fabry: doença ligada ao X, acroparestesia/angioqueratomas e possível dolicoectasia vertebrobasilar. |
 | **Takayasu / arterite de células gigantes** | Takayasu: aorta e grandes ramos em pacientes mais jovens. ACG: idade ≥50, cefaleia/claudicação mandibular e isquemia ocular ou vertebrobasilar conforme o caso. |
 
-[Harrigan e Alexander, 4ª ed., caps. 16, 18–19](https://doi.org/10.1007/978-3-031-45598-8) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/) · [CREST-2](https://doi.org/10.1056/NEJMoa2508800)
+[Harrigan e Deveikis, 4ª ed., caps. 16, 18–19](https://doi.org/10.1007/978-3-031-45598-8) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/) · [CREST-2](https://doi.org/10.1056/NEJMoa2508800)

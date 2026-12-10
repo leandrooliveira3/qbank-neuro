@@ -24,8 +24,9 @@
 | Padrão | Associação de prova |
 | --- | --- |
 | **HSA aneurismática** | Aneurisma roto deve ser identificado e ocluído precocemente quando factível. Nimodipino enteral precoce melhora desfechos. Isquemia tardia clínica e vasoespasmo angiográfico podem dissociar. |
-| **HSA perimesencefálica** | Sangue centrado imediatamente antes do mesencéfalo/ponte, com extensão limitada. Confirme exclusão de aneurisma conforme padrão e investigação vascular. |
+| **HSA perimesencefálica** | Fig. 12.10: sangue centrado imediatamente antes do mesencéfalo/ponte, que pode alcançar as cisternas ambientes. Confirme exclusão de aneurisma conforme padrão e investigação vascular. |
+| **FAV dural com congestão profunda** | Fig. 14.3: edema talâmico bilateral no FLAIR e veia de Galeno arterializada na angiografia. No diferencial, considere trombose venosa profunda e infarto arterial por Percheron. |
 | **TVC** | Infarto hemorrágico fora de território arterial, cefaleia/hipertensão intracraniana, sinal de falha de enchimento venoso. A hipoplasia de seio é diferencial. |
 | **DTC pós-HSA** | Lindegaard = V média ACM / V média ACI extracraniana ipsilateral. ≥3 favorece vasoespasmo no contexto adequado. VM ACM ≥200 cm/s com razão >6 sugere vasoespasmo grave. |
 
-[Harrigan e Alexander, 4ª ed., caps. 12–15](https://doi.org/10.1007/978-3-031-45598-8) · [AHA/ASA, HSA aneurismática](https://doi.org/10.1161/STR.0000000000000436)
+[Harrigan e Deveikis, 4ª ed., caps. 12–15](https://doi.org/10.1007/978-3-031-45598-8) · [AHA/ASA, HSA aneurismática](https://doi.org/10.1161/STR.0000000000000436)

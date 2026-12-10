@@ -25,4 +25,4 @@
 | **TOBAS** | Ensaio e registros pragmáticos que estudam observação, intervenção e papel da embolização conforme a pergunta. | Separe resultados de registro dos resultados randomizados. |
 | **Risco anatômico** | Hemorragia prévia, localização profunda, drenagem venosa profunda exclusiva e aneurismas associados orientam a análise individual. | Spetzler–Martin estima complexidade/risco cirúrgico. Não é escore anual de ruptura. |
 
-[Harrigan e Alexander, 4ª ed., caps. 12–13](https://doi.org/10.1007/978-3-031-45598-8) · [ISAT](https://pubmed.ncbi.nlm.nih.gov/12414200/) · [UCAS Japan](https://pubmed.ncbi.nlm.nih.gov/22738097/) · [ARUBA, seguimento final](https://pubmed.ncbi.nlm.nih.gov/32562682/)
+[Harrigan e Deveikis, 4ª ed., caps. 12–13](https://doi.org/10.1007/978-3-031-45598-8) · [ISAT](https://pubmed.ncbi.nlm.nih.gov/12414200/) · [UCAS Japan](https://pubmed.ncbi.nlm.nih.gov/22738097/) · [ARUBA, seguimento final](https://pubmed.ncbi.nlm.nih.gov/32562682/)

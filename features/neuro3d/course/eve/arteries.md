@@ -3,8 +3,9 @@
 | Pista na imagem | Identificação | Pegadinha |
 | --- | --- | --- |
 | **Bouthillier C1–C7** | Cervical, petroso, lácero, cavernoso, clinoide, oftálmico, comunicante. | C5 entre anéis durais proximal/distal. C3 sobre o forame lácero, acima da fibrocartilagem. |
-| **Tronco meningo-hipofisário / inferolateral** | Ambos partem habitualmente do cavernoso. MHT: tentorial, meníngea dorsal e hipofisária inferior. ILT: ramos para parede lateral e nervos do cavernoso. | Anastomoses com meníngea média, acessória e ramos da maxilar/faríngea conforme a via. |
+| **Tronco meningo-hipofisário / inferolateral** | Ambos partem habitualmente do cavernoso. Fig. 1.19: MHT (1–3): tentorial, hipofisária inferior e meníngea dorsal. ILT (4–6): anteromedial, anterolateral e posterior. | Anastomoses com meníngea média, acessória e ramos da maxilar/faríngea conforme a via. |
 | **Oftálmica** | Origem habitual em C6 e entrada na órbita pelo canal óptico. | Origem meníngea pode levar suprimento orbitário pela fissura orbital superior. Na embriologia de Lasjaunias, fixe **ventral → canal óptico**, **dorsal → fissura orbital superior**. |
+| **Colaterais leptomeníngeas** | Fig. 1.38: siga ramos piais da ACP que reconstituem o território da ACM mais tarde na mesma injeção vertebral. | Compare a extensão do território preenchido e a velocidade de chegada para interpretar ASITN/SIR. |
 | **PCoA / coroidea anterior** | PCoA segue para ACP. A coroidea anterior costuma nascer distal à PCoA e inflete no ponto plexal em direção ao corno temporal. Fig. 1.25. | Plexo do corno temporal, trato óptico e braço posterior da cápsula interna orientam a coroidea anterior. |
 | **Recorrente de Heubner** | Habitualmente junto à junção A1–A2, segue de volta rumo à substância perfurada anterior. | Cabeça do caudado e braço anterior da cápsula interna. |
 | **Pericalosa / calosomarginal** | Pericalosa acompanha o corpo caloso. Calosomarginal no sulco do cíngulo, quando presente. | ACA ázigos é tronco distal único. Na bi-hemisférica, ambos os hemisférios recebem ramos predominantes de uma ACA distal. |
@@ -23,4 +24,4 @@
 | **ECA → ACI petrosa/cavernosa** | Vidiana, caroticotimpânica, forame redondo e canais clivais são trajetos de comunicação. |
 | **ECA → vertebral e nervos** | Occipital ↔ vertebral nas rotas musculares C1–C2. Tronco neuromeníngeo da faríngea ascendente junto aos canais jugular e hipoglosso. Estilomastoidea e ramo petroso da MMA se relacionam ao VII. |
 
-[Harrigan e Alexander, 4ª ed., cap. 1, figs. 1.12–1.25 e cap. 16, figs. 16.3–16.10](https://doi.org/10.1007/978-3-031-45598-8)
+[Harrigan e Deveikis, 4ª ed., cap. 1, figs. 1.12–1.25 e cap. 16, figs. 16.3–16.10](https://doi.org/10.1007/978-3-031-45598-8)

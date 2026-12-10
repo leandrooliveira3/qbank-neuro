@@ -4,7 +4,7 @@ export type LessonFigure = {
   id: string;
   caption: string;
   alt: string;
-  page: number;
+  page?: number;
   width: number;
   height: number;
   image: string;

@@ -304,9 +304,9 @@ test('mostra as figuras do Harrigan com legendas e preserva os recortes para con
   const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
   const gallery = eve.getByRole('region', { name: 'Figuras do Harrigan' });
   const originals = gallery.getByRole('img');
-  await expect(originals).toHaveCount(8);
+  await expect(originals).toHaveCount(23);
   await expect(originals.first()).toHaveAccessibleName('Sistema venoso infratentorial');
-  await expect(gallery.getByText(/ACV: veia condilar anterior/)).toBeVisible();
+  await expect(gallery.getByText(/ACV é a veia condilar anterior/)).toBeVisible();
   for (const original of await originals.all()) {
     await original.scrollIntoViewIfNeeded();
     expect(await original.evaluate(async (image: HTMLImageElement) => {
@@ -318,6 +318,17 @@ test('mostra as figuras do Harrigan com legendas e preserva os recortes para con
   await expect(gallery.getByText(/Fig\. 1\.60.*Harrigan.*p\. 87/)).toBeVisible();
   await expect(eve.getByRole('region', { name: 'Reconhecimento nos esquemas' })).toHaveCount(0);
   await expect(eve.locator('input[type=file]')).toHaveCount(0);
+
+  const filters = gallery.getByRole('group', { name: 'Filtrar figuras por tema' });
+  await filters.getByRole('button', { name: 'Veias e seios', exact: true }).click();
+  await expect(originals).toHaveCount(7);
+  await expect(gallery.getByText(/Fig\. 1\.56.*Parte I, recorte 60/)).toBeVisible();
+  await expect(filters.getByRole('button', { name: 'Veias e seios', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await filters.getByRole('button', { name: 'Medula', exact: true }).click();
+  await expect(originals).toHaveCount(4);
+  await expect(gallery.getByText(/Fig\. 20\.4.*p\. 1109/)).toBeVisible();
+  await filters.getByRole('button', { name: 'Todas', exact: true }).click();
+  await expect(originals).toHaveCount(23);
 
   const crops = eve.locator('details').filter({ hasText: 'Consultar os sete recortes comentados' });
   await crops.getByText('Consultar os sete recortes comentados', { exact: true }).click();

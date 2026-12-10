@@ -1,3 +1,7 @@
+## 10/12/2026 — Cotejo e galeria do Harrigan
+
+Cotejados 137 recortes do Harrigan com a revisão HFR e o conteúdo da véspera. O catálogo recebeu 15 figuras, e a síntese passou a explicitar divergências de tabela e classificação. [Inventário de revisão](../neuro3d-nri-consulta-final.md).
+
 ## 09/12/2026 — Abertura e gravação offline
 
 Corrigido o cache do app na primeira visita e a restauração de sessão offline. O teste em build de produção confirmou abertura com token expirado, persistência da tarefa em recarga e envio após falha simulada de rede. Os testes unitários cobrem gravação e exclusão pendentes e ausência de sessão autenticada.

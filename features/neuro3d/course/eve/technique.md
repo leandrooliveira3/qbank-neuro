@@ -10,4 +10,4 @@
 | **Radioproteção** | Colimação, menor taxa de pulsos possível, detector próximo, tubo distante da pele, escudos e distância da fonte de espalhamento. | Reação tecidual tem limiar e gravidade dependente da dose. Risco estocástico é principalmente probabilidade. |
 | **Denver/Biffl** | I irregularidade/dissecção <25%. II dissecção ≥25%, flap ou trombo. III pseudoaneurisma. IV oclusão. V transecção com extravasamento. | Não confunda trauma fechado com escala NASCET de placa aterosclerótica. |
 
-[Harrigan e Alexander, 4ª ed., caps. 2–4 e 18](https://doi.org/10.1007/978-3-031-45598-8) · [ESUR, função renal e primeira/segunda passagem](https://esur-cm.org/index.php/en/b-renal-adverse-reactions)
+[Harrigan e Deveikis, 4ª ed., caps. 2–4 e 18](https://doi.org/10.1007/978-3-031-45598-8) · [ESUR, função renal e primeira/segunda passagem](https://esur-cm.org/index.php/en/b-renal-adverse-reactions)

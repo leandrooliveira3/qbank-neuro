@@ -1,3 +1,7 @@
+## 10/12/2026 — Cotejo e galeria do Harrigan
+
+O reconhecimento visual da véspera oferece 23 figuras de Harrigan e Deveikis, 15 delas selecionadas das Partes I e III do novo acervo. Há filtros para veias, artérias, medula e padrões clínicos. A Fig. 1.56 cobre a via petro-occipital inferior.
+
 ## 09/12/2026 — Abertura e gravação offline
 
 O build passa a incluir o HTML, o módulo de entrada e o CSS no cache do service worker. Sem conexão, o app restaura o último perfil ativo pelo IndexedDB. A fila mantém gravações e exclusões quando o servidor não confirma o envio. Rotas e mídias carregadas sob demanda continuam dependendo de cache prévio.

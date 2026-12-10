@@ -38,7 +38,7 @@ export default function LessonArticle({ lesson, block }: { lesson: Lesson; block
         </span>;
         return <span className="nri-course-figure" role="figure" aria-label={figure.caption}>
           <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
-          <small>{figure.caption} · {figureSources[figure.source]}, p. {figure.page}</small>
+          <small>{figure.caption} · {figureSources[figure.source]}{figure.page && `, p. ${figure.page}`}</small>
         </span>;
       },
     }}>{lines.join('\n')}</ReactMarkdown>

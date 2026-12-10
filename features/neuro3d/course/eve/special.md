@@ -6,7 +6,7 @@
 | **Blush dural de meningioma** | Identifique componentes dural e pial e comunicações com órbita ou suprimento de nervos cranianos. A intensidade do blush, sozinha, não estabelece segurança para embolização. |
 | **Epistaxe posterior ou nasoangiofibroma** | A esfenopalatina é uma fonte frequente de epistaxe posterior. Na análise do suprimento tumoral, considere o lado contralateral e as aferências da ACI. Ramos etmoidais remetem à via oftálmica. |
 
-[Harrigan e Alexander, 4ª ed.](https://doi.org/10.1007/978-3-031-45598-8)
+[Harrigan e Deveikis, 4ª ed.](https://doi.org/10.1007/978-3-031-45598-8)
 
 ## Hematoma subdural crônico
 

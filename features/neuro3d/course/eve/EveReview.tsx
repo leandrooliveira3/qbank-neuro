@@ -26,8 +26,8 @@ const linkTo = (id: string) => id === 'roteiro' ? evePath : `${evePath}&tema=${i
 const quickPlan = [
   { id: 'escalas', title: 'Escalas que trocam de desfecho',
     cue: 'ABCD₂ estratifica risco precoce após AIT. CHA₂DS₂-VASc estima risco tromboembólico na FA. PHASES estima ruptura e ELAPSS estima crescimento.' },
-  { id: 'imagens', title: 'Reconhecimento venoso',
-    cue: 'Fig. 1.60: veia petrosa (8) e mesencefálica lateral (9). Fig. 1.54: petroso superior (2) e inferior (3). Fig. 1.57: sistema condilar.' },
+  { id: 'imagens', title: 'Reconhecimento nas figuras do Harrigan',
+    cue: 'Comece pela petrosa (8), mesencefálica lateral (9) e confluência condilar. Depois compare as angiografias orbitárias e medulares.' },
   { id: 'arterias', title: 'Embriologia e anastomoses',
     cue: 'Localize o canal ou forame e siga o destino do vaso. Compare as vias orbitárias, petrocavernosas e vertebrais.' },
   { id: 'arteriopatias', title: 'Wingspan e CREST-2',
