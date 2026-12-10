@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import JSZip from 'jszip';
 import type { Block } from '../../features/neuro3d/course/model';
 
 const manifest: Block[] = JSON.parse(readFileSync(
@@ -134,7 +135,7 @@ test('navega pelas 13 revisões finais e encontra a mesma pegadinha na aula', as
   }
   await index.getByRole('link', { name: /^Bloco 2 / }).click();
   const link = index.getByRole('link', { name: /^2E ·/ });
-  await index.getByRole('row').filter({ has: index.getByRole('link', { name: /^2A ·/ }) })
+  await index.getByRole('row').filter({ has: page.getByRole('link', { name: /^2A ·/ }) })
     .getByRole('button', { name: /Ver conceitos/ }).click();
   const historical = index.locator('.nri-final-bank-notes > li')
     .filter({ hasText: 'Qual arco aórtico embrionário contribui principalmente' });
@@ -284,7 +285,26 @@ test('abre a revisão de véspera e revela respostas sem misturá-las ao banco c
   await firstCase.getByText('Revelar estrutura', { exact: true }).click();
   await expect(answer).toBeVisible();
   await navigation.getByRole('link', { name: 'Retestes rápidos' }).click();
-  await expect(eve.getByText('Revelar resposta', { exact: true })).toHaveCount(12);
+  await expect(eve.getByText('Revelar resposta', { exact: true })).toHaveCount(15);
   await page.getByRole('link', { name: 'Todos os blocos' }).click();
   await expect(page.getByText('13 blocos · 120 aulas · 1.300 questões')).toBeVisible();
+});
+
+test('reconhece a figura espinal do backup Harrigan e reaproveita figuras do mesmo ZIP', async ({ page }) => {
+  await page.goto('/#/tools/nri?bloco=vespera&tema=imagens');
+  const upload = page.getByLabel('Carregar figuras originais do Harrigan');
+  const zip = new JSZip();
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aMioAAAAASUVORK5CYII=', 'base64');
+  zip.file('Harrigan_figuras_H03/Fig_3.5.png', png);
+  const file = { name: 'harrigan.zip', mimeType: 'application/zip', buffer: await zip.generateAsync({ type: 'nodebuffer' }) };
+  await upload.setInputFiles(file);
+  await expect(page.getByText('1 figura carregada deste ZIP.')).toBeVisible();
+  const figure = page.getByRole('img', { name: 'Recorte da figura 3.5 do Harrigan para reconhecimento' });
+  await expect(figure).toBeVisible();
+  const source = await figure.getAttribute('src');
+  expect(source).toMatch(/^blob:/);
+
+  await upload.setInputFiles(file);
+  await expect(page.getByText('As figuras reconhecidas nesse ZIP já estão abertas.')).toBeVisible();
+  await expect(figure).toHaveAttribute('src', source!);
 });

@@ -5,6 +5,7 @@
 | **NASCET × ECST** | % = 100 × (1 − mínimo/referência). NASCET usa ACI distal normal. ECST usa diâmetro original estimado no bulbo. | Mesmo lúmen, denominadores diferentes. Na quase oclusão com colapso distal, reportar a condição em vez de aplicar mecanicamente o percentual. |
 | **NASCET / ECST / ACAS / ACST** | NASCET e ECST: sintomáticos, maior benefício cirúrgico nas estenoses graves selecionadas. ACAS/ACST-1: assintomáticos em era anterior do tratamento clínico moderno. | Janela após sintomas, risco perioperatório e população determinam aplicabilidade. |
 | **CREST** | Stent × endarterectomia. Desfecho composto global semelhante, mais AVC perioperatório no stent e mais IAM na endarterectomia. Idade modificou resultados. | Aprenda os componentes do composto e o perfil etário. |
+| **CREST-2** | Dois ensaios paralelos em estenose carotídea assintomática ≥70%. Aos 4 anos, stent + manejo intensivo: 2,8% × 6,0% com manejo intensivo isolado. Endarterectomia + manejo intensivo: 3,7% × 5,3%, sem diferença estatística. | Cada procedimento teve seu próprio controle clínico. Os resultados dos dois ensaios não constituem comparação direta entre stent e cirurgia. |
 | **WASID** | Referência proximal normal. Se doente, distal normal. Se todo segmento doente, referência na artéria fornecedora conforme método. Varfarina sem benefício sobre AAS e com mais eventos adversos. | Faixa 50–99% do WASID é diferente de elegibilidade para Wingspan. |
 | **SAMMPRIS** | Estenose intracraniana sintomática de 70–99%. Wingspan + tratamento intensivo × tratamento intensivo. Mais eventos precoces no braço do stent. | O grupo clínico recebeu tratamento intensivo, incluindo DAPT por 90 dias no protocolo. |
 | **VISSIT / CASSISS** | VISSIT: stent balão-expansível, mais eventos. CASSISS: seleção tardia e exclusão de apresentação isolada de perfurante, sem benefício adicional do stent. | Intervalo, técnica, operador e população mudam entre estudos. |
@@ -25,4 +26,4 @@
 | **CADASIL / Sneddon / Fabry** | CADASIL: polos temporais anteriores e cápsulas externas. Sneddon: livedo racemosa e isquemia. Fabry: doença ligada ao X, acroparestesia/angioqueratomas e possível dolicoectasia vertebrobasilar. |
 | **Takayasu / arterite de células gigantes** | Takayasu: aorta e grandes ramos em pacientes mais jovens. ACG: idade ≥50, cefaleia/claudicação mandibular e isquemia ocular ou vertebrobasilar conforme o caso. |
 
-[Harrigan e Alexander, 4ª ed., caps. 16, 18–19](https://doi.org/10.1007/978-3-031-45598-8) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/)
+[Harrigan e Alexander, 4ª ed., caps. 16, 18–19](https://doi.org/10.1007/978-3-031-45598-8) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/) · [CREST-2](https://doi.org/10.1056/NEJMoa2508800)

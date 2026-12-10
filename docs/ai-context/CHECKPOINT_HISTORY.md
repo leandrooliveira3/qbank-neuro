@@ -1,3 +1,7 @@
+## 09/12/2026 — Conferência da Revisão de véspera
+
+Revisão de véspera cotejada com Frontera, AHA/ASA 2026 e CREST-2. Adicionados três retestes, importação do backup Harrigan e deduplicação das imagens locais. Corrigido o seletor Playwright que excedia o tempo ao procurar a linha da Aula 2A nas Revisões finais.
+
 ## 09/12/2026 — Revisão de véspera do Curso NRI
 
 Entrega de um bloco transversal de revisão de véspera no Curso NRI 2027. Inclui reconhecimento visual em esquemas e em arquivos Harrigan selecionados pelo estudante. O currículo regular de 13 blocos, 120 aulas e 1.300 questões segue com a estrutura anterior. A revisão usa as fontes listadas em cada tema e o histórico de provas para ordenação pedagógica.

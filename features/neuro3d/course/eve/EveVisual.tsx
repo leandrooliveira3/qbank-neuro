@@ -43,13 +43,14 @@ const originalDrills = [
     answer: 'AICA. A associação de paralisia facial periférica ipsilateral e hipoacusia favorece envolvimento do território lateral pontino inferior/AICA.' },
 ];
 
+const legacyFileNames: Record<string, string> = { 'P1_080_Fig_3.5.png': 'Fig_3.5.png' };
 const referenceFiles = new Set([...visualCases, ...originalDrills].map(({ file }) => file));
 
 export default function EveVisual() {
   const [figures, setFigures] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState('');
   const [reading, setReading] = useState(false);
-  const urls = useRef<string[]>([]);
+  const urls = useRef(new Map<string, string>());
   const active = useRef(false);
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export default function EveVisual() {
     return () => {
       active.current = false;
       urls.current.forEach((url) => URL.revokeObjectURL(url));
-      urls.current = [];
+      urls.current.clear();
     };
   }, []);
 
@@ -68,10 +69,12 @@ export default function EveVisual() {
       if (file.size > 65 * 1024 * 1024) throw new Error('Use um ZIP de até 65 MB.');
       const { default: JSZip } = await import('jszip');
       const zip = await JSZip.loadAsync(await file.arrayBuffer());
-      const entries = Object.entries(zip.files);
+      const entries = new Map(Object.values(zip.files)
+        .filter((item) => !item.dir)
+        .map((item) => [item.name.split('/').at(-1), item]));
       const images = await Promise.all(Array.from(referenceFiles).map(async (name) => {
-        const entry = entries.find(([path, item]) => !item.dir && path.split('/').at(-1) === name)?.[1];
-        if (!entry) return;
+        const entry = entries.get(name) ?? entries.get(legacyFileNames[name]);
+        if (!entry || urls.current.has(name)) return;
         const bytes = await entry.async('uint8array');
         const pngHeader = [137, 80, 78, 71, 13, 10, 26, 10];
         if (bytes.byteLength > 5 * 1024 * 1024 || !pngHeader.every((byte, index) => bytes[index] === byte)) {
@@ -84,12 +87,15 @@ export default function EveVisual() {
         if (!image) return [];
         const [name, blob] = image;
         const url = URL.createObjectURL(blob);
-        urls.current.push(url);
+        urls.current.set(name, url);
         return [[name, url] as const];
       });
       setFigures((previous) => ({ ...previous, ...Object.fromEntries(found) }));
-      setNotice(found.length ? `${found.length} ${found.length === 1 ? 'figura carregada' : 'figuras carregadas'} deste ZIP.`
-        : 'Nenhuma figura desta revisão foi localizada nesse ZIP. Selecione o Acervo Visual v7, H05 ou H06.');
+      const alreadyOpen = Array.from(referenceFiles).some((name) =>
+        (entries.has(name) || entries.has(legacyFileNames[name])) && urls.current.has(name));
+      const emptyMessage = alreadyOpen ? 'As figuras reconhecidas nesse ZIP já estão abertas.'
+        : 'Nenhuma figura desta revisão foi localizada nesse ZIP. Selecione o Acervo Visual v7, H05, H06 ou o Backup Migração v10.1.';
+      setNotice(found.length ? `${found.length} ${found.length === 1 ? 'figura carregada' : 'figuras carregadas'} deste ZIP.` : emptyMessage);
     } catch (error) {
       if (active.current) setNotice(error instanceof Error && error.message.startsWith('Use um ZIP')
         ? error.message : 'O ZIP não pôde ser lido. Tente novamente com um dos arquivos do acervo Harrigan.');
@@ -102,7 +108,7 @@ export default function EveVisual() {
     <p>Nomeie o alvo marcado com <strong>X</strong> e siga seu trajeto antes de abrir a resposta.</p>
     <div className="nri-eve-local">
       <label htmlFor="nri-eve-zip"><strong>Carregar figuras originais do Harrigan</strong></label>
-      <p>Selecione o Acervo Visual v7 ou as galerias H05/H06 para treinar também com as figuras e angiografias do livro. O arquivo é lido no navegador.</p>
+      <p>Selecione o Acervo Visual v7, o Backup Migração v10.1 ou as galerias H05/H06. Você pode abrir mais de um ZIP, um por vez. Os arquivos são lidos neste navegador.</p>
       <input id="nri-eve-zip" type="file" accept=".zip,application/zip" disabled={reading} onChange={(event) => {
         const file = event.currentTarget.files?.[0];
         event.currentTarget.value = '';

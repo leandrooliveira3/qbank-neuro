@@ -1,3 +1,7 @@
+## 09/12/2026 — Conferência da Revisão de véspera
+
+Use `features/neuro3d/course/eve/` para atualizar os temas. Rode `tests/neuro3d/course.spec.ts` em desktop e celular para validar as 13 Revisões finais, o bloco de véspera e o carregamento local de figuras. Compare os critérios de cada estudo com a recomendação assistencial correspondente.
+
 ## 09/12/2026 — Revisão de véspera do Curso NRI
 
 Para atualizar a Revisão de véspera, consulte `features/neuro3d/course/eve/`. Confira as tabelas nas fontes de cada tema e trate relatos de prova como evidência qualitativa. Verifique o carregamento local com o Acervo Visual v7 e a navegação em desktop e celular pelo teste em `tests/neuro3d/course.spec.ts`.

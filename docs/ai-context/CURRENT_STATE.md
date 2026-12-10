@@ -1,3 +1,7 @@
+## 09/12/2026 — Conferência da Revisão de véspera
+
+A segunda revisão cotejou Fisher, AHA/ASA 2026 para M2 e basilar e o CREST-2. Há 15 retestes. A aba visual aceita o Acervo v7, as galerias H05/H06 e o Backup Migração v10.1, incluindo a figura espinal com nome histórico. Arquivos repetidos reutilizam as imagens já abertas.
+
 ## 09/12/2026 — Revisão de véspera do Curso NRI
 
 O catálogo do Curso NRI 2027 disponibiliza a Revisão de véspera em `/#/tools/nri?bloco=vespera`. O bloco extra tem roteiro de 20 minutos, nove temas, dez exercícios com esquemas e doze retestes. O acervo Harrigan pode ser vinculado localmente para sete exercícios adicionais com recortes e legendas. O bloco é estático e as figuras originais são abertas no navegador.

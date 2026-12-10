@@ -9,8 +9,8 @@
 | **ICH Score** (0–6) | Glasgow 3–4 (2), 5–12 (1), 13–15 (0). Some 1 para cada: idade ≥80, volume ≥30 mL, origem infratentorial, extensão intraventricular. | Volume de 28 mL = 0. Sangue no ventrículo pontua à parte. Use na estratificação, sem determinar isoladamente limitações de cuidado. |
 | **WFNS** | I: GCS 15 sem déficit motor. II: GCS 13–14 sem déficit. III: GCS 13–14 com déficit. IV: GCS 7–12. V: GCS 3–6. | IV/V independem de déficit motor. |
 | **Hunt–Hess** | I: assintomático ou sintomas mínimos. II: cefaleia moderada/intensa, rigidez nucal, possível paresia de nervo craniano. III: sonolência/confusão ou déficit focal leve. IV: estupor e déficit importante. V: coma profundo. | Paresia de nervo craniano isolada cabe no grau II. |
-| **Fisher original** | 1: sem sangue. 2: sangue difuso fino (<1 mm). 3: coágulo localizado ou camada ≥1 mm. 4: coágulo intracerebral/intraventricular com HSA ausente ou difusa. | Leia qual versão foi solicitada. |
-| **Fisher modificada** | 0: sem HSA/HIV. 1: HSA fina sem HIV. 2: fina com HIV. 3: espessa sem HIV. 4: espessa com HIV. | HSA espessa sem HIV = 3. Comece pela espessura e só então codifique HIV. |
+| **Fisher original** | 1: sem sangue. 2: sangue difuso fino (<1 mm). 3: coágulo localizado ou camada ≥1 mm. 4: coágulo intracerebral/intraventricular com HSA ausente ou difusa. | Na tabela de Frontera, HSA espessa com HIV permanece Fisher original 3. O grau 4 original corresponde a HSA ausente ou fina com coágulo intraventricular/intracerebral. |
+| **Fisher modificada** | 0: sem HSA/HIV. 1: HSA fina sem HIV. 2: HSA fina ou ausente com HIV. 3: espessa sem HIV. 4: espessa com HIV. | HSA espessa sem HIV = 3. Comece pela espessura e só então codifique HIV. |
 
 ## AVC isquêmico e reperfusão
 
@@ -28,7 +28,7 @@
 
 | Instrumento | O que prever | Pontuação de prova |
 | --- | --- | --- |
-| **PHASES** | Ruptura em 5 anos. | População NA/Europa exceto Finlândia 0, Japão 3, Finlândia 5. Hipertensão 1. Idade ≥70: 1. Tamanho <7/7–9,9/10–19,9/≥20 mm: 0/3/6/10. HSA anterior por outro aneurisma 1. Sítio ACI/ACM/ACA–ACoA–PCoA–posterior: 0/2/4. |
+| **PHASES** | Ruptura em 5 anos. | População NA/Europa exceto Finlândia 0, Japão 3, Finlândia 5. Hipertensão 1. Idade ≥70: 1. Tamanho <7/7–9,9/10–19,9/≥20 mm: 0/3/6/10. HSA anterior por outro aneurisma 1. Sítio: ACI (0), ACM (2), ACA/ACoA, PCoA ou circulação posterior (4). |
 | **ELAPSS** | Crescimento em 3 e 5 anos. | HSA prévia sim/não: 0/1. ACI e ACA/ACoA: 0. ACM: 3. PCoA e circulação posterior: 5. Idade ≤60: 0, +1 por faixa de cinco anos acima de 60 (61–65 = 1). População referência/Japão/Finlândia: 0/1/7. Tamanho 1–2,9/3–4,9/5–6,9/7–9,9/≥10 mm: 0/4/10/13/22. Forma irregular: 4. |
 | **UIATS** | Apoio por consenso ao balanço intervenção × observação. | Diferença ≥3 pontos favorece o lado com maior pontuação. Diferença ≤2 é inconclusiva. |
 | **Raymond–Roy** | Grau de oclusão após embolização. | I completa, II colo residual, III aneurisma residual. Modificada: IIIa contraste entre espiras, IIIb contraste junto à parede. |
@@ -42,4 +42,4 @@
 | Crescimento em 3 anos | 5,0% | 7,8% | 11,7% | 17,5% | 25,8% | 42,7% |
 | Crescimento em 5 anos | 8,4% | 13,0% | 19,3% | 28,1% | 39,9% | 60,8% |
 
-[Harrigan e Alexander, 4ª ed., caps. 12, 15–16](https://doi.org/10.1007/978-3-031-45598-8) · [PHASES original](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ELAPSS original](https://doi.org/10.1212/WNL.0000000000003865) · [Tabelas de risco](https://doi.org/10.1161/SVIN.123.000625) · [ICH Score original](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [ESC 2024](https://academic.oup.com/eurheartj/article/45/36/3314/7738779)
+[Harrigan e Alexander, 4ª ed., caps. 12, 15–16](https://doi.org/10.1007/978-3-031-45598-8) · [PHASES original](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ELAPSS original](https://doi.org/10.1212/WNL.0000000000003865) · [Tabelas de risco](https://doi.org/10.1161/SVIN.123.000625) · [ICH Score original](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [UpToDate – HSA aneurismática e escalas](https://www.uptodate.com/contents/aneurysmal-subarachnoid-hemorrhage-treatment-and-prognosis) · [Tabela comparativa de Frontera](https://ineuro.com.br/wp-content/uploads/Fisher-modificado.pdf#page=2) · [Fisher original, NINDS](https://cde.nlm.nih.gov/deView?tinyId=kc51TSSdK0Y) · [ESC 2024](https://academic.oup.com/eurheartj/article/45/36/3314/7738779)
