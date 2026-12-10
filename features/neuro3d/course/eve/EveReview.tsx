@@ -53,9 +53,7 @@ export default function EveReview() {
         <p>As prioridades partem de relatos de candidatos do Felício Rocho e do índice histórico de provas USP/CBR. Os relatos orientam a ordem de revisão e não estimam a frequência de cobrança.</p>
         <Link className="nri-course-primary" to={linkTo('retestes')}>Começar pelos retestes</Link>
       </>}
-      <div hidden={view.id !== 'imagens'}>
-        <EveVisual />
-      </div>
+      {view.id === 'imagens' && <EveVisual />}
       {view.id === 'retestes' && <ol className="nri-eve-recall">
         {recall.map(([title, prompt, answer]) => <li key={prompt} className="nri-eve-card">
           <p className="nri-course-kicker">{title}</p>

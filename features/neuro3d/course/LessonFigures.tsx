@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import type { LessonFigure } from './model';
 
 export type InlineFigure = LessonFigure & { source: number };
+export const figureSources = ['Estudo em NRI', 'Estudos em NRI · Parte 1', 'Estudos em NRI · Parte 2', 'Harrigan e Alexander, 4ª ed.'];
 const blocks = import.meta.glob<{ default: Record<string, InlineFigure[]> }>('./content/figures/block-*.json');
 
-export function useLessonFigures(block: number, lesson: string) {
+export function useLessonFigures(block: number | 'vespera', lesson: string) {
   const [figures, setFigures] = useState<InlineFigure[]>([]);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);

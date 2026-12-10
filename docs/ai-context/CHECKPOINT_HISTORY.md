@@ -1,3 +1,7 @@
+## 09/12/2026 — Figuras integradas à Revisão de véspera
+
+As oito figuras usadas na revisão de véspera passaram para o catálogo embutido do curso, com WebP nas dimensões de origem, legendas, fonte bibliográfica e acesso direto. O teste de navegador valida consulta, recorte e revelação a partir da URL.
+
 ## 09/12/2026 — Conferência da Revisão de véspera
 
 Revisão de véspera cotejada com Frontera, AHA/ASA 2026 e CREST-2. Adicionados três retestes, importação do backup Harrigan e deduplicação das imagens locais. Corrigido o seletor Playwright que excedia o tempo ao procurar a linha da Aula 2A nas Revisões finais.

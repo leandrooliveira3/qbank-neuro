@@ -13,7 +13,7 @@
 .nri-eve-plan { margin: .8rem 0; }
 .nri-eve-plan b { white-space: nowrap; }
 
-.nri-eve-local,
+.nri-eve-figure-gallery,
 .nri-eve-card {
   min-width: 0;
   padding: .85rem;
@@ -21,9 +21,6 @@
   border-radius: .7rem;
 }
 
-.nri-eve-local { margin: 1rem 0; background: var(--nri-soft); }
-.nri-eve-local input { max-width: 100%; margin-top: .55rem; min-height: 44px; }
-.nri-eve-local [role="status"]:empty { display: none; }
 .nri-eve-visual-grid,
 .nri-eve-recall {
   display: grid;
@@ -34,7 +31,9 @@
 }
 .nri-eve-visual-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .nri-eve-card p { margin: .45rem 0; }
-.nri-eve-card summary { cursor: pointer; color: var(--nri-accent); font-weight: 680; padding: .45rem 0; }
+.nri-eve-visual h4 { font-size: 1.12rem; font-weight: 730; margin-top: 1rem; }
+.nri-eve-figure-gallery { margin: 1rem 0; background: var(--nri-soft); }
+.nri-eve-card summary, .nri-eve-figure-gallery summary { cursor: pointer; color: var(--nri-accent); font-weight: 680; padding: .45rem 0; }
 .nri-eve-card img { display: block; max-width: 100%; height: auto; }
 .nri-eve-diagram { width: 100%; max-height: 230px; display: block; }
 .nri-eve-crop { overflow: hidden; width: 100%; margin: 0 auto; }

@@ -1,3 +1,7 @@
+## 09/12/2026 — Figuras integradas à Revisão de véspera
+
+Atualize o acervo em `features/neuro3d/course/content/figures/block-vespera.json` e preserve autoria, edição, número e página. Valide a decodificação das oito figuras, o contraste dos recortes e a ocultação das legendas nos exercícios em desktop e celular.
+
 ## 09/12/2026 — Conferência da Revisão de véspera
 
 Use `features/neuro3d/course/eve/` para atualizar os temas. Rode `tests/neuro3d/course.spec.ts` em desktop e celular para validar as 13 Revisões finais, o bloco de véspera e o carregamento local de figuras. Compare os critérios de cada estudo com a recomendação assistencial correspondente.

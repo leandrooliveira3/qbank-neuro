@@ -2,10 +2,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import ReviewTable from './ReviewTable';
 import { formatLesson } from './lessonLayout';
-import { useLessonFigures } from './LessonFigures';
+import { figureSources, useLessonFigures } from './LessonFigures';
 import { searchable, type Lesson } from './model';
-
-const sourceNames = ['Estudo em NRI', 'Estudos em NRI · Parte 1', 'Estudos em NRI · Parte 2'];
 
 export default function LessonArticle({ lesson, block }: { lesson: Lesson; block: number }) {
   const { figures, failed, retry } = useLessonFigures(block, lesson.id);
@@ -40,7 +38,7 @@ export default function LessonArticle({ lesson, block }: { lesson: Lesson; block
         </span>;
         return <span className="nri-course-figure" role="figure" aria-label={figure.caption}>
           <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
-          <small>{figure.caption} · {sourceNames[figure.source]}, p. {figure.page}</small>
+          <small>{figure.caption} · {figureSources[figure.source]}, p. {figure.page}</small>
         </span>;
       },
     }}>{lines.join('\n')}</ReactMarkdown>

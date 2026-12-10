@@ -1,3 +1,7 @@
+## 09/12/2026 — Figuras integradas à Revisão de véspera
+
+As oito figuras Harrigan usadas na Revisão de véspera integram o acervo do site e carregam ao abrir Reconhecimento visual. O catálogo de figuras usa o carregador dos blocos do curso. Sete exercícios mostram a figura sem a legenda até a revelação. A consulta ao conjunto completo abre pela mesma aba.
+
 ## 09/12/2026 — Conferência da Revisão de véspera
 
 A segunda revisão cotejou Fisher, AHA/ASA 2026 para M2 e basilar e o CREST-2. Há 15 retestes. A aba visual aceita o Acervo v7, as galerias H05/H06 e o Backup Migração v10.1, incluindo a figura espinal com nome histórico. Arquivos repetidos reutilizam as imagens já abertas.
