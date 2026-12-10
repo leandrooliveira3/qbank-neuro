@@ -1,3 +1,7 @@
+## 09/12/2026 — Consulta rápida na Revisão de véspera
+
+A véspera oferece um roteiro de consulta e nove temas. Reconhecimento visual apresenta as oito figuras de Harrigan e Alexander com legenda original, crédito e página, além de sete recortes comentados disponíveis no mesmo painel. Os esquemas locais e os retestes foram removidos da véspera. URLs antigas de retestes abrem o roteiro.
+
 ## 09/12/2026 — Figuras integradas à Revisão de véspera
 
 As oito figuras Harrigan usadas na Revisão de véspera integram o acervo do site e carregam ao abrir Reconhecimento visual. O catálogo de figuras usa o carregador dos blocos do curso. Sete exercícios mostram a figura sem a legenda até a revelação. A consulta ao conjunto completo abre pela mesma aba.

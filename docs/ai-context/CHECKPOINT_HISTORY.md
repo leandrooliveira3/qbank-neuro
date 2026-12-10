@@ -1,3 +1,7 @@
+## 09/12/2026 — Consulta rápida na Revisão de véspera
+
+A partir de `625ee16`, a véspera passou a apresentar diretamente as figuras originais do acervo existente. Os recortes passaram de exercícios com revelação para consulta comentada. O teste de navegador cobre o roteiro, a remoção dos retestes, as oito imagens, as legendas, os recortes e o retorno ao currículo.
+
 ## 09/12/2026 — Figuras integradas à Revisão de véspera
 
 As oito figuras usadas na revisão de véspera passaram para o catálogo embutido do curso, com WebP nas dimensões de origem, legendas, fonte bibliográfica e acesso direto. O teste de navegador valida consulta, recorte e revelação a partir da URL.

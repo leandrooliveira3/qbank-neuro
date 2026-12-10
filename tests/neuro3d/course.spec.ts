@@ -266,7 +266,7 @@ test('abre o CP1 como texto e redireciona o acesso antigo à aula completa', asy
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('abre a revisão de véspera e revela respostas sem misturá-las ao banco curricular', async ({ page }) => {
+test('abre a consulta de véspera e mantém o acesso ao banco curricular', async ({ page }) => {
   await page.goto('/#/tools/nri');
   await page.getByRole('link', { name: /Revisão de véspera/ }).click();
   const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
@@ -277,36 +277,42 @@ test('abre a revisão de véspera e revela respostas sem misturá-las ao banco c
   await expect(page).toHaveURL(/tema=escalas/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   await navigation.getByRole('link', { name: 'Reconhecimento visual' }).click();
-  const firstCase = eve.getByRole('region', { name: 'Reconhecimento nos esquemas' }).getByRole('listitem').first();
-  await expect(firstCase.getByRole('img')).toBeVisible();
-  const answer = firstCase.getByText('Veia mesencefálica lateral.', { exact: true });
-  await expect(answer).toBeHidden();
-  await firstCase.getByText('Revelar estrutura', { exact: true }).click();
-  await expect(answer).toBeVisible();
-  await navigation.getByRole('link', { name: 'Retestes rápidos' }).click();
-  await expect(eve.getByText('Revelar resposta', { exact: true })).toHaveCount(15);
+  await expect(eve.getByRole('region', { name: 'Figuras do Harrigan' })).toBeVisible();
+  await expect(eve.getByRole('link', { name: /reteste/i })).toHaveCount(0);
+  await page.goto('/#/tools/nri?bloco=vespera&tema=retestes');
+  await expect(eve.getByRole('heading', { name: 'O que revisar primeiro' })).toBeVisible();
   await page.getByRole('link', { name: 'Todos os blocos' }).click();
   await expect(page.getByText('13 blocos · 120 aulas · 1.300 questões')).toBeVisible();
 });
 
-test('oferece diretamente as figuras do Harrigan e oculta as legendas no início dos exercícios', async ({ page }) => {
+test('mostra as figuras do Harrigan com legendas e preserva os recortes para consulta', async ({ page }) => {
   await page.goto('/#/tools/nri?bloco=vespera&tema=imagens');
-  const visual = page.getByRole('region', { name: 'Reconhecimento nas figuras do Harrigan' });
-  await expect(visual.getByRole('article')).toHaveCount(7);
-  const exercise = visual.getByRole('article').first();
-  const crop = exercise.getByRole('img', { name: 'Recorte da figura 1.60 do Harrigan para reconhecimento' });
-  await expect(crop).toBeVisible();
+  const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
+  const gallery = eve.getByRole('region', { name: 'Figuras do Harrigan' });
+  const originals = gallery.getByRole('img');
+  await expect(originals).toHaveCount(8);
+  for (const original of await originals.all()) {
+    await original.scrollIntoViewIfNeeded();
+    expect(await original.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return image.naturalWidth;
+    })).toBeGreaterThan(0);
+  }
+  await expect(gallery.getByText(/Fig\. 1\.57.*Harrigan.*p\. 82/)).toBeVisible();
+  await expect(gallery.getByText(/Fig\. 1\.60.*Harrigan.*p\. 87/)).toBeVisible();
+  await expect(eve.getByRole('region', { name: 'Reconhecimento nos esquemas' })).toHaveCount(0);
+  await expect(eve.locator('input[type=file]')).toHaveCount(0);
+
+  const crops = eve.locator('details').filter({ hasText: 'Consultar os sete recortes comentados' });
+  await crops.getByText('Consultar os sete recortes comentados', { exact: true }).click();
+  await expect(crops.getByRole('figure')).toHaveCount(7);
+  const crop = crops.getByRole('img', { name: 'Recorte: Sistema venoso infratentorial' });
+  await crop.scrollIntoViewIfNeeded();
   const viewHeight = await crop.evaluate(async (image: HTMLImageElement) => {
     await image.decode();
     return [image.clientHeight, image.parentElement!.clientHeight];
   });
   expect(viewHeight[1]).toBeLessThan(viewHeight[0]);
-  await expect(exercise.getByText('Veia mesencefálica lateral.', { exact: false })).toBeHidden();
-  await exercise.getByText('Revelar resposta e legenda', { exact: true }).click();
-  await expect(exercise.getByText('Veia mesencefálica lateral.', { exact: false })).toBeVisible();
-  await expect(exercise.getByText(/Fig\. 1\.60.*p\. 87/)).toBeVisible();
-  await page.getByText('Consultar as oito figuras do Harrigan', { exact: true }).click();
-  const gallery = page.locator('.nri-eve-figure-gallery');
-  await expect(gallery.getByRole('figure')).toHaveCount(8);
-  await expect(gallery.getByRole('img', { name: /Confluência condilar anterior/i })).toBeVisible();
+  await expect(crops.getByText(/9 é a veia mesencefálica lateral/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
