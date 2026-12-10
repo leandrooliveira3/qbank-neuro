@@ -1,3 +1,7 @@
+## 09/12/2026 — Revisão de véspera do Curso NRI
+
+Para atualizar a Revisão de véspera, consulte `features/neuro3d/course/eve/`. Confira as tabelas nas fontes de cada tema e trate relatos de prova como evidência qualitativa. Verifique o carregamento local com o Acervo Visual v7 e a navegação em desktop e celular pelo teste em `tests/neuro3d/course.spec.ts`.
+
 ## 05/12/2026 — Importação na Comunidade
 
 Para verificar a Comunidade, execute `supabase/tests/community_import.sql` depois da migração `20261205220852_community_import.sql`. O teste usa dados temporários e reverte o lote. Ao ajustar a tela, confira os destinos Questões, Flashcards e Resumos e preserve a deduplicação das novas importações.

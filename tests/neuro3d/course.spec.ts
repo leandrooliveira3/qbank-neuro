@@ -10,7 +10,7 @@ test('navega entre teoria, revisão e questões de todos os módulos e registra 
   await page.goto('/#/tools/nri');
   const course = page.getByRole('region', { name: 'Curso NRI 2027' });
   await expect(course.getByRole('heading', { name: 'Blocos do curso' })).toBeVisible();
-  await expect(course.locator('.nri-course-catalog a')).toHaveCount(14);
+  await expect(course.locator('.nri-course-catalog a')).toHaveCount(manifest.length + 2);
   await course.getByRole('link', { name: 'Começar pela aula 1A' }).click();
   await expect(course.getByRole('heading', { name: /1A · Carótida externa/ })).toBeVisible();
   await expect(course.locator('article')).toBeVisible();
@@ -264,4 +264,27 @@ test('abre o CP1 como texto e redireciona o acesso antigo à aula completa', asy
   const article = page.getByRole('article', { name: 'Conteúdo da aula' });
   await expect(article).toContainText('ESO');
   await expect(page.locator('canvas')).toHaveCount(0);
+});
+
+test('abre a revisão de véspera e revela respostas sem misturá-las ao banco curricular', async ({ page }) => {
+  await page.goto('/#/tools/nri');
+  await page.getByRole('link', { name: /Revisão de véspera/ }).click();
+  const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
+  await expect(eve.getByRole('heading', { name: 'O que revisar primeiro' })).toBeVisible();
+  const navigation = eve.getByRole('navigation');
+  await navigation.getByRole('link', { name: 'Escalas', exact: true }).click();
+  await expect(eve.getByRole('table').first()).toContainText('CHA₂DS₂-VASc');
+  await expect(page).toHaveURL(/tema=escalas/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  await navigation.getByRole('link', { name: 'Reconhecimento visual' }).click();
+  const firstCase = eve.getByRole('listitem').first();
+  await expect(firstCase.getByRole('img')).toBeVisible();
+  const answer = firstCase.getByText('Veia mesencefálica lateral.', { exact: true });
+  await expect(answer).toBeHidden();
+  await firstCase.getByText('Revelar estrutura', { exact: true }).click();
+  await expect(answer).toBeVisible();
+  await navigation.getByRole('link', { name: 'Retestes rápidos' }).click();
+  await expect(eve.getByText('Revelar resposta', { exact: true })).toHaveCount(12);
+  await page.getByRole('link', { name: 'Todos os blocos' }).click();
+  await expect(page.getByText('13 blocos · 120 aulas · 1.300 questões')).toBeVisible();
 });

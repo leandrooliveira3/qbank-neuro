@@ -1,3 +1,7 @@
+## 09/12/2026 — Revisão de véspera do Curso NRI
+
+O catálogo do Curso NRI 2027 disponibiliza a Revisão de véspera em `/#/tools/nri?bloco=vespera`. O bloco extra tem roteiro de 20 minutos, nove temas, dez exercícios com esquemas e doze retestes. O acervo Harrigan pode ser vinculado localmente para sete exercícios adicionais com recortes e legendas. O bloco é estático e as figuras originais são abertas no navegador.
+
 ## 05/12/2026 — Importação na Comunidade
 
 A Central de Troca lista os bancos do amigo confirmado e grava as cópias em uma transação no Supabase. O identificador por destinatário e item de origem mantém novas tentativas sem duplicatas e conserva a edição e o estudo da cópia. A importação atualiza o cache local sem substituir itens que já estão no dispositivo. Imagens continuam vinculadas às URLs de origem.

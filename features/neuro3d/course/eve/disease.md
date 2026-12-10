@@ -1,0 +1,28 @@
+## Estenose arterial e estudos
+
+| Conceito | Decoreba | Pegadinha |
+| --- | --- | --- |
+| **NASCET × ECST** | % = 100 × (1 − mínimo/referência). NASCET usa ACI distal normal. ECST usa diâmetro original estimado no bulbo. | Mesmo lúmen, denominadores diferentes. Na quase oclusão com colapso distal, reportar a condição em vez de aplicar mecanicamente o percentual. |
+| **NASCET / ECST / ACAS / ACST** | NASCET e ECST: sintomáticos, maior benefício cirúrgico nas estenoses graves selecionadas. ACAS/ACST-1: assintomáticos em era anterior do tratamento clínico moderno. | Janela após sintomas, risco perioperatório e população determinam aplicabilidade. |
+| **CREST** | Stent × endarterectomia. Desfecho composto global semelhante, mais AVC perioperatório no stent e mais IAM na endarterectomia. Idade modificou resultados. | Aprenda os componentes do composto e o perfil etário. |
+| **WASID** | Referência proximal normal. Se doente, distal normal. Se todo segmento doente, referência na artéria fornecedora conforme método. Varfarina sem benefício sobre AAS e com mais eventos adversos. | Faixa 50–99% do WASID é diferente de elegibilidade para Wingspan. |
+| **SAMMPRIS** | Estenose intracraniana sintomática de 70–99%. Wingspan + tratamento intensivo × tratamento intensivo. Mais eventos precoces no braço do stent. | O grupo clínico recebeu tratamento intensivo, incluindo DAPT por 90 dias no protocolo. |
+| **VISSIT / CASSISS** | VISSIT: stent balão-expansível, mais eventos. CASSISS: seleção tardia e exclusão de apresentação isolada de perfurante, sem benefício adicional do stent. | Intervalo, técnica, operador e população mudam entre estudos. |
+| **WEAVE / WOVEN** | Segurança perioperatória em registro com seleção on-label e seguimento a 1 ano, respectivamente. | Registro sem braço clínico randomizado não demonstra superioridade. |
+| **Wingspan on-label** | **22–80 anos, 70–99%, mRS ≤3, ≥2 AVCs no território, ≥1 durante tratamento clínico, ≥8 dias do último AVC** (formulação da seleção WEAVE). | AIT recorrente por si só não equivale a dois AVCs territoriais. 60% não atende ao corte. |
+
+## Reconheça pela distribuição
+
+| Entidade | Pista que muda a alternativa |
+| --- | --- |
+| **Moyamoya** | Estenose ACI terminal e ramos proximais, com rede basal. Suzuki I afilamento carotídeo, II início de rede, III intensificação, IV e V redução progressiva com recrutamento extracraniano, VI desaparecimento da rede basal típica. |
+| **ACTA2** | Carótida proximal ectásica, estreitamento distal e ramos intracranianos retilíneos, sem rede basal típica de moyamoya. |
+| **SVCR × vasculite** | Cefaleias em trovoada repetidas e reversibilidade em até 12 semanas favorecem SVCR. LCR inflamatório, evolução subaguda e lesões de várias idades favorecem vasculite. Irregularidade segmentar isolada é inespecífica. |
+| **DFM / carotid web** | DFM multifocal, padrão de contas em ACI cervical média/distal. Web: prateleira posterior no bulbo, estase e risco embolígeno mesmo sem grande redução do diâmetro. |
+| **Dissecção** | Estenose afilada, hematoma mural, dupla luz/flap ou pseudoaneurisma. Compare com estreitamento focal na placa aterosclerótica. |
+| **Sturge–Weber** | Malformação capilar facial, glaucoma e angiomatoses leptomeníngeas com drenagem cortical alterada, veias profundas proeminentes e calcificações giriformes. |
+| **Wyburn–Mason / HHT** | Wyburn–Mason: MAVs retinianas e encefálicas ipsilaterais associadas. HHT: telangiectasias, epistaxes e malformações viscerais, incluindo pulmão e SNC. |
+| **CADASIL / Sneddon / Fabry** | CADASIL: polos temporais anteriores e cápsulas externas. Sneddon: livedo racemosa e isquemia. Fabry: doença ligada ao X, acroparestesia/angioqueratomas e possível dolicoectasia vertebrobasilar. |
+| **Takayasu / arterite de células gigantes** | Takayasu: aorta e grandes ramos em pacientes mais jovens. ACG: idade ≥50, cefaleia/claudicação mandibular e isquemia ocular ou vertebrobasilar conforme o caso. |
+
+[Harrigan e Alexander, 4ª ed., caps. 16, 18–19](https://doi.org/10.1007/978-3-031-45598-8) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/)

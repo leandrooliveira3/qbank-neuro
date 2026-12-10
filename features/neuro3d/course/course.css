@@ -242,3 +242,6 @@
 .nri-final-question { font-weight: 650; }
 .nri-final-bank-notes details { margin-block: .4rem; }
 .nri-final-bank-notes ol { list-style: upper-alpha; padding-inline-start: 1.5rem; }
+
+.nri-course .nri-eve-link { background: var(--nri-soft); border-color: #90c7ac; }
+.nri-eve-link svg { display: inline-block; vertical-align: text-bottom; margin-right: .2rem; }

@@ -1,3 +1,7 @@
+## 09/12/2026 — Revisão de véspera do Curso NRI
+
+Entrega de um bloco transversal de revisão de véspera no Curso NRI 2027. Inclui reconhecimento visual em esquemas e em arquivos Harrigan selecionados pelo estudante. O currículo regular de 13 blocos, 120 aulas e 1.300 questões segue com a estrutura anterior. A revisão usa as fontes listadas em cada tema e o histórico de provas para ordenação pedagógica.
+
 ## 22/11/2026 — Curso NRI 2027
 
 A revisão local dos 13 blocos corrigiu figuras, navegação e justificativas. O catálogo apresenta 629 imagens recuperadas e localizadores nas 1.300 questões. A auditoria registra o alcance dos localizadores e da conferência clínica. [Resultados da auditoria](../neuro3d-curso-nri-auditoria-final.md).

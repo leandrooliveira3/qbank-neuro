@@ -1,0 +1,13 @@
+| Tema | Decoreba | Pegadinha |
+| --- | --- | --- |
+| **DSA** | Máscara sem contraste subtraída dos quadros contrastados. Identifique fase, vaso injetado, direção do fluxo e projeção. | Movimento degrada subtração e falso enchimento pode ser artefato. A mesma estrutura muda de aparência entre AP/lateral/oblíqua. |
+| **Incidências** | Lateral separa segmentos por eixo longitudinal. Towne ajuda fossa posterior. Oblíquas e 3D rotacional abrem bifurcações e colo conforme o caso. | Reporte a incidência e o lado antes de inferir sobreposição como conexão. |
+| **Acesso femoral** | Artéria femoral comum sobre a cabeça femoral e acima da bifurcação, abaixo do ligamento inguinal. | Punção alta facilita sangramento retroperitoneal. Baixa se associa a hematoma/pseudoaneurisma e limita compressão. |
+| **Fr e polegadas** | 1 Fr = 0,333 mm, usualmente diâmetro externo do cateter. 0,014 pol ≈ 0,36 mm. 0,021 ≈ 0,53 mm. 0,027 ≈ 0,69 mm. | Veja diâmetros internos/externos, compatibilidade e folga. French de introdutor é convenção de compatibilidade do dispositivo. |
+| **NBCA × EVOH × PHIL** | NBCA adesivo, polimeriza com fluidos iônicos. EVOH precipita a partir de DMSO, radiopacidade com tântalo nas formulações Onyx/Squid. PHIL tem iodo ligado ao polímero. | Refluxo e risco de retenção/captura exigem técnica e material compatíveis. |
+| **Contraste e rim** | Primeira passagem renal: contraste arterial chega relativamente não diluído (ex. aorta suprarrenal). Segunda passagem: chega após diluição (ex. artéria carótida). | Avalie LRA, função renal e tipo de injeção. Metformina não é nefrotóxica: o problema é acúmulo se houver LRA e risco de acidose lática. A regra depende do protocolo (ACR/ESUR). |
+| **Unidades** | Gy = dose absorvida. Sv = dose equivalente/efetiva. Bq = atividade. KAP/DAP = produto kerma–área, Gy·cm². | Tempo de fluoroscopia não mede dose de pele. Kerma de referência auxilia vigilância, mas não é a mesma medida que pico de dose cutânea. |
+| **Radioproteção** | Colimação, menor taxa de pulsos possível, detector próximo, tubo distante da pele, escudos e distância da fonte de espalhamento. | Reação tecidual tem limiar e gravidade dependente da dose. Risco estocástico é principalmente probabilidade. |
+| **Denver/Biffl** | I irregularidade/dissecção <25%. II dissecção ≥25%, flap ou trombo. III pseudoaneurisma. IV oclusão. V transecção com extravasamento. | Não confunda trauma fechado com escala NASCET de placa aterosclerótica. |
+
+[Harrigan e Alexander, 4ª ed., caps. 2–4 e 18](https://doi.org/10.1007/978-3-031-45598-8) · [ESUR, função renal e primeira/segunda passagem](https://esur-cm.org/index.php/en/b-renal-adverse-reactions)
