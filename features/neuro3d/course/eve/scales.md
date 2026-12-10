@@ -12,7 +12,7 @@
 | **Fisher original** | 1: sem sangue. 2: sangue difuso fino (<1 mm). 3: coágulo localizado ou camada ≥1 mm. 4: coágulo intracerebral/intraventricular com HSA ausente ou difusa. | Na tabela de Frontera, HSA espessa com HIV permanece Fisher original 3. O grau 4 original corresponde a HSA ausente ou fina com coágulo intraventricular/intracerebral. |
 | **Fisher modificada** | 0: sem HSA/HIV. 1: HSA fina sem HIV. 2: HSA fina ou ausente com HIV. 3: espessa sem HIV. 4: espessa com HIV. | HSA espessa sem HIV = 3. Comece pela espessura e só então codifique HIV. |
 
-**Contas rápidas.** Aos 68 anos, PA 150/85, afasia isolada por 20 min e sem diabetes, o ABCD₂ soma **4** (1 + 1 + 1 + 1). No ICH Score, Glasgow 11, idade 78 anos, hemorragia supratentorial de 28 mL e extensão intraventricular somam **2** (Glasgow + extensão).
+**Contas rápidas.** Aos 68 anos, PA 150/85, afasia isolada por 20 min e sem diabetes, o ABCD₂ soma **4** (1 + 1 + 1 + 1). No ICH Score, Glasgow 4, idade 79 anos, hematoma putaminal de 30 mL e extensão intraventricular somam **4** (2 + 0 + 1 + 1).
 
 ## AVC isquêmico e reperfusão
 
@@ -34,6 +34,8 @@
 | **ELAPSS** | Crescimento em 3 e 5 anos. | HSA prévia sim/não: 0/1. ACI e ACA/ACoA: 0. ACM: 3. PCoA e circulação posterior: 5. Idade ≤60: 0, +1 por faixa de cinco anos acima de 60 (61–65 = 1). População referência/Japão/Finlândia: 0/1/7. Tamanho 1–2,9/3–4,9/5–6,9/7–9,9/≥10 mm: 0/4/10/13/22. Forma irregular: 4. |
 | **UIATS** | Apoio por consenso ao balanço intervenção × observação. | Diferença ≥3 pontos favorece o lado com maior pontuação. Diferença ≤2 é inconclusiva. |
 | **Raymond–Roy** | Grau de oclusão após embolização. | I completa, II colo residual, III aneurisma residual. Modificada: IIIa contraste entre espiras, IIIb contraste junto à parede. |
+
+**Conta PHASES.** Paciente norte-americano de 68 anos, hipertenso, com aneurisma de 10 mm na ACM e HSA prévia por outro aneurisma: 0 + 1 + 0 + 6 + 1 + 2 = **10 pontos**, ou **5,3% em 5 anos**. Na faixa de 7–9,9 mm, o modelo original soma **3 pontos** pelo tamanho.
 
 | Pontos PHASES | ≤2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | ≥12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

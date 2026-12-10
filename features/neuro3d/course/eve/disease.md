@@ -10,7 +10,9 @@
 | **SAMMPRIS** | Estenose intracraniana sintomática de 70–99%. Wingspan + tratamento intensivo × tratamento intensivo. Mais eventos precoces no braço do stent. | O grupo clínico recebeu tratamento intensivo, incluindo DAPT por 90 dias no protocolo. |
 | **VISSIT / CASSISS** | VISSIT: stent balão-expansível, mais eventos. CASSISS: seleção tardia e exclusão de apresentação isolada de perfurante, sem benefício adicional do stent. | Intervalo, técnica, operador e população mudam entre estudos. |
 | **WEAVE / WOVEN** | WEAVE: AVC, sangramento ou morte em 72 h em 2,6% (4/152), com seleção on-label. WOVEN: seguimento a 1 ano. | Registro sem braço clínico randomizado não demonstra superioridade. |
-| **Wingspan on-label** | **22–80 anos, 70–99%, mRS ≤3, ≥2 AVCs no território, ≥1 durante tratamento clínico, ≥8 dias do último AVC** (formulação da seleção WEAVE). | AIT recorrente por si só não equivale a dois AVCs territoriais. 60% não atende ao corte. |
+| **Wingspan on-label** | **22–80 anos, 70–99%, mRS ≤3, ≥2 AVCs no território, ≥1 durante tratamento clínico, ≥8 dias do último AVC** (formulação da seleção WEAVE). | 80 anos, 70%, mRS 3 e intervalo de 8 dias estão nos limites da seleção. AIT recorrente não equivale a dois AVCs territoriais. |
+
+**Conta WASID.** Lúmen residual de 0,9 mm e referência proximal normal de 3 mm: 100 × (1 − 0,9/3) = **70%**. A referência distal de 2,5 mm daria 64%, mas a referência proximal normal tem prioridade.
 
 ## Reconheça pela distribuição
 

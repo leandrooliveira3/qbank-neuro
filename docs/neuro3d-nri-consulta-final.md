@@ -22,7 +22,49 @@ A consulta rápida cruza as prioridades HFR disponíveis, os checkpoints CP1 e C
 
 ## Conferências e limites
 
-- As prioridades declaradas na referência HFR cobrem ABCD₂, CHADS₂/CHA₂DS₂-VASc, PHASES/ELAPSS, ICH Score, Wingspan, sistema condilar, veia mesencefálica lateral, seio petroso superior, embriologia e anastomoses. Relatos de candidatos servem para priorização. O acervo acessível não contém o caderno HFR integral, os gabaritos das sessões R01/R02 nem suas mídias adicionais. A revisão não atribui questões ou gabaritos oficiais à banca.
+- A exportação HFR de 456 páginas cobre H01–H16, as prioridades consolidadas e o enunciado das 20 questões da R01. A exportação termina antes da correção e mostra R02–R10 como pendentes. Os enunciados são usados para cotejo didático. Relatos de candidatos orientam a seleção dos temas. As respostas abaixo são uma reconstrução editorial fundada nas fontes, sem atribuição de gabarito à banca.
 - As oito figuras existentes foram conferidas junto de suas legendas e identificações. A galeria coloca os três marcos venosos prioritários no início e mantém os identificadores, páginas e arquivos originais. Os sete recortes permanecem disponíveis para consulta.
 - O critério e o resultado perioperatório do WEAVE, os desfechos originais de ABCD₂, ICH Score, PHASES e ELAPSS e os resultados de CREST-2, EMBOLISE, STEM, MAGIC-MT e TO-ACT foram cotejados com as publicações indexadas. A diretriz AHA/ASA 2026 foi identificada no PubMed e as recomendações existentes foram mantidas. O acesso ao texto integral no editor foi bloqueado durante esta rodada. [ABCD₂](https://pubmed.ncbi.nlm.nih.gov/17258668/) · [ICH Score](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [PHASES](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ELAPSS](https://pubmed.ncbi.nlm.nih.gov/28363976/) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/) · [CREST-2](https://pubmed.ncbi.nlm.nih.gov/41269206/) · [EMBOLISE](https://pubmed.ncbi.nlm.nih.gov/39565988/) · [STEM](https://pubmed.ncbi.nlm.nih.gov/39565980/) · [MAGIC-MT](https://pubmed.ncbi.nlm.nih.gov/39565989/) · [TO-ACT](https://pmc.ncbi.nlm.nih.gov/articles/PMC7235912/) · [AHA/ASA 2026](https://pubmed.ncbi.nlm.nih.gov/41582814/)
 - A auditoria do banco é estrutural. A conferência clínica independente de cada alternativa continua aberta. [Auditoria curricular anterior](neuro3d-curso-nri-auditoria-final.md)
+
+## Mapa de leitura do HFR
+
+| Aulas na exportação | Páginas | Integração na consulta |
+| --- | --- | --- |
+| H01–H04 | 33–88 | Suprimento arterial espinal, aquisição e interpretação da DSA, Adamkiewicz e shunts por compartimento. |
+| H05–H06 | 89–128 | Arco, carótidas, anastomoses, variantes intracranianas e localização pelos forames e vias venosas. |
+| H07–H08 | 129–164 | Fases angiográficas, projeções, complicações, calibres, contraste, materiais e dose. |
+| H09–H10 | 165–243 | História natural, PHASES/ELAPSS/UIATS, coiling e clipagem, HSA, Fisher e vasoespasmo. |
+| H11–H12 | 244–300 | MAVs, síndromes e imitadores, Borden/Cognard, vias condilares e refluxo. |
+| H13–H14 | 301–351 | ICH Score, subdural, ABCD₂, NASCET/ECST e doença carotídea. |
+| H15–H16 | 352–435 | WASID, Wingspan, arteriopatias, critérios históricos de reperfusão e AHA/ASA 2026. |
+| Consolidação e R01 | 436–456 | Matriz de lacunas (pp. 437–439), relato de prioridades e revisão das 20 questões (pp. 447–455). |
+
+O arquivo referencia acervos e figuras que não vieram embutidos nas páginas correspondentes. Por exemplo, a p. 114 cita a Fig. 1.56, mas a imagem da IPOV não veio na exportação. A síntese usa as oito figuras do Harrigan já verificadas no catálogo e mantém os links às revisões curriculares.
+
+## Cotejo editorial da R01
+
+| Item | Alternativa apoiada | Conferência |
+| --- | --- | --- |
+| 01 | C | PHASES 10 (hipertensão 1, tamanho 6, HSA prévia 1, ACM 2), risco de 5,3% em cinco anos. O corte de 7–9,9 mm vale 3 no modelo original. |
+| 02 | A | ICH Score 4. Glasgow 4 vale 2, volume de exatamente 30 mL e sangue intraventricular valem 1 cada. Os 97% representam a coorte histórica. |
+| 03 | D | Na seleção WEAVE, 80 anos, 70%, mRS 3 e 8 dias atendem aos respectivos limites. Os enunciados das outras alternativas erram idade, porcentagem ou intervalo. |
+| 04 | B | O canal do hipoglosso identifica a veia condilar anterior. Distinga a veia da confluência extracraniana. |
+| 05 | Sem opção válida | A Fig. 1.60 rotula a veia petrosa como 8 e a mesencefálica lateral como 9. D tem denominação e conexões incompatíveis e A descreve a estrutura 9. A própria correção da H06, p. 127, diferencia esses números. |
+| 06 | D | Na Fig. 1.54, 2 é o seio petroso superior, na margem petrosa superior. |
+| 07 | B | CHA₂DS₂-VASc 6. Idade 65–74, hipertensão, doença vascular e sexo feminino valem 1 cada, mais 2 pelo AIT. |
+| 08 | C | ABCD₂ 5. PA 1, fala 1, duração 2 e diabetes 1. A coorte original chama 4–5 de risco moderado. |
+| 09 | C | Spittau II corresponde a refluxo retrógrado cavernoso/orbitário. |
+| 10 | D | Cobb descreve associação metamérica. Uma FAV perimedular pode fazer parte do espectro. |
+| 11 | A | UCAS Japan associou sítio comunicante, diâmetro maior e saco filho com maior risco. |
+| 12 | B | ARUBA avaliou MAVs não rotas. O desfecho primário foi morte ou AVC sintomático. O horizonte de seguimento limita a extrapolação. |
+| 13 | D | O trajeto da ACI petrosa pela orelha média até a meníngea média é compatível com persistência hioidoestapedial. |
+| 14 | C | Núcleo 55 mL, razão 115/55 ≈ 2,09 e diferença de 60 mL. O perfil descrito corresponde a DEFUSE 3, sujeito aos demais critérios do ensaio. |
+| 15 | B | AHA/ASA 2026, seção 4.7.2: ASPECTS 0–2, seleção precoce sem efeito de massa significativo, IIa B-R. |
+| 16 | A | AHA/ASA 2026, seção 4.7.3: NIHSS 6–9 no perfil basilar descrito, IIb B-R. |
+| 17 | D | AHA/ASA 2026: alvo intensivo de PAS <140 após reperfusão bem-sucedida, na população descrita, é classificado como dano. |
+| 18 | A | Drenagem inicial sinusal com refluxo cortical caracteriza Borden II. Refluxos sinusal e cortical juntos caracterizam Cognard IIa+b. |
+| 19 | C | A via paralela ao petroso inferior junto ao plexo carotídeo é a veia petro-occipital inferior (IPOV). Veja H06, p. 114, e a síntese da correção, p. 128. |
+| 20 | B | WASID usa o segmento proximal normal: 100 × (1 − 0,9/3) = 70%. |
+
+[Harrigan, 4ª ed.](https://doi.org/10.1007/978-3-031-45598-8) · [PHASES](https://pubmed.ncbi.nlm.nih.gov/24290159/) · [ICH Score](https://pubmed.ncbi.nlm.nih.gov/11283388/) · [WEAVE](https://pubmed.ncbi.nlm.nih.gov/31125298/) · [ABCD₂](https://pubmed.ncbi.nlm.nih.gov/17258668/) · [UCAS Japan](https://pubmed.ncbi.nlm.nih.gov/22738097/) · [ARUBA](https://pubmed.ncbi.nlm.nih.gov/24268105/) · [DAWN](https://doi.org/10.1056/NEJMoa1706442) · [DEFUSE 3](https://doi.org/10.1056/NEJMoa1713973) · [AHA/ASA 2026](https://doi.org/10.1161/STR.0000000000000513) · [Método WASID](https://pmc.ncbi.nlm.nih.gov/articles/PMC7976653/)

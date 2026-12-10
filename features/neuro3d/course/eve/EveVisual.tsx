@@ -2,7 +2,7 @@ import { figureSources, useLessonFigures, type InlineFigure } from '../LessonFig
 
 const figureCrops = [
   { figure: '1.60', cropHeight: 332,
-    landmarks: '9 é a veia mesencefálica lateral. Suas anastomoses incluem a veia petrosa (8) e a mesencefálica posterior (11).' },
+    landmarks: '9 é a veia mesencefálica lateral. Identifique separadamente a veia petrosa (8), tributária do seio petroso superior, e a mesencefálica posterior (11).' },
   { figure: '1.54', cropHeight: 422,
     landmarks: '2 é o petroso superior, na borda superior do rochedo. 3 é o petroso inferior, na fissura petro-occipital.' },
   { figure: '1.58', cropHeight: 275,

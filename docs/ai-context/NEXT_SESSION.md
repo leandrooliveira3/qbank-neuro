@@ -1,3 +1,7 @@
+## 09/12/2026 — Revisão final a partir da exportação HFR
+
+Use o [mapa da auditoria](../neuro3d-nri-consulta-final.md) para continuar a revisão final pela consulta de véspera. A exportação HFR vai até a R01 sem correção, documentada em cotejo editorial de 20 itens. Se chegar uma exportação posterior, confira eventuais correções da R01 e as rodadas seguintes antes de atualizar a síntese.
+
 ## 09/12/2026 — Síntese auditada da consulta NRI
 
 Use o [mapa da auditoria](../neuro3d-nri-consulta-final.md) para continuar a consulta de véspera. Para completar o cotejo HFR, obtenha as questões, correções e mídias das sessões e compare com as prioridades já integradas.

@@ -13,12 +13,21 @@ const views = [
   ...topics,
 ];
 
+const groups = [
+  { label: 'Roteiro', ids: ['roteiro'] },
+  { label: 'Anatomia e imagens', ids: ['imagens', 'arterias', 'veias', 'medula'] },
+  { label: 'Escalas e estudos', ids: ['escalas', 'estudos'] },
+  { label: 'AVC e estenoses', ids: ['avc', 'arteriopatias'] },
+  { label: 'Fístulas e hemorragia', ids: ['lesoes'] },
+  { label: 'Técnica e casos', ids: ['tecnica', 'especiais'] },
+];
+
 const linkTo = (id: string) => id === 'roteiro' ? evePath : `${evePath}&tema=${id}`;
 const quickPlan = [
   { id: 'escalas', title: 'Escalas que trocam de desfecho',
     cue: 'ABCD₂ estratifica risco precoce após AIT. CHA₂DS₂-VASc estima risco tromboembólico na FA. PHASES estima ruptura e ELAPSS estima crescimento.' },
   { id: 'imagens', title: 'Reconhecimento venoso',
-    cue: 'Fig. 1.60: mesencefálica lateral (9). Fig. 1.54: petroso superior (2) e inferior (3). Fig. 1.57: sistema condilar.' },
+    cue: 'Fig. 1.60: veia petrosa (8) e mesencefálica lateral (9). Fig. 1.54: petroso superior (2) e inferior (3). Fig. 1.57: sistema condilar.' },
   { id: 'arterias', title: 'Embriologia e anastomoses',
     cue: 'Localize o canal ou forame e siga o destino do vaso. Compare as vias orbitárias, petrocavernosas e vertebrais.' },
   { id: 'arteriopatias', title: 'Wingspan e CREST-2',
@@ -33,6 +42,7 @@ export default function EveReview() {
   const [params] = useSearchParams();
   const view = views.find(({ id }) => id === params.get('tema')) ?? views[0]!;
   const topic = topics.find(({ id }) => id === view.id);
+  const group = groups.find(({ ids }) => ids.includes(view.id));
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -45,14 +55,26 @@ export default function EveReview() {
       <h2>Revisão de véspera</h2>
       <p>Consulta rápida de escalas, estudos e figuras para provas de fellowship.</p>
     </header>
-    <nav className="nri-course-modes nri-eve-nav" aria-label="Seções da revisão de véspera">
-      {views.map(({ id, short }) => <Link key={id} to={linkTo(id)}
-        aria-current={view.id === id ? 'page' : undefined}>{short}</Link>)}
+    <nav className="nri-eve-nav" aria-label="Seções da revisão de véspera">
+      <ul className="nri-eve-groups">
+        {groups.map(({ label, ids }) => {
+          const active = ids.includes(view.id);
+          return <li key={label}>
+            <Link to={linkTo(active ? view.id : ids[0]!)}
+              aria-current={active ? 'page' : undefined}>{label}</Link>
+          </li>;
+        })}
+      </ul>
+      {group && group.ids.length > 1 && <ul className="nri-eve-subtopics" aria-label={group.label}>
+        {views.filter(({ id }) => group.ids.includes(id)).map(({ id, short }) => <li key={id}>
+          <Link to={linkTo(id)} aria-current={view.id === id ? 'page' : undefined}>{short}</Link>
+        </li>)}
+      </ul>}
     </nav>
     <section className="nri-eve-content" aria-label={view.title}>
       <h3 ref={heading} tabIndex={-1}>{view.title}</h3>
       {view.id === 'roteiro' && <>
-        <p>Em 20 minutos, percorra os pontos abaixo e abra os quadros ou as figuras que precisar rever.</p>
+        <p>Comece pelas distinções abaixo. Abra um quadro quando precisar conferir pontos, critérios ou uma imagem.</p>
         <ul className="nri-eve-quick">
           {quickPlan.map(({ id, title, cue }) => <li key={id}>
             <Link to={linkTo(id)}><strong>{title}</strong><span>{cue}</span></Link>

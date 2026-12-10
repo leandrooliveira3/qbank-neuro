@@ -11,6 +11,7 @@
 | **Galeno → seio reto** | Veias cerebrais internas unem-se na região pineal. Galeno encontra o seio sagital inferior na formação do seio reto. | Malformação aneurismática da veia de Galeno envolve a veia prosencefálica mediana de Markowski persistente. |
 | **Labbé / Trolard** | Labbé conecta drenagem silviana ao seio transverso. Trolard conecta drenagem silviana ao sagital superior. Fig. 1.58. | Siga a desembocadura e considere dominância variável. |
 | **Cavernoso** | Na parede lateral, III, IV, V1 e V2 de superior para inferior. VI e ACI percorrem seu interior. | Refluxo pela veia oftálmica superior explica congestão orbitária. A via petrosa pode ser predominante e mascarar sinais orbitários. |
+| **Veia petro-occipital inferior (IPOV)** | Corre quase paralela ao seio petroso inferior, separada deste por uma lâmina óssea, e se conecta ao plexo venoso carotídeo. Harrigan fig. 1.56. | Pense na IPOV quando a descrição trouxer trajeto predominantemente extracraniano junto ao seio petroso inferior. |
 | **Plexo basilar** | Rede venosa dural clival, comunicando vias petrosas inferiores e plexos vertebrais. | Seio marginal contorna o forame magno. Seios tentoriais seguem as folhas do tentório. |
 
 ## Confluência condilar e forames
@@ -25,4 +26,4 @@
 
 **Sequência de leitura DSA.** Identifique artéria injetada e fase, localize o shunt pelo primeiro enchimento venoso e siga cada rota de saída até um seio, órbita, córtex ou plexo espinal. Veia precoce em injeção arterial é um sinal de shunt. Refluxo cortical muda a estratificação de risco.
 
-[Harrigan e Alexander, 4ª ed., cap. 1 §§1.31–1.37, fig. 1.54 e 1.57–1.60, e cap. 14](https://doi.org/10.1007/978-3-031-45598-8)
+[Harrigan e Alexander, 4ª ed., cap. 1 §§1.31–1.37, figs. 1.54–1.60, e cap. 14](https://doi.org/10.1007/978-3-031-45598-8)

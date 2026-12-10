@@ -3,7 +3,7 @@
 | Classificação | Decoreba | Pegadinha |
 | --- | --- | --- |
 | **Borden** | I: seio sem refluxo cortical. II: seio + refluxo cortical. III: drenagem direta para veia cortical. | O padrão de drenagem define o risco. Uma hemorragia intraparenquimatosa pode resultar da hipertensão venosa, mesmo sem nidus. |
-| **Cognard** | I: seio anterógrado. IIa: refluxo sinusal. IIb: refluxo cortical. IIa+b: ambos. III: veia cortical sem ectasia. IV: veia cortical com ectasia. V: drenagem perimedular espinal. | IIa isolado não inclui refluxo cortical. V pode apresentar mielopatia. |
+| **Cognard** | I: seio anterógrado. IIa: refluxo sinusal. IIb: refluxo cortical. IIa+b: ambos. III: veia cortical sem ectasia. IV: veia cortical com ectasia. V: drenagem perimedular espinal. | Refluxo sinusal mais cortical, com drenagem inicial no seio, é Cognard IIa+b e Borden II. V pode apresentar mielopatia. |
 | **Barrow** | A: comunicação direta ACI–cavernoso. B: ramos meníngeos da ACI. C: ramos da ACE. D: ambos. | A é direta, B–D são durais. Na angiografia, identificar o primeiro compartimento venoso opacificado. |
 | **Locais clássicos** | Tentorial e etmoidal frequentemente drenam diretamente para veias corticais. Hipoglossal pode cursar com zumbido, congestão orbitária ou refluxo cortical/perimedular. | O olho vermelho localiza a drenagem orbitária. A origem do shunt pode estar fora do cavernoso. |
 

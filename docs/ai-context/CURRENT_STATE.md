@@ -1,3 +1,7 @@
+## 09/12/2026 — Revisão final a partir da exportação HFR
+
+A consulta de véspera tem seis seções e mostra somente os subtemas da seção ativa. Os links diretos por tema, as oito figuras do Harrigan, os sete recortes e as revisões curriculares permanecem acessíveis. O [registro da auditoria](../neuro3d-nri-consulta-final.md) cobre as 16 aulas HFR, os 20 enunciados disponíveis na R01 e os 13 blocos curriculares.
+
 ## 09/12/2026 — Síntese auditada da consulta NRI
 
 A consulta de véspera reúne seis prioridades, quadros temáticos com links para as revisões finais dos 13 blocos, casos especiais e as oito figuras do Harrigan com notas de leitura em português. O [mapa da auditoria](../neuro3d-nri-consulta-final.md) registra a cobertura e a documentação HFR faltante.

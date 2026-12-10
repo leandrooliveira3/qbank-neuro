@@ -1,3 +1,7 @@
+## 09/12/2026 — Revisão final a partir da exportação HFR
+
+A exportação HFR permitiu cotejar H01–H16 e R01 com a síntese e com as revisões curriculares. O item 05 da R01 traz referência numérica incompatível com as alternativas. A consulta agrupou temas e acrescentou cálculos e distinções de anatomia. [Páginas, fontes e cotejo](../neuro3d-nri-consulta-final.md).
+
 ## 09/12/2026 — Síntese auditada da consulta NRI
 
 A síntese da véspera cruzou as prioridades HFR disponíveis, checkpoints e revisões curriculares. A auditoria estrutural percorreu 120 aulas e 1.300 questões. A galeria prioriza a anatomia venosa e mantém legenda e fonte. [Cobertura e fontes](../neuro3d-nri-consulta-final.md).

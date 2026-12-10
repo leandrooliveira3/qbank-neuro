@@ -8,7 +8,7 @@
 | Seleção | **Clínica–núcleo**. ≥80 anos, NIHSS ≥10 e volume <21 mL. <80 anos, NIHSS ≥10 e <31 mL ou NIHSS ≥20 e 31 a <51 mL. | **Perfusão–núcleo**. Núcleo <70 mL, razão ≥1,8, diferença ≥15 mL. |
 | Desfecho | mRS ponderada por utilidade e independência em 90 dias. mRS 0–2: 49% × 13%. | Deslocamento ordinal da mRS em 90 dias. mRS 0–2 (secundário): 45% × 17%. |
 
-**Conta de prova.** Núcleo 40 mL e Tmax >6 s de 95 mL → razão 95/40 = 2,375 e diferença 55 mL. Aos 78 anos, NIHSS 18 e janela de 12 h, esse perfil pode satisfazer DEFUSE 3 se preencher os demais critérios. Núcleo de 40 mL exigiria NIHSS ≥20 no DAWN para a mesma idade. Na perfusão por TC, rCBF <30% é a estimativa de núcleo usada nos paradigmas clássicos. As recomendações atuais abrangem populações além dos critérios desses ensaios.
+**Conta de prova.** Aos 66 anos, NIHSS 14, oclusão M1, mRS prévio 1, núcleo de 55 mL e hipoperfusão de 115 mL às 10 h, a razão é **2,09** e a diferença é **60 mL**. O perfil atende aos critérios apresentados do **DEFUSE 3**, sujeito aos demais critérios do ensaio. No **DAWN**, o núcleo excede o limite de todos os estratos. Na perfusão por TC, rCBF <30% é a estimativa de núcleo usada nos paradigmas clássicos. As recomendações atuais abrangem populações além dos critérios desses ensaios.
 
 ## Classes que mais rendem em prova
 
