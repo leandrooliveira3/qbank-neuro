@@ -138,7 +138,15 @@
   border-bottom: 1px solid var(--biocor-line);
   padding-bottom: .38rem;
 }
-.biocor-content .biocor-reference {
-  background: #fff;
-  border-style: dashed;
+.biocor-model {
+  margin: 1.4rem 0;
+  padding: .9rem clamp(.9rem, 3vw, 1.4rem);
+  border: 1px solid var(--biocor-line);
+  border-inline-start: 4px solid #3d866c;
+  border-radius: .65rem;
+  background: var(--biocor-paper);
+}
+.biocor-model > h4 {
+  margin-top: 0;
+  padding-bottom: .55rem;
 }

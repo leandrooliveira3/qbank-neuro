@@ -3,8 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, Sunrise } from 'lucide-
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Link, useSearchParams } from 'react-router-dom';
-import guided from './guided.md?raw';
-import detail from './today.md?raw';
+import today from './today.md?raw';
 import morning from './morning.md?raw';
 import mock from './mock.md?raw';
 import { biocorPath, biocorMockPath, biocorMorningPath } from './paths';
@@ -22,12 +21,11 @@ function splitTopics(content: string, level: '##' | '###') {
   ];
 }
 
-const studyTopics = splitTopics(guided, '##').slice(1);
-const studyDetails = splitTopics(detail, '##').slice(2);
+const studyTopics = splitTopics(today, '##').slice(1);
 const mockTopics = splitTopics(mock.replace(/^## .+\n+/, ''), '###');
 const sessions = [
-  { id: 'hoje', title: 'Revisão dirigida', duration: '4h30', path: biocorPath, icon: BookOpen, topics: studyTopics },
-  { id: 'simulado', title: 'Simulado discursivo', duration: '90 min', path: biocorMockPath, icon: ClipboardList, topics: mockTopics },
+  { id: 'hoje', title: 'Revisão conceitual', duration: '4h30', path: biocorPath, icon: BookOpen, topics: studyTopics },
+  { id: 'simulado', title: 'Treino de escrita', duration: '90 min', path: biocorMockPath, icon: ClipboardList, topics: mockTopics },
   { id: 'manha', title: 'Antes das 8h', duration: '10 min', path: biocorMorningPath, icon: Sunrise,
     topics: [{ id: 'inicio', title: 'Antes das 8h · 10 minutos', body: morning.replace(/^## .+\n+/, '') }] },
 ];
@@ -66,8 +64,7 @@ export default function BiocorReview() {
   const next = session.topics[position + 1];
   const heading = useRef<HTMLHeadingElement>(null);
   const hasIndex = session.topics.length > 1;
-  const studyDetail = session.id === 'hoje' && position > 0 ? studyDetails[position - 1] : undefined;
-  const references = session.id === 'hoje' && position === 0 ? studyDetails.at(-1) : undefined;
+  const [concepts, model] = topic.body.split(/^### Resposta padrão-ouro\s*$/m);
   const topicPath = (id: string) => id === session.topics[0].id ? session.path : `${session.path}&topico=${id}`;
 
   useEffect(() => {
@@ -77,7 +74,7 @@ export default function BiocorReview() {
   return <section className="nri-course-main biocor" aria-label="Revisão discursiva Biocor">
     <header className="biocor-header">
       <h2>Revisão discursiva Biocor</h2>
-      <p>Leia o caso, acompanhe a decisão e escreva a sua resposta.</p>
+      <p>Pontos-chave por tema e respostas-modelo para a prova aberta.</p>
     </header>
     <nav className="biocor-sessions" aria-label="Sessões da revisão Biocor">
       {sessions.map(({ id, title, duration, path, icon: Icon }) =>
@@ -88,18 +85,18 @@ export default function BiocorReview() {
       )}
     </nav>
     <div className={hasIndex ? 'biocor-layout' : undefined}>
-      {hasIndex && <nav className="biocor-index" aria-label={session.id === 'hoje' ? 'Temas da revisão dirigida' : 'Questões do simulado'}>
+      {hasIndex && <nav className="biocor-index" aria-label={session.id === 'hoje' ? 'Temas da revisão conceitual' : 'Perguntas do treino de escrita'}>
         {session.topics.map(item => <Link key={item.id} to={topicPath(item.id)}
           aria-current={item.id === topic.id ? 'page' : undefined}>{item.title}</Link>)}
       </nav>}
       <article className="nri-course-text biocor-content" aria-labelledby="biocor-topic">
-        <h3 id="biocor-topic" ref={heading} tabIndex={-1}>{session.id === 'simulado' && topic.id === 'inicio' ? 'Simulado discursivo · 90 minutos' : topic.title}</h3>
+        <h3 id="biocor-topic" ref={heading} tabIndex={-1}>{session.id === 'simulado' && topic.id === 'inicio' ? 'Treino de escrita · 90 minutos' : topic.title}</h3>
         <div key={`${session.id}:${topic.id}`}>
-          <ReviewMarkdown content={topic.body} />
-          {(studyDetail || references) && <details className="biocor-answer biocor-reference">
-            <summary>{studyDetail ? 'Consultar quadros e critérios deste tema' : 'Consultar cobertura e fontes'}</summary>
-            <div><ReviewMarkdown content={(studyDetail ?? references)!.body} /></div>
-          </details>}
+          <ReviewMarkdown content={concepts} />
+          {model && <section className="biocor-model" aria-label="Resposta padrão-ouro">
+            <h4>Resposta padrão-ouro</h4>
+            <ReviewMarkdown content={model} />
+          </section>}
         </div>
         {hasIndex && <nav className="biocor-next" aria-label="Navegação entre temas">
           {previous && <Link to={topicPath(previous.id)}><ArrowLeft size={16} aria-hidden="true" /> Anterior</Link>}

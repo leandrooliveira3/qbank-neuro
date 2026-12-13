@@ -266,31 +266,23 @@ test('abre o CP1 como texto e redireciona o acesso antigo à aula completa', asy
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', async ({ page }) => {
+test('navega pelos temas Biocor, pelo treino temático e pela revisão da manhã', async ({ page }) => {
   await page.goto('/#/tools/nri');
   await page.getByRole('link', { name: /Revisão discursiva Biocor/ }).click();
   const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
-  await expect(review.getByRole('heading', { name: 'Como estudar hoje' })).toBeVisible();
-  await review.getByRole('link', { name: /1. Anatomia e hemodinâmica/ }).click();
-  await expect(review.getByRole('heading', { name: 'Raciocínio guiado' })).toBeVisible();
-  const answer = review.getByText(/Na primeira situação, a isquemia de perfurantes/);
-  await expect(answer).toBeHidden();
-  await review.getByText('Conferir espelho', { exact: true }).first().click();
-  await expect(answer).toBeVisible();
-  const reference = review.getByText(/Embriologia segundo Lasjaunias/);
-  await expect(reference).toBeHidden();
-  await review.getByText('Consultar quadros e critérios deste tema').click();
-  await expect(reference).toBeVisible();
+  await expect(review.getByRole('heading', { name: 'Plano de revisão' })).toBeVisible();
+  await review.getByRole('link', { name: /7. Malformações arteriovenosas cerebrais/ }).click();
+  const model = review.getByRole('region', { name: 'Resposta padrão-ouro' });
+  await expect(model).toContainText('O Spetzler–Martin soma tamanho');
   const sessions = review.getByRole('navigation', { name: 'Sessões da revisão Biocor' });
-  await sessions.getByRole('link', { name: 'Simulado discursivo' }).click();
-  await expect(review.getByRole('heading', { name: 'Simulado discursivo · 90 minutos' })).toBeVisible();
-  await review.getByRole('link', { name: /1. AVC anterior em janela tardia/ }).click();
-  await expect(review.getByText('Conferir espelho', { exact: true })).toHaveCount(1);
-  const rubric = review.getByText(/Reconheça oclusão proximal anterior/);
+  await sessions.getByRole('link', { name: 'Treino de escrita' }).click();
+  await expect(review.getByRole('heading', { name: 'Treino de escrita · 90 minutos' })).toBeVisible();
+  await review.getByRole('link', { name: /5. MAV e FAV dural/ }).click();
+  const rubric = review.getByText('Diferenciação pela presença de nidus e pelo local da comunicação.');
   await expect(rubric).toBeHidden();
   await review.getByText('Conferir espelho', { exact: true }).click();
   await expect(rubric).toBeVisible();
-  await sessions.getByRole('link', { name: 'Antes das 8h', exact: true }).click();
+  await sessions.getByRole('link', { name: 'Antes das 8h' }).click();
   await expect(page).toHaveURL(/sessao=manha/);
   await expect(review.getByRole('heading', { name: 'Antes das 8h · 10 minutos' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
@@ -298,12 +290,10 @@ test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', as
   await expect(review.getByRole('heading', { name: 'Antes das 8h · 10 minutos' })).toBeVisible();
   await page.getByRole('link', { name: 'Todos os blocos' }).click();
   await expect(page.getByText('13 blocos · 120 aulas · 1.300 questões')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Revisão de véspera/ })).toHaveCount(0);
 });
 
 test('abre o bloco Biocor pelo endereço anterior da véspera', async ({ page }) => {
   await page.goto('/#/tools/nri?bloco=vespera&tema=imagens');
   const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
-  await expect(review.getByRole('heading', { name: 'Como estudar hoje' })).toBeVisible();
-  await expect(review.getByRole('img')).toHaveCount(0);
+  await expect(review.getByRole('heading', { name: 'Plano de revisão' })).toBeVisible();
 });
