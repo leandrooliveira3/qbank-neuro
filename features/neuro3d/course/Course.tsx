@@ -10,10 +10,10 @@ import './course.css';
 import LessonArticle from './LessonArticle';
 import ReviewTable from './ReviewTable';
 import FinalReview from './FinalReview';
-import { evePath } from './EvePath';
+import { biocorPath } from './biocor/paths';
 
 const SupplementalLesson = lazy(() => import('./SupplementalLesson'));
-const EveReview = lazy(() => import('./eve/EveReview'));
+const BiocorReview = lazy(() => import('./biocor/BiocorReview'));
 const originalSections = [
   ['cp1', 'Checkpoint CP1'], ['cp2', 'Checkpoint CP2'], ['revisoes', 'Revisões cumulativas'],
   ['provas', 'Provas e auditoria documental'], ['programa', 'Planejamento curricular'], ['complementar', 'Tópicos complementares'],
@@ -47,13 +47,14 @@ function finalReviewLink(block?: number) {
 export default function Course() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
-  const showingEve = params.get('bloco') === 'vespera';
-  const finalReview = showingEve ? null : params.get('revisoes');
+  const selectedExtraBlock = params.get('bloco');
+  const showingBiocor = selectedExtraBlock === 'biocor' || selectedExtraBlock === 'vespera';
+  const finalReview = showingBiocor ? null : params.get('revisoes');
   const finalBlock = blocks.find(({ id }) => String(id) === finalReview);
   const showingFinalReviews = finalReview === 'finais' || !!finalBlock;
-  const supplemental = showingEve ? undefined : originalSections.find(([id]) => params.get('material') === id);
+  const supplemental = showingBiocor ? undefined : originalSections.find(([id]) => params.get('material') === id);
   const selected = params.get('modulo')?.toUpperCase();
-  const entry = showingEve ? undefined : curriculum.find(({ lesson }) => lesson.id === selected);
+  const entry = showingBiocor ? undefined : curriculum.find(({ lesson }) => lesson.id === selected);
   const mode = modes.find(({ id }) => id === params.get('estudo'))?.id ?? 'teoria';
   const block = showingFinalReviews ? undefined : entry?.block ?? blocks.find(({ id }) => String(id) === params.get('bloco'));
   const blockWide = selected === 'TODOS' && mode === 'questoes' && !!block;
@@ -179,25 +180,25 @@ export default function Course() {
       </ul>
     </nav>}
 
-    {showingEve && <>
+    {showingBiocor && <>
       <nav className="nri-course-path" aria-label="Navegação do curso">
         <Link to={courseLink()} onClick={follow}>Todos os blocos</Link>
       </nav>
-      <Suspense fallback={<p role="status">Abrindo revisão de véspera…</p>}>
-        <EveReview />
+      <Suspense fallback={<p role="status">Abrindo revisão Biocor…</p>}>
+        <BiocorReview />
       </Suspense>
     </>}
 
-    {!block && !supplemental && !showingFinalReviews && !showingEve && <>
+    {!block && !supplemental && !showingFinalReviews && !showingBiocor && <>
       <div className="nri-course-section-title">
         <h2 tabIndex={-1} ref={heading}>Blocos do curso</h2>
         <Link to={courseLink(blocks[0].id, blocks[0].lessons[0].id)} className="nri-course-primary" onClick={follow}>Começar pela aula 1A</Link>
       </div>
       <div className="nri-course-catalog">
-        <Link to={evePath} onClick={follow} className="nri-eve-link">
+        <Link to={biocorPath} onClick={follow}>
           <span><Timer size={17} aria-hidden="true" /> Bloco extra</span>
-          <strong>Revisão de véspera</strong>
-          <small>Roteiro de 20 min · escalas, estudos e imagens</small>
+          <strong>Revisão discursiva Biocor</strong>
+          <small>6 h hoje · 10 min antes da prova</small>
         </Link>
         {blocks.map((item) => <Link key={item.id} to={courseLink(item.id)} onClick={follow}>
           <span>Bloco {item.id}</span>
@@ -216,7 +217,7 @@ export default function Course() {
       <nav className="nri-course-path" aria-label="Navegação das revisões finais">
         <Link to={courseLink()} onClick={follow}>Todos os blocos</Link>
         {finalBlock && <Link to={finalReviewLink()} onClick={follow}>Revisões finais</Link>}
-      {!finalBlock && <Link to={evePath} onClick={follow}>Revisão de véspera</Link>}
+        {!finalBlock && <Link to={biocorPath} onClick={follow}>Revisão discursiva Biocor</Link>}
       </nav>
       <h2 tabIndex={-1} ref={heading}>{finalBlock ? `Bloco ${finalBlock.id} · ${finalBlock.title}` : 'Revisões finais'}</h2>
       {finalBlock ? <FinalReview key={finalBlock.id} block={finalBlock} data={data}

@@ -266,80 +266,33 @@ test('abre o CP1 como texto e redireciona o acesso antigo à aula completa', asy
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('abre a consulta de véspera e mantém o acesso ao banco curricular', async ({ page }) => {
+test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', async ({ page }) => {
   await page.goto('/#/tools/nri');
-  await page.getByRole('link', { name: /Revisão de véspera/ }).click();
-  const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
-  await expect(eve.getByRole('heading', { name: 'O que revisar primeiro' })).toBeVisible();
-  await eve.getByRole('link', { name: /Escalas que trocam de desfecho/ }).click();
-  await expect(eve.getByText(/o ABCD₂ soma/)).toBeVisible();
-  const navigation = eve.getByRole('navigation', { name: 'Seções da revisão de véspera' });
-  await expect(navigation.getByRole('link', { name: 'Escalas e estudos' })).toHaveAttribute('aria-current', 'page');
-  await expect(navigation.getByRole('link', { name: 'Escalas', exact: true })).toHaveAttribute('aria-current', 'page');
-  await expect(navigation.getByRole('link', { name: 'Casos especiais', exact: true })).toHaveCount(0);
-  await expect(eve.getByRole('table').first()).toContainText('CHA₂DS₂-VASc');
-  await expect(page).toHaveURL(/tema=escalas/);
+  await page.getByRole('link', { name: /Revisão discursiva Biocor/ }).click();
+  const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
+  await expect(review.getByRole('heading', { name: /Treino de fechamento/ })).toBeVisible();
+  const answer = review.getByText(/Identifique comunicação meníngeo-lacrimal/);
+  await expect(answer).toBeHidden();
+  await review.getByText('Conferir espelho', { exact: true }).first().click();
+  await expect(answer).toBeVisible();
+  const sessions = review.getByRole('navigation', { name: 'Sessões da revisão Biocor' });
+  await sessions.getByRole('link', { name: 'Simulado discursivo' }).click();
+  await expect(review.getByRole('heading', { name: 'Simulado discursivo · 90 minutos' })).toBeVisible();
+  await expect(review.getByText('Conferir espelho', { exact: true })).toHaveCount(6);
+  await sessions.getByRole('link', { name: 'Antes das 8h', exact: true }).click();
+  await expect(page).toHaveURL(/sessao=manha/);
+  await expect(review.getByRole('heading', { name: 'Antes das 8h · 10 minutos' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  await navigation.getByRole('link', { name: 'Anatomia e imagens' }).click();
-  await expect(eve.getByRole('region', { name: 'Figuras do Harrigan' })).toBeVisible();
-  await expect(eve.getByRole('link', { name: /reteste/i })).toHaveCount(0);
-  await navigation.getByRole('link', { name: 'Veias e seios' }).click();
-  await expect(eve.getByText('Veia petro-occipital inferior (IPOV)', { exact: true })).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Anatomia e imagens' })).toHaveAttribute('aria-current', 'page');
-  await page.goBack();
-  await expect(eve.getByRole('region', { name: 'Figuras do Harrigan' })).toBeVisible();
-  await navigation.getByRole('link', { name: 'Técnica e casos' }).click();
-  await navigation.getByRole('link', { name: 'Casos especiais' }).click();
-  await expect(eve.getByRole('table').filter({ hasText: 'TO-ACT' })).toContainText('67%');
-  await eve.getByRole('link', { name: 'Revisão do bloco 10' }).click();
-  await expect(page.getByRole('heading', { name: /Bloco 10 · Tumores/ })).toBeVisible();
-  await page.goto('/#/tools/nri?bloco=vespera&tema=retestes');
-  await expect(eve.getByRole('heading', { name: 'O que revisar primeiro' })).toBeVisible();
+  await page.reload();
+  await expect(review.getByRole('heading', { name: 'Antes das 8h · 10 minutos' })).toBeVisible();
   await page.getByRole('link', { name: 'Todos os blocos' }).click();
   await expect(page.getByText('13 blocos · 120 aulas · 1.300 questões')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Revisão de véspera/ })).toHaveCount(0);
 });
 
-test('mostra as figuras do Harrigan com legendas e preserva os recortes para consulta', async ({ page }) => {
+test('abre o bloco Biocor pelo endereço anterior da véspera', async ({ page }) => {
   await page.goto('/#/tools/nri?bloco=vespera&tema=imagens');
-  const eve = page.getByRole('region', { name: 'Bloco de revisão de véspera' });
-  const gallery = eve.getByRole('region', { name: 'Figuras do Harrigan' });
-  const originals = gallery.getByRole('img');
-  await expect(originals).toHaveCount(23);
-  await expect(originals.first()).toHaveAccessibleName('Sistema venoso infratentorial');
-  await expect(gallery.getByText(/ACV é a veia condilar anterior/)).toBeVisible();
-  for (const original of await originals.all()) {
-    await original.scrollIntoViewIfNeeded();
-    expect(await original.evaluate(async (image: HTMLImageElement) => {
-      await image.decode();
-      return image.naturalWidth;
-    })).toBeGreaterThan(0);
-  }
-  await expect(gallery.getByText(/Fig\. 1\.57.*Harrigan.*p\. 82/)).toBeVisible();
-  await expect(gallery.getByText(/Fig\. 1\.60.*Harrigan.*p\. 87/)).toBeVisible();
-  await expect(eve.getByRole('region', { name: 'Reconhecimento nos esquemas' })).toHaveCount(0);
-  await expect(eve.locator('input[type=file]')).toHaveCount(0);
-
-  const filters = gallery.getByRole('group', { name: 'Filtrar figuras por tema' });
-  await filters.getByRole('button', { name: 'Veias e seios', exact: true }).click();
-  await expect(originals).toHaveCount(7);
-  await expect(gallery.getByText(/Fig\. 1\.56.*Parte I, recorte 60/)).toBeVisible();
-  await expect(filters.getByRole('button', { name: 'Veias e seios', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await filters.getByRole('button', { name: 'Medula', exact: true }).click();
-  await expect(originals).toHaveCount(4);
-  await expect(gallery.getByText(/Fig\. 20\.4.*p\. 1109/)).toBeVisible();
-  await filters.getByRole('button', { name: 'Todas', exact: true }).click();
-  await expect(originals).toHaveCount(23);
-
-  const crops = eve.locator('details').filter({ hasText: 'Consultar os sete recortes comentados' });
-  await crops.getByText('Consultar os sete recortes comentados', { exact: true }).click();
-  await expect(crops.getByRole('figure')).toHaveCount(7);
-  const crop = crops.getByRole('img', { name: 'Recorte: Sistema venoso infratentorial' });
-  await crop.scrollIntoViewIfNeeded();
-  const viewHeight = await crop.evaluate(async (image: HTMLImageElement) => {
-    await image.decode();
-    return [image.clientHeight, image.parentElement!.clientHeight];
-  });
-  expect(viewHeight[1]).toBeLessThan(viewHeight[0]);
-  await expect(crops.getByText(/9 é a veia mesencefálica lateral/)).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
+  await expect(review.getByRole('heading', { name: 'Revisão de hoje · 6 horas líquidas' })).toBeVisible();
+  await expect(review.getByRole('img')).toHaveCount(0);
 });
