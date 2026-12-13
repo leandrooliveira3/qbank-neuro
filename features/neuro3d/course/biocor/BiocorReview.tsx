@@ -1,5 +1,6 @@
 import { isValidElement, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Link, useSearchParams } from 'react-router-dom';
 import today from './today.md?raw';
 import morning from './morning.md?raw';
@@ -31,7 +32,7 @@ export default function BiocorReview() {
       )}
     </nav>
     <div className="nri-course-text">
-      <ReactMarkdown components={{
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
         h2: ({ node: _node, ...props }) => <h3 {...props} />,
         h3: ({ node: _node, ...props }) => <h4 {...props} />,
         table: ({ node: _node, ...props }) =>
