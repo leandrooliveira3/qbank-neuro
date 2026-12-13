@@ -1,10 +1,26 @@
 ## Revisão de hoje · 6 horas líquidas
 
-A revisão tem **seis sessões, 4h30 líquidas**, e um **simulado de 90 min**. Faça pausas entre as sessões. Dentro de cada sessão, use cerca de metade do tempo para estudar e metade para responder os comandos sem consulta. Abra os espelhos depois de responder. Use a aba **Antes das 8h** amanhã.
+São **4h30 de revisão aplicada** e **1h30 de simulado**. Os tempos abaixo são líquidos. Faça pausas entre os temas.
 
-Em uma questão aberta, comece pela decisão. Depois justifique com o achado que muda a conduta, descreva o tratamento ou exame seguinte e encerre com o risco que precisa ser prevenido. Quando faltar um dado decisivo, diga qual é e como cada resultado mudaria sua conduta.
+| Etapa | Tempo | Como usar |
+|---|---:|---|
+| Anatomia e hemodinâmica | 50 min | 25 min de leitura e diagramas no papel, 15 min nos casos, 10 min de resposta-modelo |
+| AVC isquêmico e doença oclusiva | 55 min | 25 min de critérios, 20 min de casos, 10 min de comparação de estudos |
+| HSA, aneurismas e dissecções | 50 min | 25 min de conduta, 15 min de casos, 10 min para escrever uma resposta |
+| Fístulas, MAV, medula e Galeno | 50 min | 25 min de arquitetura, 15 min de casos, 10 min para desenhar os alvos |
+| Veias, materiais e segurança | 35 min | 15 min de leitura, 15 min de casos, 5 min de revisão de complicações |
+| Recuperação sem consulta | 30 min | 15 min de treino escrito, 10 min de correção, 5 min de lista pessoal |
+| Simulado | 90 min | Seis respostas de 10 min, depois 30 min para corrigir |
+
+**A cada tema:** responda aos comandos iniciais de memória, confira os critérios e abra os espelhos só depois de formular a sua resposta. Escreva os três erros que mais se repetirem e revise-os com o roteiro da manhã.
+
+Em conduta, comece pela decisão. Em anatomia, comece pela origem e siga o trajeto até o território. Em comparação, aplique o mesmo critério às duas opções. Termine pela implicação clínica. Quando faltar um dado decisivo, diga qual é e o que faria em cada cenário.
+
+> **Como ganhar precisão:** em vez de escrever “avaliar a angiografia e tratar conforme o risco”, escreva “procuraria drenagem venosa cortical na DSA. Se presente, o risco hemorrágico aumenta e a meta é desconectar o shunt preservando a drenagem do parênquima”.
 
 ## 1. Anatomia e hemodinâmica · 50 min
+
+> **Antes de ler.** Desenhe ACE–ACI, uma perfurante do ápice basilar e os três destinos venosos da fossa posterior. Para cada um, diga que complicação o trajeto explica.
 
 - **Carótida interna de Bouthillier.** C1 cervical, C2 petroso, C3 lácero, C4 cavernoso, C5 clinoide, C6 oftálmico e C7 comunicante. O sifão é um termo angiográfico, com limites variáveis. A relação com o anel dural distal muda a possibilidade de HSA.
 - **Perfurantes e colaterais.** AComA e AComP conectam os eixos do polígono de Willis. Colaterais leptomeníngeas sustentam tecido ameaçado. AComP fetal pode manter o território cortical da ACP, mas a perviedade de ramos principais não garante a de perfurantes. Heubner irriga sobretudo caudado anterior e braço anterior da cápsula interna. Perfurantes da AComA irrigam estruturas basais anteriores. P1 nutre tálamo e mesencéfalo por perfurantes. Uma artéria de Percheron pode irrigar os dois tálamos paramedianos. A coroidea anterior irriga parte do braço posterior da cápsula interna e das vias ópticas.
@@ -41,7 +57,22 @@ Em uma questão aberta, comece pela decisão. Depois justifique com o achado que
 
 **Espelho.** Considere isquemia basal anterior por comprometimento de pequenas perfurantes da AComA, incluindo ramos para região subcalosa e fórnice. A perviedade dos troncos não demonstra a de seus ramos. Compare a angiografia pré/pós, revise eventos e fármacos do procedimento e confirme a topografia na RM com DWI/ADC. Inclua diagnósticos concorrentes conforme o tempo, o exame e o contexto hemorrágico.
 
+
+### Três circuitos para reconstruir sem figura
+
+| O que você acompanha | Reconstrução | Consequência para responder |
+|---|---|---|
+| **Carótida cavernosa e base do crânio** | O tronco meningohipofisário se relaciona aos ramos hipofisário inferior, clival e tentorial. O inferolateral se comunica com ramos da maxilar e atende territórios durais e neurais. | Oriente pelo território e pelo trajeto foraminal. A embolização de um ramo aparentemente dural pode atingir a ACI ou irrigação de nervo craniano. |
+| **Órbita e VII par** | Meníngea média → conexão lacrimal/oftálmica → circulação retiniana. Ramo petroso da meníngea e via estilomastoidea → arcada facial. | Em ameaça retiniana, explique o risco de cegueira. No pedículo petroso, procure risco de paresia facial. |
+| **Eixo profundo e fossa posterior** | Veias cerebrais internas e basais → sistema galênico → seio reto. Veias da fossa posterior podem drenar por vias galênicas, petrosas ou tentoriais. | A mesma localização dural pode ter riscos diferentes conforme o coletor drene cérebro normal, refluxo no córtex ou para a medula. |
+
+**Resposta-modelo.** A angiografia deve ser lida do supridor à saída venosa. Na fase arterial, identifico a origem do ramo, seu trajeto ósseo e se ele também irriga tecido normal. Na fase capilar, avalio o território e a chegada de colaterais. Na fase venosa, procuro enchimento precoce, restrição do efluxo, refluxo e veias funcionais. Em uma embolização pela carótida externa, pesquiso comunicações orbitárias com a oftálmica, petrocavernosas com a ACI e cervicais com a vertebral. O procedimento só é viável por aquele pedículo se o alvo puder ser alcançado sem comprometer retina, nervos ou parênquima.
+
+**Critério de correção.** Na resposta acima, valem cinco pontos: fases angiográficas, ramo normal ou de passagem, saída venosa, duas vias de risco nomeadas e consequência concreta para a estratégia.
+
 ## 2. AVC isquêmico e doença oclusiva · 55 min
+
+> **Antes de ler.** Decida quem recebe trombólise, quem vai à trombectomia e quais dados mudariam as decisões em M1 tardia, basilar e M2.
 
 - **Organize a decisão.** Último momento bem, déficit incapacitante, NIHSS, mRS prévio, TC sem contraste, ASPECTS e angio-TC com local da oclusão. Use perfusão/RM quando a janela ou o protocolo de seleção exigir. CBF é fluxo, CBV é volume e MTT é tempo médio de trânsito. CBF = CBV/MTT, com unidades compatíveis. Na perfusão automatizada, rCBF <30% costuma estimar núcleo e Tmax >6 s estima hipoperfusão. A diferença dos volumes é o mismatch absoluto. DWI alta com ADC baixo sugere restrição verdadeira.
 - **Trombólise.** Até 4,5 h, se elegível e com déficit incapacitante, alteplase 0,9 mg/kg (máx. 90 mg, 10% em bolus) ou tenecteplase 0,25 mg/kg (máx. 25 mg, bolus). Pressão <185/110 antes e <180/105 depois nas primeiras 24 h. Em janela estendida, especifique seleção por imagem e protocolo. Mismatch DWI–FLAIR e mismatch perfusional respondem a critérios distintos. Em oclusão proximal elegível para as duas terapias, faça trombólise sem atrasar a trombectomia.
@@ -80,7 +111,23 @@ Em uma questão aberta, comece pela decisão. Depois justifique com o achado que
 
 **Espelho.** Núcleo 14 mL, diferença 14 mL e razão 2,0. A diferença fica abaixo do corte do DEFUSE 3 para EVT, mas é compatível com o critério perfusional de volume do EXTEND para IVT. Confirme qualidade dos mapas, elegibilidade clínica, janela, vaso e protocolo. Uma única medida não determina a conduta em todos os contextos.
 
+
+### Faça a conta e dê o significado clínico
+
+| Dado | Como responder | Onde mora o erro |
+|---|---|---|
+| **NIHSS e mRS** | NIHSS é déficit atual. mRS prévio estima independência funcional antes do evento. | NIHSS baixo pode esconder afasia, hemianopsia ou déficit de mão incapacitante. |
+| **ASPECTS e perfusão** | ASPECTS registra regiões acometidas. Perfusão estima núcleo e discrepância tecidual com limiares definidos pelo protocolo. | ASPECTS é topográfico. O volume inferido deve ser interpretado com técnica, colaterais, tempo e anatomia. |
+| **DAWN e DEFUSE 3** | Cite elegibilidade, janela e o tipo de mismatch. No DEFUSE 3, divida hipoperfusão pelo núcleo e calcule também a diferença. | Não use os cortes de um ensaio como exclusão automática para IVT ou para grandes núcleos com evidência própria. |
+| **Basilar** | NIHSS ≥10, pc-ASPECTS ≥6 e mRS prévio 0–1 identificam a população da recomendação AHA/ASA 2026 até 24 h. | Nomeie oclusão basilar confirmada. Uma suspeita clínica sem vaso demonstrado não fecha seleção. |
+
+**Resposta-modelo.** Em suspeita de AVC isquêmico, determino último momento bem, déficit incapacitante e independência prévia. Faço TC para excluir sangue e angio-TC para localizar a oclusão. Em janela apropriada, inicio trombólise IV se elegível, sem retardar trombectomia quando indicada. Para a decisão endovascular, integro vaso, tempo, ASPECTS ou pc-ASPECTS, NIHSS, mRS e efeito de massa. Quando a seleção exigir, interpreto perfusão ou RM no contexto do protocolo. Após o procedimento, documento eTICI e vigio reoclusão, transformação hemorrágica, edema e pressão, evitando redução excessiva após reperfusão.
+
+**Critério de correção.** Na redação, indique os critérios aplicáveis à população do caso e cite apenas o ensaio ou a diretriz que sustenta aquela decisão.
+
 ## 3. HSA, aneurismas e dissecções · 50 min
+
+> **Antes de ler.** Separe as primeiras horas da HSA, o tratamento da fonte e a piora tardia. Depois escolha quando é possível sacrificar a artéria-mãe.
 
 - **HSA suspeita.** TC sem contraste primeiro. Se apresentação após 6 h ou com novo déficit, a diretriz AHA/ASA orienta punção lombar após TC negativa, se a suspeita persistir. Na HSA espontânea com suspeita aneurismática e angio-TC negativa ou inconclusiva, indique DSA. Explique distribuição do sangue, anatomia aneurismática e eventual necessidade de reavaliação.
 - **HSA confirmada.** Estabilize e trate o aneurisma roto preferencialmente em até 24 h. Decida coils ou clipagem pela localização, colo, ramos, hematoma cirúrgico e experiência da equipe. Prefira exclusão completa, se viável. Stent e flow diverter exigem ponderar antiagregação na fase aguda. Trate hidrocefalia sintomática com derivação de líquor conforme indicação. Use nimodipino enteral precoce, mantenha euvolemia e vigie isquemia cerebral tardia. Se houver déficit tardio, exclua ressangramento, hidrocefalia, crise e causas metabólicas. Em pacientes selecionados, a AHA/ASA 2023 admite elevação pressórica no vasoespasmo sintomático e terapias intra-arteriais/angioplastia no vasoespasmo grave. A ESO/EANS/ESMINT 2026 considerou insuficiente a evidência para recomendações baseadas em evidência sobre indução hipertensiva e tratamento endovascular do vasoespasmo. Se citar uma dessas condutas, nomeie a diretriz e explicite a seleção.
@@ -110,7 +157,22 @@ Em uma questão aberta, comece pela decisão. Depois justifique com o achado que
 
 **Espelho.** Trate como deterioração neurológica aguda. Exclua ressangramento, hidrocefalia, crise, alteração metabólica e hipoperfusão. Investigue isquemia tardia e vasoespasmo com exame, TCD, angio-TC/perfusão ou DSA conforme o quadro. Mantenha euvolemia e nimodipino se tolerado, considere indução pressórica se sintomático e sem contraindicação, e discuta resgate endovascular em quadro grave ou refratário.
 
+
+### Saia do diagnóstico com uma decisão
+
+| Problema | Variável decisiva | Resposta que pontua |
+|---|---|---|
+| **HSA com fonte incerta** | Padrão de sangue e suspeita residual | Separe a investigação da cefaleia com TC negativa da busca vascular após confirmação de HSA. |
+| **Colo largo e ramo incorporado** | Anatomia do ramo e necessidade de antiagregação | Compare clipagem, remodelamento por balão, WEB ou stent conforme o caso. Na HSA, dê preferência à alternativa adequada que evite antiagregação complexa quando possível. |
+| **Lesão blister** | Fragilidade parietal, localização e viabilidade de preservar a artéria | Discuta reconstrução ou estratégia de oclusão da artéria-mãe em centro especializado, com atenção a fechamento tardio e terapia antitrombótica. |
+| **Dissecção cervical versus intradural rota** | Sangramento, território e colateral | Na cervical isquêmica, individualize antitrombótico. Na vertebral intradural rota, proteja a fonte cedo, cheque dominância, PICA e perfurantes antes de decidir sacrificar. |
+| **Aneurisma pequeno que cresce** | Variação confirmada, sítio, morfologia e risco individual | Crescimento ou irregularidade mudam a discussão. Use PHASES e ELAPSS nas suas respectivas finalidades e compare risco natural com risco de tratar. |
+
+**Resposta-modelo.** Na HSA aneurismática, estabilizo a pessoa, avalio gravidade clínica, hidrocefalia e padrão de sangramento e identifico a fonte por angio-TC ou DSA, conforme o caso. A prioridade é excluir o aneurisma roto precocemente, preferencialmente em até 24 h. Escolho tratamento considerando colo, ramos, possibilidade de evacuar hematoma e risco de antiagregação. Após proteger a fonte, mantenho nimodipino e euvolemia, trato hidrocefalia e monitoro deterioração clínica. Diante de déficit tardio, excluo ressangramento, hidrocefalia, crises e alterações metabólicas antes de atribuí-lo à isquemia cerebral tardia.
+
 ## 4. Shunts intracranianos, medula e Galeno · 50 min
+
+> **Antes de ler.** Em cada lesão, aponte o ponto de shunt, o lado venoso, o sinal de perigo e a estrutura cuja oclusão causaria dano.
 
 - **FAV dural intracraniana.** É um shunt dural sem nidus. Em DSA, descreva ponto fistuloso, supridores, seio funcional ou isolado, refluxo venoso cortical e ectasia. Borden I = seio sem refluxo cortical, II = seio com refluxo cortical, III = drenagem cortical direta. Cognard IIa reverte fluxo no seio, IIb tem refluxo cortical, IIa+b combina ambos, III/IV drenam diretamente para veias corticais sem/com ectasia, V drena para veias perimedulares. Maior risco com refluxo cortical, ectasia e apresentação hemorrágica. O alvo é interromper o shunt na origem do coletor venoso, preservando drenagem cerebral normal. Escolha via arterial, venosa ou cirurgia conforme anatomia.
 - **Carotidocavernosa.** Barrow A é direta ACI–seio cavernoso. B é dural da ACI, C é dural da ACE, D tem ambos os sistemas. Ameaça visual, hipertensão orbitária e refluxo cortical antecipam tratamento. Defina via pelo compartimento de drenagem, permeabilidade venosa e necessidade de preservar a ACI.
@@ -146,7 +208,24 @@ Em uma questão aberta, comece pela decisão. Depois justifique com o achado que
 
 **Espelho.** Spetzler–Martin IV (2 + 1 + 1). Trate primeiro a ameaça clínica do hematoma. Use DSA para confirmar se o aneurisma é o ponto culpado, caracterizar nutridor e veia e planejar tratamento dirigido da fonte. A estratégia do nidus é multidisciplinar e pode ser feita depois. Preserve drenagem até excluir o shunt correspondente.
 
+
+### Redação por lesão: deixe explícito onde terminar a intervenção
+
+**Resposta-modelo.** Em uma FAV dural, a comunicação é meníngea e o risco se define principalmente pela drenagem. Na DSA, mapeio pedículos, ponto fistuloso, seio funcional, refluxo cortical e ectasia. Refluxo cortical associa-se a risco hemorrágico e de déficit por congestão. A meta é desconectar o shunt no ponto e no coletor proximal quando aplicável, preservando o efluxo normal. Escolho embolização arterial, venosa ou cirurgia conforme possibilidade de alcançar esse alvo com segurança. Confirmo angiograficamente ausência de shunt e refluxo.
+
+**Resposta-modelo.** Em MAV cerebral rota, trato a urgência clínica e localizo a fonte do sangramento. Descrevo nidus, afluentes, aneurismas de fluxo, veias, eloquência e drenagem profunda. Spetzler–Martin informa risco cirúrgico. Um aneurisma culpado pode justificar tratamento dirigido. A decisão definitiva integra microcirurgia, radiocirurgia, embolização e o risco natural, com desenho multidisciplinar. Durante embolização, protejo artérias de passagem e evito ocluir a drenagem antes de eliminar o shunt.
+
+**Resposta-modelo.** Na mielopatia congestiva por FAV medular, o sangue arterializado entra no sistema venoso radicular e eleva a pressão nas veias perimedulares. Por isso, edema longitudinal e sintomas podem ser distantes do nível do shunt. A DSA seletiva localiza comunicação, drenagem e suprimento normal. A meta é interromper a drenagem arterializada proximal. Se a via arterial compartilha suprimento medular indispensável ou não permite chegar ao alvo com segurança, favoreço desconexão cirúrgica. Confirmo o fechamento e acompanho função motora, marcha e esfíncteres.
+
+### Diferenciais que valem uma frase
+
+- **Galeno verdadeira versus ectasia.** Markowski persistente recebe shunts na primeira. Na segunda, uma MAV drena para grande veia cerebral madura dilatada. A diferença muda o mapa venoso e os territórios que devem ser preservados.
+- **FAV pial versus MAV.** FAV pial tem ponto direto e pode apresentar variz. MAV tem nidus. O objetivo endovascular ou cirúrgico decorre dessa distinção.
+- **Cavernoma com DVA.** RM com susceptibilidade caracteriza cavernoma. Se houver intervenção, preserve a DVA funcional. Avalie história de sangramento, topografia e impacto das crises com base nos critérios de consenso de 2025.
+
 ## 5. Veias, materiais e segurança · 35 min
+
+> **Antes de ler.** Explique TVC com hemorragia, quando o subdural exige evacuação e como é possível reduzir dose sem degradar uma aquisição decisiva.
 
 - **Trombose venosa cerebral.** Confirme por venografia TC/RM. Anticoagulação terapêutica é o tratamento inicial usual, inclusive diante de hemorragia atribuível à congestão venosa quando não houver outra contraindicação. TO-ACT não sustentou intervenção de rotina. Considere resgate em deterioração apesar do tratamento e descompressão se houver ameaça de herniação.
 - **Subdural crônico e meníngea média.** Em paciente selecionado, embolização pode reduzir recorrência ou reintervenção, inclusive como adjuvante quando há indicação cirúrgica. Em déficit progressivo com efeito de massa relevante, priorize avaliação para descompressão. Mapeie anastomoses orbitárias e ramos de nervos cranianos. Em tumor hipervascular, relacione embolização à redução de sangramento da ressecção e à segurança do pedículo.
@@ -171,7 +250,22 @@ Em uma questão aberta, comece pela decisão. Depois justifique com o achado que
 
 **Espelho.** A hemorragia atribuível a TVC geralmente acompanha congestão e não impede por si só anticoagulação terapêutica. Confirme extensão e tratamento, reavalie deterioração e hipertensão intracraniana. Se ameaçar herniar, discuta descompressão urgente. Tratamento endovascular é resgate selecionado, conforme evolução e equipe.
 
+
+### Manejo de complicações: identifique o mecanismo antes do resgate
+
+| Achado | Hipótese inicial | O que explicitar |
+|---|---|---|
+| **Nova oclusão ou perda de ramos na DSA** | Tromboembolismo, dissecção, vasoespasmo ou distorção pelo dispositivo | Localize a alteração, confirme o mecanismo, avalie risco de sangramento e selecione resgate. |
+| **Extravasamento ou piora súbita durante o procedimento** | Perfuração ou ruptura | Interrompa a manobra causal, estabilize, planeje controle focal, avalie reversão quando indicada e obtenha imagem urgente. |
+| **Déficit após tratamento de shunt** | Isquemia arterial, trombose venosa, congestão, sangramento ou hiperperfusão | Procure oclusão de artéria, veia ou seio funcional. Vincule a decisão à fase angiográfica e ao quadro clínico. |
+| **Pulso lento e hipotensão após stent carotídeo** | Resposta barorreflexa, entre outros diagnósticos | Monitore hemodinâmica e perfusão, trate hipotensão e vigie síndrome de hiperperfusão no seguimento. |
+| **Piora no subdural após embolização** | Aumento de coleção/efeito de massa ou nova isquemia | Reavalie rapidamente em imagem, incluindo indicação de drenagem. |
+
+**Resposta-modelo.** Antes de uma embolização, verifico indicação, anatomia do pedículo, colaterais, função renal, alergias e plano antitrombótico. Identifico retina, nervos, ramos de passagem e drenagem funcional. Seleciono o material pelo fluxo e pelo alvo anatômico. No procedimento, minimizo dose com colimação e aquisições justificadas, uso blindagem e acompanho a dose acumulada. Ao final, documento o objetivo atingido e a preservação das estruturas de risco. Nova alteração neurológica exige investigação rápida de hemorragia, isquemia ou complicação venosa.
+
 ## 6. Recuperação rápida de critérios · 30 min
+
+> **Antes de ler.** Sem consulta, escreva cinco frases sobre o tema que mais hesitou. Volte ao texto apenas para localizar a decisão ou o critério que faltou.
 
 - **Aneurisma pequeno** → risco individual e crescimento. **Fisher** → versão da escala antes do número. **DWI** → ADC para confirmar restrição. **DAWN** → clínico–núcleo. **DEFUSE 3** → perfusão e seus três cortes.
 - **Shunt dural** → ponto, coletor, refluxo. **MAV** → nidus, eloquência, drenagem, fonte da hemorragia. **Medula** → nível do edema pode diferir do shunt, preserve a espinal anterior. **Galeno** → Markowski, tipo, falência cardíaca, estadiamento.
@@ -205,7 +299,7 @@ Em uma questão aberta, comece pela decisão. Depois justifique com o achado que
 
 **Anatomia primária.** Lasjaunias P, Berenstein A, ter Brugge KG. *Surgical Neuroangiography*, v. 1, 2ª ed. Cap. 2 (pp. 135–141 e 156–157, sistemas medulares e saída venosa), cap. 3 (anastomoses e vertebral), cap. 4 (pp. 263–264, ACI embrionária), cap. 5 (§5.1.2.7, fig. 5.23, oftálmicas), cap. 6 (p. 488, anel pericoroidal) e cap. 7 (pp. 632–633, sistema de Markowski). A numeração corresponde às páginas impressas do volume.
 
-**Guidelines e ensaios adicionais.** [ESO/EANS/ESMINT 2026 · HSA](https://doi.org/10.1093/esj/aakag043) · [AHA 2024 · Dissecção cervical](https://doi.org/10.1161/STR.0000000000000457) · [ARISE II · ICAD](https://doi.org/10.1161/STROKEAHA.124.050336) · [SVIN 2026 · Oclusões médias e distais](https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/) · [MILD-MT](https://doi.org/10.1056/NEJMoa2609149) · [LATE-MT](https://doi.org/10.1056/NEJMoa2609362).
+**Guidelines e ensaios adicionais.** [Consenso de 2025 · Cavernomas](https://www.alliancetocure.org/for-professionals-2/ccm-care-guidelines/) · [ESO/EANS/ESMINT 2026 · HSA](https://doi.org/10.1093/esj/aakag043) · [AHA 2024 · Dissecção cervical](https://doi.org/10.1161/STR.0000000000000457) · [ARISE II · ICAD](https://doi.org/10.1161/STROKEAHA.124.050336) · [SVIN 2026 · Oclusões médias e distais](https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/) · [MILD-MT](https://doi.org/10.1056/NEJMoa2609149) · [LATE-MT](https://doi.org/10.1056/NEJMoa2609362).
 
 **Guidelines e ensaios de base.**
 

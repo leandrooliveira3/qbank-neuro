@@ -1,26 +1,26 @@
 ## Antes das 8h · 10 minutos
 
-### 2 min · Monte a resposta em cinco frases
+### 0–2 min · Organize a primeira frase
 
-1. **Diagnóstico e topografia.** “O quadro sugere ___, localizado em ___.”
-2. **Mecanismo e risco.** “O achado decisivo é ___ e aumenta o risco de ___.”
-3. **Exame.** “Confirmo com ___ para definir ___.”
-4. **Conduta e seleção.** “Indico ___ porque o paciente tem ___. Se ___, a alternativa é ___.”
-5. **Segurança e desfecho.** “O objetivo é ___, preservando ___. Vigio ___.”
+> **Conduta:** “Indico ___ porque o caso tem ___”. **Anatomia:** “O vaso nasce em ___, percorre ___, irriga ___ e sua lesão causa ___”. **Comparação:** use a mesma variável para as duas opções.
 
-Se o comando pedir comparação, aplique o mesmo roteiro às duas opções. Se pedir conduta imediata, comece por ela. Cite um estudo ou diretriz quando ele sustentar sua decisão.
+Depois complete, na ordem que o enunciado pedir: **localização → mecanismo → exame decisivo → conduta → risco a vigiar**. Se a conclusão depender de um dado ausente, escreva o dado e o que muda em cada cenário.
 
-### 6 min · Recupere os pontos que mudam conduta
+### 2–8 min · Repasse seis decisões
 
-- **AVCi.** Último momento bem → NIHSS/mRS prévio → TC/ASPECTS → angio-TC/vaso → reperfusão. ACI/M1 e basilar têm critérios próprios. DAWN = clínico–núcleo. DEFUSE 3 = <70 mL, ≥1,8 e ≥15 mL. Trombólise IV elegível sem atrasar EVT.
-- **HSA.** TC negativa após 6 h com suspeita → punção lombar se indicada. HSA com angio-TC inconclusiva e suspeita aneurismática → DSA. Ocluir fonte preferencialmente em 24 h. Nimodipino, euvolemia, hidrocefalia e isquemia tardia.
-- **Aneurisma e dissecção.** Roto → proteger contra ressangramento. Não roto → risco individual versus tratamento. PHASES = ruptura. ELAPSS = crescimento. ISUIA 0% observado em um subgrupo. V4 roto → avaliar PICA, perfurantes e vertebral contralateral antes de sacrificar o vaso.
-- **FAV dural, MAV e medula.** FAV → ponto e refluxo cortical. MAV → nidus, fonte do sangramento e Spetzler–Martin. Medular → congestão venosa e proteção da artéria espinal anterior. Galeno → Markowski, repercussão cardíaca e tratamento por etapas.
-- **Anatomia e segurança.** Meníngea média–oftálmica → retina. Faríngea ascendente → nervos baixos. Vertebral–occipital → circulação posterior. Fetal na ACP → lembre das perfurantes de P1. Timpânica anterior → ouvido médio. C4 de Bouthillier → cavernoso. Lasjaunias: oftálmica ventral → canal óptico, dorsal → fissura orbital superior. Sulcais medulares → centrífugas, rede pial → centrípeta. Proteção da equipe → distância e barreiras.
-- **TVC e subdural.** TVC → anticoagulação usual, resgate selecionado. Subdural com efeito de massa e piora → avaliação para descompressão. Meníngea média pode ser adjuvante. Em qualquer procedimento, feche com alvo, estrutura a preservar e complicação a monitorar.
+| Se a questão for sobre | Recupere de memória |
+|---|---|
+| **AVC isquêmico** | Último momento bem, NIHSS, mRS prévio, TC/ASPECTS, angio-TC e vaso. IVT sem atrasar EVT quando elegível para ambas. DAWN é clínico–núcleo. DEFUSE 3 é perfusão: <70 mL, ≥1,8 e ≥15 mL. Basilar até 24 h na população selecionada com NIHSS ≥10, pc-ASPECTS ≥6 e mRS prévio 0–1. |
+| **HSA e aneurisma** | TC negativa >6 h com suspeita persistente → punção se segura. HSA confirmada com suspeita aneurismática e angio-TC inconclusiva → DSA. Roto → exclusão precoce, alvo de 24 h quando viável, nimodipino, euvolemia e vigilância. PHASES = ruptura, ELAPSS = crescimento. V4 roto → PICA, perfurantes e vertebral contralateral antes de sacrificar. |
+| **Shunts e medula** | FAV dural → refluxo cortical e desconexão do shunt. MAV → nidus, ponto culpado e Spetzler–Martin. FAV medular → congestão, nível de edema pode divergir, preserve a espinal anterior. Galeno verdadeira → veia embrionária de Markowski. |
+| **Anatomia aplicada** | Meníngea–oftálmica → retina. Petrosa–estilomastoidea → VII. Faríngea ascendente → nervos baixos. Occipital–vertebral → circulação posterior. Lasjaunias: oftálmica ventral pelo canal óptico e dorsal pela fissura orbital superior. Sulcais medulares centrífugas, rede pial centrípeta. |
+| **Venoso e subdural** | TVC → anticoagulação inicial habitual mesmo diante de hemorragia por congestão, salvo contraindicação específica. Deterioração com herniação ameaçadora → descompressão. Subdural com déficit progressivo e efeito de massa → avalie drenagem urgente. Meníngea média pode ser adjuvante. |
+| **Complicações e segurança** | Se algo complicar, descreva mecanismo, decisão imediata e déficit que precisa prevenir. Ao escolher um pedículo, confira ramo de passagem, anastomose perigosa e via venosa funcional. |
 
-### 2 min · Ensaie dois começos
+### 8–10 min · Diga três respostas em voz alta
 
-**“Como conduziria uma HSA com angio-TC negativa?”** Comece pela DSA se persistir suspeita aneurismática e diga o que muda se localizar a fonte.
+1. **HSA confirmada com angio-TC negativa e suspeita aneurismática.** “Indico DSA para localizar a fonte e definir a estratégia de exclusão.”
+2. **FAV dural com refluxo cortical.** “Trato a hipertensão venosa pela desconexão do shunt e preservo a drenagem cerebral normal.”
+3. **M1 tardia com grande núcleo.** “Verifico os critérios da população selecionada antes de decidir pela EVT, com atenção ao tempo, mRS prévio, NIHSS, ASPECTS e efeito de massa.”
 
-**“Por que tratar uma FAV dural com refluxo cortical?”** Comece pelo mecanismo de hipertensão venosa e nomeie o alvo do tratamento antes de escolher o acesso.
+Leia por último as três frases que você anotou ao corrigir o simulado.

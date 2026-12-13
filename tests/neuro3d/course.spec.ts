@@ -270,7 +270,8 @@ test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', as
   await page.goto('/#/tools/nri');
   await page.getByRole('link', { name: /Revisão discursiva Biocor/ }).click();
   const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
-  await expect(review.getByRole('heading', { name: /Treino de fechamento/ })).toBeVisible();
+  await expect(review.getByRole('heading', { name: 'Revisão de hoje · 6 horas líquidas' })).toBeVisible();
+  await review.getByRole('link', { name: /1. Anatomia e hemodinâmica/ }).click();
   const answer = review.getByText(/Identifique comunicação meníngeo-lacrimal/);
   await expect(answer).toBeHidden();
   await review.getByText('Conferir espelho', { exact: true }).first().click();
@@ -278,7 +279,12 @@ test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', as
   const sessions = review.getByRole('navigation', { name: 'Sessões da revisão Biocor' });
   await sessions.getByRole('link', { name: 'Simulado discursivo' }).click();
   await expect(review.getByRole('heading', { name: 'Simulado discursivo · 90 minutos' })).toBeVisible();
-  await expect(review.getByText('Conferir espelho', { exact: true })).toHaveCount(6);
+  await review.getByRole('link', { name: /1. AVC anterior em janela tardia/ }).click();
+  await expect(review.getByText('Conferir espelho', { exact: true })).toHaveCount(1);
+  const rubric = review.getByText(/Reconheça oclusão proximal anterior/);
+  await expect(rubric).toBeHidden();
+  await review.getByText('Conferir espelho', { exact: true }).click();
+  await expect(rubric).toBeVisible();
   await sessions.getByRole('link', { name: 'Antes das 8h', exact: true }).click();
   await expect(page).toHaveURL(/sessao=manha/);
   await expect(review.getByRole('heading', { name: 'Antes das 8h · 10 minutos' })).toBeVisible();
