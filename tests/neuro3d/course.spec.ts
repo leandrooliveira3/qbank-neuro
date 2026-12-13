@@ -270,12 +270,17 @@ test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', as
   await page.goto('/#/tools/nri');
   await page.getByRole('link', { name: /Revisão discursiva Biocor/ }).click();
   const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
-  await expect(review.getByRole('heading', { name: 'Revisão de hoje · 6 horas líquidas' })).toBeVisible();
+  await expect(review.getByRole('heading', { name: 'Como estudar hoje' })).toBeVisible();
   await review.getByRole('link', { name: /1. Anatomia e hemodinâmica/ }).click();
-  const answer = review.getByText(/Identifique comunicação meníngeo-lacrimal/);
+  await expect(review.getByRole('heading', { name: 'Raciocínio guiado' })).toBeVisible();
+  const answer = review.getByText(/Na primeira situação, a isquemia de perfurantes/);
   await expect(answer).toBeHidden();
   await review.getByText('Conferir espelho', { exact: true }).first().click();
   await expect(answer).toBeVisible();
+  const reference = review.getByText(/Embriologia segundo Lasjaunias/);
+  await expect(reference).toBeHidden();
+  await review.getByText('Consultar quadros e critérios deste tema').click();
+  await expect(reference).toBeVisible();
   const sessions = review.getByRole('navigation', { name: 'Sessões da revisão Biocor' });
   await sessions.getByRole('link', { name: 'Simulado discursivo' }).click();
   await expect(review.getByRole('heading', { name: 'Simulado discursivo · 90 minutos' })).toBeVisible();
@@ -299,6 +304,6 @@ test('abre a revisão Biocor e alterna entre o treino e o roteiro da manhã', as
 test('abre o bloco Biocor pelo endereço anterior da véspera', async ({ page }) => {
   await page.goto('/#/tools/nri?bloco=vespera&tema=imagens');
   const review = page.getByRole('region', { name: 'Revisão discursiva Biocor' });
-  await expect(review.getByRole('heading', { name: 'Revisão de hoje · 6 horas líquidas' })).toBeVisible();
+  await expect(review.getByRole('heading', { name: 'Como estudar hoje' })).toBeVisible();
   await expect(review.getByRole('img')).toHaveCount(0);
 });

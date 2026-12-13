@@ -133,3 +133,12 @@
   .biocor-sessions a { padding: .55rem .38rem; font-size: .86rem; }
   .biocor-sessions svg { display: none; }
 }
+
+.biocor-content h4 {
+  border-bottom: 1px solid var(--biocor-line);
+  padding-bottom: .38rem;
+}
+.biocor-content .biocor-reference {
+  background: #fff;
+  border-style: dashed;
+}
