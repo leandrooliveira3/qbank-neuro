@@ -148,8 +148,8 @@ export const ImportQuestions: React.FC = () => {
     if (!f) { setManualJsonFile(null); setManualJsonFileError(null); return; }
     setManualJsonFileError(null);
     const ext = f.name.split('.').pop()?.toLowerCase();
-    if (ext !== 'txt' && ext !== 'docx') {
-       setManualJsonFileError("Apenas arquivos .txt ou .docx são permitidos.");
+    if (ext !== 'json' && ext !== 'txt' && ext !== 'docx') {
+       setManualJsonFileError("Apenas arquivos .json, .txt ou .docx são permitidos.");
        setManualJsonFile(null);
        if (manualJsonFileInputRef.current) manualJsonFileInputRef.current.value = '';
     } else {
@@ -1044,7 +1044,7 @@ export const ImportQuestions: React.FC = () => {
                                 <div className="text-center mb-4">
                                     <h3 className="text-lg font-black uppercase text-slate-900 dark:text-white">Importação Manual por Arquivo (JSON)</h3>
                                     <p className="text-[10px] font-bold text-slate-400 mt-2 max-w-lg mx-auto">
-                                        Anexe um arquivo .txt ou .docx contendo um array JSON de questões nos mesmos moldes do retorno das APIs de IA, ou cole o conteúdo diretamente abaixo.
+                                        Anexe um arquivo .json, .txt ou .docx contendo um array JSON de questões nos mesmos moldes do retorno das APIs de IA, ou cole o conteúdo diretamente abaixo.
                                     </p>
                                 </div>
                                 <div className="space-y-4">
@@ -1066,7 +1066,7 @@ export const ImportQuestions: React.FC = () => {
                                             type="file"
                                             ref={manualJsonFileInputRef}
                                             className="hidden"
-                                            accept=".docx,.txt"
+                                            accept=".json,.docx,.txt"
                                             onChange={(e) => { handleManualJsonFileChange(e.target.files?.[0]); if (e.target.files?.[0]) setManualJsonText(''); }}
                                         />
                                         <div className={`p-6 rounded-[2rem] shadow-xl group-hover:scale-110 transition-transform mb-4 ${manualJsonFileError ? 'bg-red-50 dark:bg-red-900/20' : 'bg-white dark:bg-zinc-900'}`}>
@@ -1078,7 +1078,7 @@ export const ImportQuestions: React.FC = () => {
                                             }
                                         </div>
                                         <h4 className={`text-sm font-black uppercase ${manualJsonFileError ? 'text-red-500' : 'text-slate-900 dark:text-white'}`}>
-                                            {manualJsonFileError ? 'Arquivo rejeitado' : manualJsonFile ? manualJsonFile.name : 'Carregar JSON (.txt ou .docx)'}
+                                            {manualJsonFileError ? 'Arquivo rejeitado' : manualJsonFile ? manualJsonFile.name : 'Carregar JSON (.json, .txt ou .docx)'}
                                         </h4>
                                         {manualJsonFileError && (
                                             <p className="text-[9px] font-bold text-red-500 mt-2 text-center max-w-xs">{manualJsonFileError}</p>

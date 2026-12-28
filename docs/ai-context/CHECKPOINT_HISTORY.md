@@ -1,3 +1,7 @@
+## 28/12/2026 — Exportação de questões
+
+Em Questões, selecione itens e use Exportar JSON. A importação manual aceita .json. Imagens seguem por referência. Teste isolado com DOM simulado verificou seleção, gabarito, exclusão do identificador do usuário e seleção vazia. Próxima verificação: baixar e reimportar em sessão autenticada, inclusive no celular.
+
 ## 10/12/2026 — Cotejo e galeria do Harrigan
 
 Cotejados 137 recortes do Harrigan com a revisão HFR e o conteúdo da véspera. O catálogo recebeu 15 figuras, e a síntese passou a explicitar divergências de tabela e classificação. [Inventário de revisão](../neuro3d-nri-consulta-final.md).

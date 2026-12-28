@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Layout } from '../components/Layout';
 import { 
   Filter, Check, Loader2, BookOpen, Search, Trash2, 
-  CheckSquare, Square, FilterX, XCircle, Folder, Edit3
+  CheckSquare, Square, FilterX, XCircle, Folder, Edit3, Download
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { Question } from '../types';
@@ -100,6 +100,49 @@ export const Questions: React.FC = () => {
       await syncEngine.enqueue('questions', qToDelete, 'delete');
     } catch (err) {
       loadData();
+    }
+  };
+
+  const handleExportJson = () => {
+    const selected = questions.filter(q => selectedIds.has(q.id));
+    if (!selected.length || selected.length !== selectedIds.size) {
+      alert('A lista mudou. Selecione as questões novamente.');
+      return;
+    }
+    const data = selected.map(q => {
+      const options = q.alternatives || [];
+      const correct = options.findIndex(a => a.is_correct);
+      const images = q.statement_image_urls?.length ? q.statement_image_urls : q.statement_image_url ? [q.statement_image_url] : [];
+      return {
+        enunciado: q.statement,
+        alternativas: options.map(a => a.text),
+        gabarito: options.filter(a => a.is_correct).length === 1 ? String.fromCharCode(65 + correct) : null,
+        comentario: q.explanation,
+        categoria: q.category,
+        subcategoria: q.subcategory,
+        dificuldade: q.difficulty,
+        tags: q.tags || [],
+        banco: q.bank_name,
+        fonte: q.reference,
+        imagem: images[0],
+        imagens: images,
+        imagem_comentario: q.explanation_image_url
+      };
+    });
+    if (data.some(q => !q.gabarito || !/^[A-E]$/.test(q.gabarito))) {
+      alert('Há questões sem gabarito único de A a E. Revise a seleção antes de exportar.');
+      return;
+    }
+    const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = `neuroportal-questoes-${data.length}-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     }
   };
 
@@ -280,12 +323,15 @@ export const Questions: React.FC = () => {
         </div>
 
         {selectedIds.size > 0 && (
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-lg px-6 z-50 animate-in slide-in-from-bottom-8">
-            <div className="bg-slate-900 text-white border-2 border-primary/30 rounded-[2rem] p-4 flex items-center justify-between shadow-2xl">
-              <p className="font-black text-[10px] uppercase tracking-widest ml-4">{selectedIds.size} selecionados</p>
-              <div className="flex gap-2">
-                <button onClick={() => setSelectedIds(new Set())} className="px-4 py-2 text-slate-400 font-black text-[9px] uppercase">Cancelar</button>
-                <button onClick={handleDeleteBatch} className="bg-red-600 text-white px-6 py-2.5 rounded-xl font-black text-[9px] uppercase flex items-center gap-2">
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-xl px-3 z-50 animate-in slide-in-from-bottom-8">
+            <div className="bg-slate-900 text-white border-2 border-primary/30 rounded-[2rem] p-3 flex flex-col sm:flex-row gap-2 items-center justify-between shadow-2xl">
+              <p className="font-black text-[10px] uppercase tracking-widest ml-4">{selectedIds.size} selecionada(s)</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={handleExportJson} className="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2.5 rounded-xl font-black text-[10px] uppercase flex items-center gap-2">
+                  <Download className="h-4 w-4" /> Exportar JSON
+                </button>
+                <button onClick={() => setSelectedIds(new Set())} className="px-2 py-2 text-slate-300 font-black text-[9px] uppercase">Cancelar</button>
+                <button onClick={handleDeleteBatch} className="bg-red-600 text-white px-3 py-2.5 rounded-xl font-black text-[9px] uppercase flex items-center gap-2">
                   <Trash2 className="h-3 w-3" /> EXCLUIR
                 </button>
               </div>

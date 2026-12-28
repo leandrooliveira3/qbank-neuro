@@ -1,3 +1,7 @@
+## 28/12/2026 — Exportação de questões
+
+Em Questões, selecione itens e use Exportar JSON. A importação manual aceita .json. Imagens seguem por referência. Teste isolado com DOM simulado verificou seleção, gabarito, exclusão do identificador do usuário e seleção vazia. Próxima verificação: baixar e reimportar em sessão autenticada, inclusive no celular.
+
 ## 10/12/2026 — Cotejo e galeria do Harrigan
 
 O reconhecimento visual da véspera oferece 23 figuras de Harrigan e Deveikis, 15 delas selecionadas das Partes I e III do novo acervo. Há filtros para veias, artérias, medula e padrões clínicos. A Fig. 1.56 cobre a via petro-occipital inferior.
